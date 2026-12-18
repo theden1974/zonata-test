@@ -4,27 +4,126 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Zonata</title>
-<meta name="description" content="Zonata. Binnenkort.">
-<link rel="icon" href="data:,">
+<meta name="description" content="Zonata. Rekenen, taal en de wereld. Gewoon trainen.">
 <meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="data:,">
+<link rel="preload" href="fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-  html, body { height: 100%; margin: 0; }
-  body {
-    display: grid;
-    place-items: center;
-    background: #ffffff;
-    color: #1a1a1a;
-    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-    text-align: center;
-  }
-  h1 { font-size: 40px; font-weight: 500; line-height: 1; margin: 0; }
-  p { font-size: 16px; color: #6b6b6b; margin: 14px 0 0; }
+@font-face{font-family:"LP Geist";src:url(fonts/geist.woff2) format("woff2");font-weight:100 900;font-display:swap}
+html,body{margin:0;background:#f1f0ec}
+.zs{container-type:inline-size;overflow:clip;color-scheme:light;font-family:"LP Geist",system-ui,sans-serif;color:#111;background:#f1f0ec;--acc:#d8432b;--lijn:#d5d3cc;-webkit-font-smoothing:antialiased}
+.zs *{box-sizing:border-box}
+.zs h1,.zs h2,.zs h3,.zs p,.zs ol,.zs ul{margin:0;padding:0;font:inherit}
+.zs ol,.zs ul{list-style:none}
+.zs a{color:inherit;text-decoration:none;cursor:pointer}
+.zs .lb{display:block;font-size:11.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--acc)}
+.zs .zheld{position:relative;height:clamp(600px,84vh,840px);background:#8f969a;overflow:hidden}
+.zs .zheld canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:pointer;touch-action:manipulation}
+.zs .zheld.geen3d{background:linear-gradient(180deg,#9aa39f,#c9d3bf)}
+.zs .zheld::before{content:"";position:absolute;inset:0;background:radial-gradient(70% 60% at 72% 8%,rgba(255,255,255,.42),transparent 70%);pointer-events:none}
+.zs .zglas{position:absolute;z-index:2;left:0;top:0;bottom:0;width:46%;max-width:620px;display:flex;flex-direction:column;padding:clamp(20px,2.4cqi,34px);color:#fff;background:linear-gradient(180deg,rgba(17,19,21,.56),rgba(17,19,21,.74));-webkit-backdrop-filter:blur(24px) saturate(1.15);backdrop-filter:blur(24px) saturate(1.15);border-right:1px solid rgba(255,255,255,.14)}
+.zs .zglas .rij{display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:600}
+.zs .zglas .lb{color:#ff7a5c}
+.zs h1{font-size:clamp(38px,5cqi,68px);line-height:1;letter-spacing:-.03em;margin-top:14px}
+.zs h1 span{display:block}.zs h1 .a{font-weight:300}.zs h1 .b{font-weight:700}
+.zs .zwhy{font-size:clamp(15px,1.35cqi,18px);line-height:1.5;color:rgba(255,255,255,.88);max-width:30em;margin-top:clamp(18px,2cqi,28px);font-weight:400}
+.zs .knop2{display:flex;justify-content:space-between;align-items:center;min-height:58px;padding:0 22px;background:#fff;color:#111;font-weight:600;font-size:15px;border-radius:2px;margin-top:auto}
+.zs .knop2.donker{background:#111;color:#fff;margin-top:0}
+.zs .knop2 i{font-style:normal;font-size:20px;line-height:1}
+.zs .cel{display:grid;border-top:1px solid var(--lijn);border-bottom:1px solid var(--lijn);background:var(--lijn);gap:1px}
+.zs .cel>*{background:#fff;padding:clamp(18px,2cqi,28px);display:flex;flex-direction:column;justify-content:space-between;min-height:clamp(170px,17cqi,250px)}
+.zs .cel.c3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.zs .cel i{font-style:normal;font-size:clamp(26px,2.6cqi,36px);font-weight:300;letter-spacing:-.02em;color:#8b8a85}
+.zs .cel strong{font-size:clamp(18px,1.75cqi,24px);font-weight:600;line-height:1.18;letter-spacing:-.01em}
+.zs .cel.c3 strong{font-size:clamp(22px,2.5cqi,34px)}
+.zs .zwat{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4cqi;align-items:center;padding:clamp(36px,5cqi,72px) clamp(20px,2.4cqi,34px);border-top:1px solid var(--lijn)}
+.zs .zwat p{font-size:clamp(22px,2.6cqi,36px);font-weight:300;line-height:1.15;letter-spacing:-.02em}
+.zs .kl{padding:18px clamp(20px,2.4cqi,34px);font-size:13px;color:#5c5b57}
+
+.zs .zplek{border-top:1px solid var(--lijn);border-bottom:1px solid var(--lijn);background:#fff;min-height:clamp(240px,30cqi,420px);display:flex;align-items:center;justify-content:center}
+.zs .zplek .open2{margin:0;align-self:auto}
+.zs .wissel{display:grid}
+.zs .zkern{margin-top:clamp(40px,7cqi,96px)}
+@container (max-width:720px){.zs .zkern{margin-top:22px}}
+.zs .wl{grid-area:1/1;opacity:0;visibility:hidden;transition:opacity .9s ease,visibility .9s}
+.zs .wl.on{opacity:1;visibility:visible}
+.zs .wl .lb{color:#ff7a5c}
+.zs p.h1{font-size:clamp(34px,4.3cqi,58px);line-height:1.02;letter-spacing:-.03em;margin-top:14px}
+.zs h1{font-size:clamp(34px,4.3cqi,58px);line-height:1.02}
+.zs p.h1 span{display:block}.zs p.h1 .a{font-weight:300}.zs p.h1 .b{font-weight:700}
+.zs .cel.c3>*{justify-content:space-between}
+.zs .kl ul{display:flex;gap:6px 28px;flex-wrap:wrap;margin:10px 0 0}
+@container (max-width:900px){.zs .cel.c4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@container (max-width:520px){.zs .cel.c4{grid-template-columns:1fr}}
+@container (max-width:900px){.zs .cel.c5{grid-template-columns:repeat(2,minmax(0,1fr))}.zs .cel.c5>*:last-child{grid-column:1/-1}}
+@container (max-width:720px){
+ .zs .zheld{height:780px}
+ .zs .zglas{left:0;right:0;top:auto;bottom:0;width:auto;max-width:none;border-right:0;border-top:1px solid rgba(255,255,255,.14);padding:22px 20px}
+ .zs .cel.c3,.zs .cel.c5,.zs .cel.c2{grid-template-columns:1fr}.zs .cel>*{min-height:120px}
+}
+
+/* M0.12: verhoudingen 1,62 en vier lettergroottes (13, 21, 34, 55) */
+.zs .zglas{width:38.2%;max-width:none}
+.zs h1,.zs p.h1{font-size:clamp(34px,4.55cqi,55px);line-height:1.02}
+.zs .zwhy{font-size:clamp(16px,1.75cqi,21px);line-height:1.45}
+.zs .zglas .rij,.zs .lb,.zs .kl,.zs .kl li{font-size:13px}
+.zs .knop2{font-size:16px}
+.zs .cel strong,.zs .cel.c3 strong,.zs .zwat p,.zs .zplek p{font-size:clamp(21px,2.8cqi,34px);line-height:1.12;letter-spacing:-.02em}
+.zs .cel .lb{color:#b5321d}
+.zs .zplek p{font-weight:300;color:#8b8a85;margin:0}
+.zs .zplek{min-height:clamp(200px,23.6cqi,290px)}
+.zs .winkels{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.zs .kl{padding:22px clamp(20px,2.4cqi,34px) 30px;border-top:1px solid var(--lijn)}
+.zs .kl ul{margin:0}
+@container (max-width:720px){
+ .zs .zheld{height:auto;display:flex;flex-direction:column}
+ .zs .zheld canvas{position:relative;inset:auto;height:auto;aspect-ratio:1/1.2}
+ .zs .zglas{position:relative;width:auto}
+ .zs .winkels{grid-template-columns:1fr}
+}
+
+.zs .zheld{height:clamp(560px,100svh,900px)}
+@container (max-width:720px){.zs .zheld{height:auto}.zs .knop2{margin-top:22px}.zs .knop2.donker{margin-top:0}.zs .zwat{grid-template-columns:1fr;gap:22px}.zs .zheld canvas{aspect-ratio:auto;height:clamp(260px,calc(100svh - 430px),520px)}}
 </style>
 </head>
 <body>
-  <main>
-    <h1>Zonata</h1>
-    <p>Binnenkort</p>
-  </main>
+<main class="zs" id="zs">
+  <div class="zheld" id="bos">
+   <div class="zglas">
+    <div class="rij"><span class="lb zmerk">Zonata</span><span>Rekenen · Taal · De wereld</span></div>
+    <div class="zkern">
+     <div class="wissel" id="wissel">
+      <div class="wl on"><span class="lb">Rekenen</span><h1><span class="a">Nog één keer zeven keer acht.</span><span class="b">Tot het vanzelf gaat.</span></h1></div>
+      <div class="wl"><span class="lb">Taal</span><p class="h1"><span class="a">Een zin die eerst niet lukte.</span><span class="b">Nu schrijf je hem zo op.</span></p></div>
+      <div class="wl"><span class="lb">De wereld</span><p class="h1"><span class="a">Eerst een naam op de kaart.</span><span class="b">Dan weet je waar je bent.</span></p></div>
+      <div class="wl"><span class="lb">Trainen</span><p class="h1"><span class="a">Elke dag een stukje.</span><span class="b">Je merkt het zelf.</span></p></div>
+     </div>
+     <p class="zwhy">Zonata is trainen tot het vanzelf gaat. Zodat een kind vertrouwt op wat het kan.</p>
+    </div>
+    <a class="knop2">Probeer een training<i>→</i></a>
+   </div>
+  </div>
+
+  <div class="zplek"><p>Zo voelt trainen.</p></div>
+
+  <div class="cel c3">
+   <div><span class="lb">De wereld</span><strong>Weten waar alles ligt.</strong></div>
+   <div><span class="lb">Taal</span><strong>Opschrijven wat je bedenkt.</strong></div>
+   <div><span class="lb">Rekenen</span><strong>Sommen die vanzelf gaan. Ruimte om te denken.</strong></div>
+  </div>
+
+  <div class="zwat"><p>Rekenen, taal en de wereld. Gewoon trainen.</p><div class="winkels"><a class="knop2 donker">App Store<i>→</i></a><a class="knop2 donker">Google Play<i>→</i></a></div></div>
+
+  <div class="kl"><ul><li>Wat je kind traint, blijft op het eigen apparaat.</li><li>In beeld staat alleen de training.</li><li>Eigen tempo. Stoppen kan altijd.</li></ul></div>
+ </main>
+<script type="module">
+{const wl=[...document.querySelectorAll('#wissel .wl')];let n=0,tm=0;
+ const rust=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const toon=k=>{n=(k+wl.length)%wl.length;wl.forEach((e,i)=>e.classList.toggle('on',i===n))};
+ const loop=()=>{clearInterval(tm);if(!rust)tm=setInterval(()=>toon(n+1),7000)};
+ const gl=document.querySelector('.zs .zglas');gl.addEventListener('pointerenter',()=>clearInterval(tm));gl.addEventListener('pointerleave',loop);
+ toon(0);loop()}
+try{const {maakBos}=await import('./bos.js');maakBos(document.getElementById('bos'))}catch(e){document.getElementById('bos').classList.add('geen3d');console.warn('bos',e)}
+</script>
 </body>
 </html>
