@@ -501,6 +501,24 @@ html,body{margin:0;background:#f1f0ec}
 @container (max-width:720px){.zs .cel.c3>*{padding-bottom:clamp(18px,2cqi,28px)}.zs .cel.c3>*:last-child{padding-bottom:calc(clamp(70px,9.4cqi,128px) + 4px)}}
 @media (prefers-reduced-motion:reduce){.zs .zrand i:last-child{transition:none}}
 
+/* M0.27: het vlak groeit met wat erin staat; de plek van de som en van de knoppen staat vast. Openen en dichtklappen in JS (zetLeeg) */
+.zs .pvlak[data-tab=rekenen] .plinks{height:auto;min-height:0;overflow:visible}
+.zs .pvlak[data-tab=rekenen] .pwerk{grid-template-rows:auto auto auto}
+.zs .zproef .pvlak .pgroep,.zs .zproef .pvlak[data-tab=rekenen] .pgroep{max-height:none;overflow:visible;align-self:stretch}
+.zs .pvlak .pgroep.leeg,.zs .pvlak[data-tab=rekenen] .pgroep.leeg{display:none}
+.zs .pvlak .pgroep:not(.leeg){animation:none}
+.zs .ptl,.zs .pvlak .plinks{min-height:0}
+.zs .pvlak.beweegt .ptoets,.zs .pvlak.beweegt .pgroep{pointer-events:none}
+.zs .pvlak.wissel *{animation:none!important}
+.zs .pvlak[data-tab=rekenen] .ptoets{align-self:start;grid-auto-rows:clamp(62px,5.6cqi,92px)}
+.zs .pvlak[data-tab=rekenen] .ptoets .pt{min-height:0}
+@container (max-width:720px){
+ .zs .pvlak[data-tab=rekenen] .plinks{height:auto;padding:21px 21px var(--a2)}
+ .zs .ptl{min-height:0}
+ .zs .pvlak[data-tab=rekenen] .ptoets{grid-auto-rows:56px;width:100%;max-width:440px;justify-self:start}
+ .zs .pvlak[data-tab=rekenen] .ptoets .pt.ok{min-height:56px}
+}
+
 .zs .zheld{height:clamp(560px,100svh,900px)}
 @container (max-width:720px){.zs .zheld{height:auto}.zs .knop2{margin-top:22px}.zs .knop2.donker{margin-top:0}.zs .zwat{grid-template-columns:1fr;gap:22px}.zs .zheld canvas{aspect-ratio:auto;height:clamp(260px,calc(100svh - 430px),520px)}}
 </style>
@@ -556,6 +574,21 @@ html,body{margin:0;background:#f1f0ec}
  let tab=Math.random()<.5?'rekenen':'taal';
  /* de uitleg: kopje, de eerste regel groot, de rest als genummerde rijen, het beeld onderaan */
  const rustig=matchMedia('(prefers-reduced-motion:reduce)').matches,vloei=e=>{if(e&&!rustig&&e.animate)e.animate([{opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'none'}],{duration:340,easing:'cubic-bezier(.2,.7,.2,1)'})};
+  /* open- en dichtklappen van de tussenstap: openen 0,3 s en zacht landen, sluiten 0,2 s en opruimen; de toetsen gaan op slot zolang er iets beweegt */
+  /* blijft de tussenstap groeien, dan schuift de pagina mee tot 'Klaar' in beeld is, maar nooit zo ver dat de som eruit valt */
+  const inBeeld=()=>{clearTimeout(inBeeld.t);inBeeld.t=setTimeout(()=>{const k=vlak.querySelector('.ptoets .pt.ok')||[...vlak.querySelectorAll('.pgroep .pl-row,.pgroep:not(.leeg)')].pop();if(!k)return;
+   const nodig=k.getBoundingClientRect().bottom-innerHeight+12;if(nodig<=0)return;const sm=vlak.querySelector('.psom,.ptaalbord'),mag=(sm?sm.getBoundingClientRect().top:0)-12,d=Math.min(nodig,mag);if(d>0)scrollBy({top:d,behavior:rustig?'auto':'smooth'})},80)};
+  if(window.ResizeObserver)new ResizeObserver(()=>{const g=vlak.querySelector('.pgroep');if(g&&g._doel===false&&!g._an)inBeeld()}).observe(vlak);
+  const zetLeeg=(g,leeg)=>{ if(!g)return; if(g._doel===leeg||(g._doel==null&&g.classList.contains('leeg')===leeg))return; g._doel=leeg;
+   if(g._an){g._an.cancel();g._an=null;g.style.overflow=''}
+   if(rustig||!g.animate||!g.isConnected){g.classList.toggle('leeg',leeg);return}
+   if(!leeg)g.classList.remove('leeg');
+   const c=getComputedStyle(g),vol={height:g.offsetHeight+'px',opacity:1,marginTop:c.marginTop,paddingTop:c.paddingTop,paddingBottom:c.paddingBottom},nul={height:'0px',opacity:0,marginTop:'0px',paddingTop:'0px',paddingBottom:'0px'};
+   g.style.overflow='hidden';vlak.classList.add('beweegt');
+   const an=g._an=g.animate(leeg?[vol,nul]:[nul,vol],{duration:leeg?200:300,easing:leeg?'cubic-bezier(.4,0,1,1)':'cubic-bezier(.2,.7,.2,1)'});
+   an.onfinish=()=>{g._an=null;g.style.overflow='';vlak.classList.remove('beweegt');if(leeg)g.classList.add('leeg');
+    else inBeeld()};
+   an.oncancel=()=>vlak.classList.remove('beweegt') };
   const vulUitleg=(doel,R,kl)=>{doel.textContent='';doel.append(h('p','ptitel',R.title));const r=R.lines||[];if(r[0])doel.append(h('p','plead',r[0]));
   if(r.length>1){const ol=h('ol','prijen');r.slice(1).forEach(t=>ol.append(h('li','',t)));doel.append(ol)}
   if(R.html){const b=h('div',kl);b.innerHTML=R.html;doel.append(b)}};
@@ -654,7 +687,7 @@ const STONES = [
    show(o+'</div><div class="rk-skip">'+Array.from({length:n},(_,i)=>'<span>'+t*(i+1)+'</span>').join("")+'</div>') }
   const fb={ tried(v){tried=v;tekenFb()}, step(t){fb.t=t;tekenFb()}, clear(){fb.t="";tekenFb()}, t:"" };
   function tekenFb(){ if(!el.fb||!el.fb.isConnected)return;el.fb.textContent="";
-   if(!inStap&&!fb.t){el.fb.hidden=true;el.groep.classList.add('leeg');return} el.fb.hidden=false;el.groep.classList.remove('leeg');
+   if(!inStap&&!fb.t){el.fb.hidden=true;zetLeeg(el.groep,true);return} el.fb.hidden=false;zetLeeg(el.groep,false);
    const k=h('p','ptk');if(tried!=null){const j=h('span','pjouw','Jouw antwoord: ');j.append(h('b','',String(tried).replace(".",",")));k.append(j)}k.append(h('span','plabel','Tussenstap'));el.fb.append(k);
    if(fb.t)el.fb.append(h('p','phint',fb.t)) }
   const ctx={fb,log(){}};
@@ -1786,13 +1819,13 @@ PL.register(T);
   let run=0,el={},cur=null,open=false,tried=null,stapT='',noot='';const terug=[];
   const leeft=n=>n===run&&tab==='taal'&&el.bord&&el.bord.isConnected;
   function tek(){ if(!el.fb)return;el.fb.textContent='';
-   if(tried==null&&!stapT&&!noot){el.fb.hidden=true;el.groep.classList.add('leeg');plaats();return} el.fb.hidden=false;el.groep.classList.remove('leeg');queueMicrotask(plaats);
+   if(tried==null&&!stapT&&!noot){el.fb.hidden=true;zetLeeg(el.groep,true);plaats();return} el.fb.hidden=false;zetLeeg(el.groep,false);queueMicrotask(plaats);
    if(tried!=null||stapT){const k=h('p','ptk');if(tried!=null){const j=h('span','pjouw','Jouw antwoord: ');j.append(h('b','',String(tried)));k.append(j)}k.append(h('span','plabel','Tussenstap'));el.fb.append(k)}
    if(stapT||noot)el.fb.append(h('p','phint',stapT||noot)) }
   /* één open vraag, en je antwoordt waar die vraag staat: wordt de invoer gevraagd terwijl er een tussenstap staat, dan hoort ze in het vlak van de hulp */
   let rij=null,thuis=null,kijk=null;
   const gevraagd=r=>{const i=r.querySelector('input');return i?!i.disabled:!!r.querySelector('button:not([disabled])')};
-  function plaats(){ if(!rij||!thuis||!thuis.isConnected)return;const stap=!!stapT&&!el.groep.classList.contains('leeg');
+  function plaats(){ if(!rij||!thuis||!thuis.isConnected)return;const stap=!!stapT&&el.groep._doel!==true&&!el.groep.classList.contains('leeg');
    if(stap&&gevraagd(rij)&&rij.parentNode!==el.groep){el.fb.after(rij);vloei(rij);const i=rij.querySelector('input:not([disabled])');if(i)i.focus({preventScroll:true})}
    else if(!stap&&rij.parentNode===el.groep)thuis.after(rij) }
   function volg(){ if(kijk)kijk.disconnect();rij=el.bord.querySelector('.pl-row');thuis=null;if(!rij)return;thuis=document.createComment('invoer');rij.before(thuis);
@@ -1822,7 +1855,8 @@ PL.register(T);
  })();
 
  function teken(){reken.stop();taal.stop();vlak.textContent='';vlak.dataset.tab=tab;tabs.forEach(t=>t.setAttribute('aria-selected',t.dataset.t===tab));tab==='rekenen'?reken.start():taal.start()}
- tabs.forEach(t=>t.onclick=()=>{tab=t.dataset.t;teken()});
+ tabs.forEach(t=>t.onclick=()=>{const was=tab;tab=t.dataset.t;teken();if(was!==tab&&!rustig&&vlak.animate){const r=tab==='taal'?1:-1;vlak.classList.add('wissel');
+  vlak.animate([{opacity:0,transform:`translateX(${r*28}px)`},{opacity:1,transform:'none'}],{duration:300,easing:'cubic-bezier(.2,.7,.2,1)'}).onfinish=()=>vlak.classList.remove('wissel')}});
  vlak.addEventListener('keydown',e=>{if(tab!=='rekenen')return;if(/^[0-9]$/.test(e.key))reken.press(e.key);else if(e.key===','||e.key==='.')reken.press(',');else if(e.key==='Backspace')reken.press('wis');else if(e.key==='Enter'&&!e.target.matches('button')){e.preventDefault();reken.press('klaar')}});
  const kn=document.querySelector('#zs .zglas .knop2');if(kn){const ga=()=>document.getElementById('proef').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});kn.addEventListener('click',ga);kn.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();ga()}})}
  teken()}}
