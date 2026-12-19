@@ -24,26 +24,49 @@ html,body{margin:0;background:#f1f0ec}
 .zs .zglas{position:absolute;z-index:2;left:0;top:0;bottom:0;width:46%;max-width:620px;display:flex;flex-direction:column;padding:clamp(20px,2.4cqi,34px);color:#fff;background:linear-gradient(180deg,rgba(17,19,21,.56),rgba(17,19,21,.74));-webkit-backdrop-filter:blur(24px) saturate(1.15);backdrop-filter:blur(24px) saturate(1.15);border-right:1px solid rgba(255,255,255,.14)}
 .zs .zglas .rij{display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:600}
 .zs .zglas .lb{color:#ff7a5c}
+.zs .zglas .merk{font-size:13px;letter-spacing:.12em}
+.zs .zglas .kern{margin-top:clamp(40px,7cqi,96px)}
 .zs h1{font-size:clamp(38px,5cqi,68px);line-height:1;letter-spacing:-.03em;margin-top:14px}
 .zs h1 span{display:block}.zs h1 .a{font-weight:300}.zs h1 .b{font-weight:700}
 .zs .zwhy{font-size:clamp(15px,1.35cqi,18px);line-height:1.5;color:rgba(255,255,255,.88);max-width:30em;margin-top:clamp(18px,2cqi,28px);font-weight:400}
+.zs .cijfers{display:grid;grid-template-columns:1fr 1fr;margin-top:clamp(22px,2.6cqi,36px);border-top:1px solid rgba(255,255,255,.16);border-bottom:1px solid rgba(255,255,255,.16)}
+.zs .cijfers div{padding:16px 0 14px}.zs .cijfers div+div{padding-left:18px;border-left:1px solid rgba(255,255,255,.16)}
+.zs .cijfers b{display:block;font-size:clamp(28px,2.9cqi,40px);font-weight:700;letter-spacing:-.02em;line-height:1}
+.zs .cijfers span{display:block;font-size:13px;margin-top:6px;color:rgba(255,255,255,.82)}
+.zs .vakken{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:clamp(18px,2.2cqi,30px);border-top:1px solid rgba(255,255,255,.16);border-bottom:1px solid rgba(255,255,255,.16)}
+.zs .vakken div{padding:14px 0 12px}.zs .vakken div+div{padding-left:14px;border-left:1px solid rgba(255,255,255,.16)}
+.zs .vakken b{display:block;font-size:clamp(17px,1.9cqi,24px);font-weight:700;letter-spacing:-.015em;line-height:1.1}
+.zs .vakken span{display:block;font-size:12.5px;line-height:1.35;margin-top:5px;color:rgba(255,255,255,.82)}
 .zs .knop2{display:flex;justify-content:space-between;align-items:center;min-height:58px;padding:0 22px;background:#fff;color:#111;font-weight:600;font-size:15px;border-radius:2px;margin-top:auto}
 .zs .knop2.donker{background:#111;color:#fff;margin-top:0}
 .zs .knop2 i{font-style:normal;font-size:20px;line-height:1}
+.zs .opn{position:absolute;z-index:2;right:18px;bottom:18px;width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.6);background:rgba(17,19,21,.28);color:#fff;font-size:17px;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .6s;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.zs .zheld.getikt .opn{opacity:1;pointer-events:auto}
+.zs .zkop{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4cqi;align-items:end;padding:clamp(40px,6cqi,88px) clamp(20px,2.4cqi,34px) clamp(24px,3cqi,44px)}
+.zs h2{font-size:clamp(40px,6cqi,88px);font-weight:700;letter-spacing:-.035em;line-height:.98;margin-top:10px}
+.zs .zkop p{font-size:clamp(15px,1.4cqi,18px);line-height:1.5;max-width:32em}
 .zs .cel{display:grid;border-top:1px solid var(--lijn);border-bottom:1px solid var(--lijn);background:var(--lijn);gap:1px}
 .zs .cel>*{background:#fff;padding:clamp(18px,2cqi,28px);display:flex;flex-direction:column;justify-content:space-between;min-height:clamp(170px,17cqi,250px)}
 .zs .cel.c3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.zs .cel.c5{grid-template-columns:repeat(5,minmax(0,1fr))}
+.zs .cel.c2{grid-template-columns:repeat(2,minmax(0,1fr))}
 .zs .cel i{font-style:normal;font-size:clamp(26px,2.6cqi,36px);font-weight:300;letter-spacing:-.02em;color:#8b8a85}
 .zs .cel strong{font-size:clamp(18px,1.75cqi,24px);font-weight:600;line-height:1.18;letter-spacing:-.01em}
 .zs .cel.c3 strong{font-size:clamp(22px,2.5cqi,34px)}
+.zs .feit li{display:flex;justify-content:space-between;gap:16px;padding:15px 0;border-top:1px solid var(--lijn);font-size:15px}
+.zs .feit li b{font-weight:600}
+.zs .feit{margin-bottom:22px;border-bottom:1px solid var(--lijn)}
+.zs .open2{display:inline-block;align-self:flex-start;border:1px dashed #8b8a85;color:#5c5b57;border-radius:4px;padding:4px 9px;font-size:12.5px;margin-top:12px}
 .zs .zwat{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4cqi;align-items:center;padding:clamp(36px,5cqi,72px) clamp(20px,2.4cqi,34px);border-top:1px solid var(--lijn)}
 .zs .zwat p{font-size:clamp(22px,2.6cqi,36px);font-weight:300;line-height:1.15;letter-spacing:-.02em}
+.zs .zvoet{display:flex;justify-content:space-between;padding:20px clamp(20px,2.4cqi,34px);font-size:12.5px;color:#5c5b57;border-top:1px solid var(--lijn)}
 .zs .kl{padding:18px clamp(20px,2.4cqi,34px);font-size:13px;color:#5c5b57}
 
 .zs .zplek{border-top:1px solid var(--lijn);border-bottom:1px solid var(--lijn);background:#fff;min-height:clamp(240px,30cqi,420px);display:flex;align-items:center;justify-content:center}
 .zs .zplek .open2{margin:0;align-self:auto}
 .zs .wissel{display:grid}
 .zs .zkern{margin-top:clamp(40px,7cqi,96px)}
+.zs .zkop>div:first-child:has(+div:empty){grid-column:1/-1}
 @container (max-width:720px){.zs .zkern{margin-top:22px}}
 .zs .wl{grid-area:1/1;opacity:0;visibility:hidden;transition:opacity .9s ease,visibility .9s}
 .zs .wl.on{opacity:1;visibility:visible}
@@ -51,6 +74,15 @@ html,body{margin:0;background:#f1f0ec}
 .zs p.h1{font-size:clamp(34px,4.3cqi,58px);line-height:1.02;letter-spacing:-.03em;margin-top:14px}
 .zs h1{font-size:clamp(34px,4.3cqi,58px);line-height:1.02}
 .zs p.h1 span{display:block}.zs p.h1 .a{font-weight:300}.zs p.h1 .b{font-weight:700}
+.zs .stippen{display:flex;gap:4px;margin-top:clamp(16px,2cqi,26px)}
+.zs .stippen button{width:44px;height:28px;padding:0;border:0;background:none;cursor:pointer;display:flex;align-items:center}
+.zs .stippen button::before{content:"";display:block;width:100%;height:2px;background:rgba(255,255,255,.3);transition:background .4s}
+.zs .stippen button[aria-pressed=true]::before{background:#fff}
+.zs .cel.c4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.zs .cel.c4>*{padding:0 0 clamp(18px,2cqi,28px);justify-content:flex-start;gap:14px;min-height:0}
+.zs .cel.c4 i,.zs .cel.c4 strong{padding:0 clamp(18px,2cqi,28px)}
+.zs .bld{aspect-ratio:4/3;overflow:hidden;background:#e8e6e0}
+.zs .bld img{width:100%;height:100%;object-fit:cover;display:block}
 .zs .cel.c3>*{justify-content:space-between}
 .zs .kl ul{display:flex;gap:6px 28px;flex-wrap:wrap;margin:10px 0 0}
 @container (max-width:900px){.zs .cel.c4{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -59,10 +91,14 @@ html,body{margin:0;background:#f1f0ec}
 @container (max-width:720px){
  .zs .zheld{height:780px}
  .zs .zglas{left:0;right:0;top:auto;bottom:0;width:auto;max-width:none;border-right:0;border-top:1px solid rgba(255,255,255,.14);padding:22px 20px}
+ .zs .zglas .kern{margin-top:22px}.zs .knop2{margin-top:22px}
+ .zs .opn{bottom:auto;top:18px}
+ .zs .zkop,.zs .zwat{grid-template-columns:1fr;gap:22px}
  .zs .cel.c3,.zs .cel.c5,.zs .cel.c2{grid-template-columns:1fr}.zs .cel>*{min-height:120px}
 }
 
 /* M0.12: verhoudingen 1,62 en vier lettergroottes (13, 21, 34, 55) */
+.zs .stippen,.zs .opn{display:none!important}
 .zs .zglas{width:38.2%;max-width:none}
 .zs h1,.zs p.h1{font-size:clamp(34px,4.55cqi,55px);line-height:1.02}
 .zs .zwhy{font-size:clamp(16px,1.75cqi,21px);line-height:1.45}
@@ -82,6 +118,373 @@ html,body{margin:0;background:#f1f0ec}
  .zs .winkels{grid-template-columns:1fr}
 }
 
+/* M0.13: hover naar het voorbeeld, vakken boven uitgelijnd, vijf onderdelen */
+.zs .knop2{transition:background-color .25s,color .25s;cursor:pointer}
+.zs .cel.c3>*{justify-content:flex-start;gap:clamp(18px,2.4cqi,34px);transition:background-color .25s,color .25s}
+.zs .cel.c3 .lb{transition:color .25s}
+@media (hover:hover){
+ .zs .knop2:hover{background:#111;color:#fff}
+ .zs .knop2.donker:hover{background:#3a3a3a}
+ .zs .cel.c3>*:hover{background:#111;color:#fff}
+ .zs .cel.c3>*:hover .lb{color:#ff7a5c}
+}
+.zs :focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.zs .zglas :focus-visible{outline-color:#ff7a5c}
+.zs .ztitel{padding:clamp(28px,4cqi,56px) clamp(20px,2.4cqi,34px) clamp(18px,2cqi,28px)}
+.zs .ztitel p{font-size:clamp(21px,2.8cqi,34px);font-weight:300;line-height:1.12;letter-spacing:-.02em;margin:0}
+.zs .cel.c5.zdelen>*{padding:0 0 clamp(18px,2cqi,28px);justify-content:flex-start;gap:12px;min-height:0}
+.zs .zdelen .leeg{aspect-ratio:4/3;background:#eceae5}
+.zs .zdelen i,.zs .zdelen strong{padding:0 clamp(14px,1.6cqi,22px)}
+.zs .zdelen i{font-size:13px;font-weight:600;letter-spacing:.1em;color:#5c5b57}
+.zs .zdelen strong{font-size:clamp(16px,1.75cqi,21px);font-weight:600;line-height:1.2;letter-spacing:-.01em}
+@container (max-width:900px){.zs .cel.c5.zdelen{grid-template-columns:1fr 1fr}.zs .cel.c5.zdelen>*:last-child{grid-column:1/-1}.zs .cel.c5.zdelen>*:last-child .leeg{aspect-ratio:8/3}}
+
+/* M0.14: de elementen van de app opnieuw getekend, met een korte beweging */
+.zs .zdelen svg{display:block;width:100%;height:100%;font-family:inherit}
+.zs .zdelen .zsom{font-size:28px;font-weight:600;letter-spacing:-.02em;fill:#111}
+.zs .zdelen .zk{font-size:12px;font-weight:500;fill:#111}
+.zs .zdelen .st1{font-size:15px}
+.zs .zdelen .zopen{stroke:#111;stroke-width:2}.zs .zdelen .zopen.dun{stroke-width:1.5}
+.zs .zdelen .as{stroke:#111;stroke-width:1}
+.zs .zdelen .boog{fill:none;stroke:#111;stroke-width:1.25;stroke-dasharray:1;stroke-dashoffset:0}
+.zs .zdelen .eind{fill:#eceae5;stroke:#d8432b;stroke-width:1.5}
+.zs .zdelen .st.vol{fill:#111}.zs .zdelen .st.af{fill:none;stroke:#d8432b;stroke-width:1.25}.zs .zdelen .st.leeg{fill:none;stroke:#b9b7b0;stroke-width:1;stroke-dasharray:2 3}
+.zs .zdelen .chip rect{fill:#fff;stroke:#111;stroke-width:1}
+.zs .zdelen .terug{fill:#d8432b}.zs .zdelen .terugboog{stroke:#d8432b}
+.zs .zdelen .va,.zs .zdelen .vc{opacity:0}
+.zs .zdelen .weg{opacity:.14}
+@keyframes zteken{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes zin{from{opacity:0}to{opacity:1}}
+@keyframes zreis{from{transform:translate(var(--dx),var(--dy));fill:#d8432b}to{transform:none;fill:#111}}
+@keyframes zva{0%,28%{opacity:1}33%,95%{opacity:0}100%{opacity:1}}
+@keyframes zvb{0%,28%{opacity:0}33%,61%{opacity:1}66%,100%{opacity:0}}
+@keyframes zvc{0%,61%{opacity:0}66%,95%{opacity:1}100%{opacity:0}}
+@keyframes zweg{0%,25%{opacity:1}100%{opacity:.14}}
+@media (prefers-reduced-motion:no-preference){
+ .zs .speel .reis .l16{--dx:-150px;--dy:-106px;animation:zreis .9s cubic-bezier(.4,0,.2,1) both}
+ .zs .speel .reis .m6{--dx:-44px;--dy:-48px;animation:zreis .9s cubic-bezier(.4,0,.2,1) .15s both}
+ .zs .speel .reis .m2{--dx:28px;--dy:-58px;animation:zreis .9s cubic-bezier(.4,0,.2,1) .15s both}
+ .zs .speel .reis .b1{animation:zteken .7s ease 1s both}
+ .zs .speel .reis .b2{animation:zteken .6s ease 1.6s both}
+ .zs .speel .reis .l10{animation:zin .4s ease 1.5s both}
+ .zs .speel .reis .eind{animation:zin .4s ease 2.2s both}
+ .zs .speel .c1 .terug{animation:zin .3s ease .3s both}
+ .zs .speel .c2{animation:zin .35s ease .8s both}
+ .zs .speel .c3{animation:zin .35s ease 1.3s both}
+ .zs .speel .terugboog{animation:zteken .8s ease 1.7s both}
+ .zs .speel .c4{animation:zin .4s ease 2.5s both}
+ .zs .speel .vb{animation:zva 6s linear both}
+ .zs .speel .vc{animation:zvb 6s linear both}
+ .zs .speel .va{animation:zvc 6s linear both}
+ .zs .speel .weg{animation:zweg 3s ease both}
+}
+
+/* M0.15: wat je meemaakt, uit drie gebieden */
+.zs .zdelen i{white-space:nowrap}
+.zs .zdelen .kop{font-size:15px;font-weight:600}
+.zs .zdelen .land{fill:#fff;stroke:#111;stroke-width:1;stroke-linejoin:round}
+.zs .zdelen .tik{fill:none;stroke:#d8432b;stroke-width:2.25;stroke-linejoin:round}
+.zs .zdelen .buur{fill:#cfccc4;stroke:#111;stroke-width:1.75;stroke-linejoin:round}
+.zs .zdelen .lnk{font-size:11px;text-decoration:underline}.zs .zdelen .pit{fill:#d8432b;font-weight:600}
+.zs .zdelen .kz rect{fill:#fff;stroke:#111;stroke-width:1}.zs .zdelen .kl{font-size:11px}
+.zs .zdelen .thuis rect{fill:#fff;stroke:#d8432b;stroke-width:1.5}
+@media (prefers-reduced-motion:no-preference){
+ .zs .speel .tik{animation:zin .35s ease .4s both}
+ .zs .speel .buur{animation:zin .5s ease 1.5s both}
+ .zs .speel .pit{animation:zin .3s ease .4s both}
+ .zs .speel .k1{animation:zin .35s ease 1s both}
+ .zs .speel .k2{animation:zin .35s ease 1.3s both}
+ .zs .speel .k3{animation:zin .35s ease 1.6s both}
+ .zs .speel .s1{animation:zin .3s ease .2s both}
+ .zs .speel .s2{animation:zin .3s ease .7s both}
+ .zs .speel .s3{animation:zin .3s ease 1.2s both}
+ .zs .speel .thuis{animation:zin .4s ease 1.9s both}
+}
+
+/* M0.16: het blok als proef om zelf te doen */
+.zs .zproef{background:#fff;border-top:1px solid var(--lijn);border-bottom:1px solid var(--lijn);scroll-margin-top:130px}
+.zs .pkop{display:flex;align-items:baseline;justify-content:space-between;gap:20px;padding:clamp(22px,2.6cqi,34px) clamp(20px,2.4cqi,34px);border-bottom:1px solid var(--lijn)}
+.zs .pkop p{margin:0;font-size:clamp(21px,2.8cqi,34px);font-weight:300;letter-spacing:-.02em;line-height:1.1}
+.zs .ptabs{display:flex;gap:clamp(16px,2cqi,28px)}
+.zs .ptabs button{appearance:none;background:none;border:0;border-bottom:2px solid transparent;padding:6px 0;font:inherit;font-size:clamp(16px,1.75cqi,21px);color:#8b8a85;cursor:pointer;min-height:44px;transition:color .25s,border-color .25s}
+.zs .ptabs button[aria-selected=true]{color:#111;font-weight:600;border-bottom-color:#111}
+.zs .pvlak{display:grid;grid-template-columns:1.618fr 1fr;min-height:clamp(380px,34cqi,460px);outline:0}
+.zs .plinks{padding:clamp(24px,3cqi,44px) clamp(20px,2.4cqi,34px);display:flex;flex-direction:column;gap:18px;justify-content:center;min-width:0}
+.zs .pkruim{display:flex;flex-wrap:wrap;gap:8px;min-height:28px}
+.zs .pkr{font-size:13px;color:#5c5b57;border:1px solid var(--lijn);padding:4px 10px;white-space:nowrap}
+.zs .pkr.nu{border-color:#111;color:#111}
+.zs .psom,.zs .pzin{margin:0;font-weight:600;letter-spacing:-.02em;line-height:1.1;display:flex;flex-wrap:wrap;align-items:baseline;gap:.28em}
+.zs .psom{font-size:clamp(40px,5.6cqi,68px);font-variant-numeric:tabular-nums}
+.zs .pzin{font-size:clamp(28px,3.6cqi,44px)}
+.zs .pww{font-weight:300;color:#8b8a85}
+.zs .pslot{display:inline-block;min-width:1.5em;border-bottom:3px solid #d8432b;color:#b5321d;text-align:center;min-height:1.1em}
+.zs .klaar .pslot{border-bottom-color:transparent;color:#111}
+.zs .pveld{font:inherit;color:#b5321d;border:0;border-bottom:3px solid #d8432b;background:none;width:5.2em;padding:0 2px;outline:0;border-radius:0}
+.zs .pveld:focus-visible{outline:0;border-bottom-color:#111}
+.zs .pstip{display:grid;grid-template-columns:repeat(10,auto);gap:7px;justify-content:start}
+.zs .pstip i{width:clamp(13px,1.5cqi,18px);aspect-ratio:1;border-radius:50%;box-sizing:border-box}
+.zs .pstip .vol{background:#111}.zs .pstip .af{border:1.5px solid #d8432b}.zs .pstip .leeg{border:1px dashed #c9c6be}
+.zs .pmeld{margin:0;min-height:1.4em;font-size:clamp(16px,1.75cqi,21px);font-weight:600}
+.zs .pvraag{margin:0;font-size:clamp(16px,1.75cqi,21px)}
+.zs .ptoets{display:grid;grid-template-columns:repeat(5,1fr);grid-auto-rows:1fr;border-left:1px solid var(--lijn);align-content:stretch}
+.zs .pt{appearance:none;border:0;border-right:1px solid var(--lijn);border-bottom:1px solid var(--lijn);background:#fff;font:inherit;font-size:clamp(18px,2cqi,24px);font-weight:500;color:#111;min-height:56px;cursor:pointer;transition:background-color .2s,color .2s}
+.zs .pt:nth-child(5n){border-right:0}
+.zs .pt.wis{grid-column:span 2;font-size:16px}.zs .pt.ok{grid-column:span 3;background:#111;color:#fff;border-right:0;font-size:16px;font-weight:600}
+.zs .ptaal{display:flex;flex-direction:column;justify-content:center;gap:10px;padding:clamp(20px,2.4cqi,34px);border-left:1px solid var(--lijn)}
+.zs .ptaal .pt.ok{border:0;min-height:58px}
+.zs .pchip{appearance:none;background:#fff;border:1px solid #111;font:inherit;font-size:13px;color:#111;padding:8px 14px;cursor:pointer;min-height:36px;transition:background-color .2s,color .2s,opacity .2s}
+.zs .pchip.pkeus{font-size:16px;min-height:52px;text-align:left;padding:0 18px}
+.zs .pchip:disabled{opacity:.3;cursor:default}
+.zs .pvoet{grid-column:1/-1;border-top:1px solid var(--lijn);padding:12px clamp(20px,2.4cqi,34px);display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center;min-height:44px}
+.zs .plink{appearance:none;background:none;border:0;padding:8px 0;font:inherit;font-size:13px;color:#5c5b57;text-decoration:underline;text-underline-offset:3px;cursor:pointer;align-self:flex-start}
+.zs .pwat{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-left:auto}
+.zs .pklein{font-size:13px;color:#5c5b57}
+@media (hover:hover){.zs .pt:hover{background:#111;color:#fff}.zs .pt.ok:hover{background:#3a3a3a}.zs .pchip:not(:disabled):hover{background:#111;color:#fff}.zs .ptabs button:hover,.zs .plink:hover{color:#111}}
+@container (max-width:720px){
+ .zs .pkop{flex-direction:column;gap:6px}
+ .zs .pvlak{grid-template-columns:1fr;min-height:0}
+ .zs .plinks{min-height:230px}
+ .zs .ptoets,.zs .ptaal{border-left:0;border-top:1px solid var(--lijn)}
+ .zs .pwat{margin-left:0}
+}
+
+/* M0.17: uitleg in het vlak, geen regel onderaan */
+.zs .plinks{justify-content:flex-start}
+.zs .phulp{appearance:none;align-self:flex-start;background:#fff;border:1px solid #111;font:inherit;font-size:13px;color:#111;padding:0 14px;min-height:44px;cursor:pointer;transition:background-color .2s,color .2s}
+.zs .phulp[aria-expanded=true]{background:#111;color:#fff}
+.zs .puit{display:flex;flex-direction:column;gap:14px}
+.zs .ptitel{margin:0;font-size:13px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#b5321d}
+.zs .puit ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}
+.zs .puit li{font-size:clamp(16px,1.75cqi,21px);line-height:1.35;padding-left:18px;position:relative}
+.zs .puit li::before{content:"";position:absolute;left:0;top:.62em;width:8px;height:1px;background:#111}
+.zs .plijn{width:min(100%,420px);height:auto;font-family:inherit}
+.zs .plijn .as{stroke:#111;stroke-width:1}.zs .plijn .boog{fill:none;stroke:#d8432b;stroke-width:1.5}.zs .plijn text{font-size:11px;fill:#111}
+.zs .phint{margin:0;font-size:clamp(16px,1.75cqi,21px);line-height:1.35;border-left:2px solid #d8432b;padding-left:14px}
+.zs .pveld.los{font-size:clamp(28px,3.6cqi,44px);font-weight:600;width:100%;box-sizing:border-box}
+.zs .psom{margin-top:auto}.zs .pzin{margin-top:auto}
+.zs .pmeld{margin-bottom:auto}
+@media (hover:hover){.zs .phulp:hover{background:#111;color:#fff}}
+
+/* M0.18: de tussenvraag staat bij haar keuzes, het woord in de zin kleurt mee */
+.zs .ptaal .pvraag{font-weight:600;line-height:1.3;margin-bottom:6px}
+.zs .ptaal .phint{font-size:16px;margin:2px 0 6px}
+.zs .pzin .pwijs,.zs .pzin .pww.pwijs{color:#b5321d;transition:color .25s}
+
+/* M0.19: rekenen met alle soorten sommen; telefoonblok; Tussenstap bij de som */
+.zs .pwerk{display:flex;flex-direction:column;gap:14px;flex:1;justify-content:center}
+.zs .pwerk[hidden],.zs .puit[hidden],.zs .ptus[hidden],.zs .pmodel[hidden]{display:none}
+.zs .psom{flex-wrap:wrap;margin-top:0}
+.zs .ptus{border-left:2px solid #d8432b;padding-left:14px;display:flex;flex-direction:column;gap:6px}
+.zs .ptk{margin:0;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline}
+.zs .pjouw{font-size:13px;color:#5c5b57}
+.zs .plabel{font-size:13px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#b5321d}
+.zs .ptus .phint{border:0;padding:0}
+.zs .ptoets.tel{grid-template-columns:repeat(3,1fr)}
+.zs .ptoets.tel .pt{border-right:1px solid var(--lijn)}
+.zs .ptoets.tel .pt:nth-child(3n){border-right:0}
+.zs .ptoets.tel .pt.wis{grid-column:auto;font-size:16px}
+.zs .ptoets.tel .pt.ok{grid-column:1/-1;border-right:0}
+.zs .pmodel{min-height:0}
+.zs .rk-strip{display:flex;gap:6px;margin-bottom:6px}
+.zs .rk-cell{width:clamp(13px,1.5cqi,18px);aspect-ratio:1;border-radius:50%;border:1px dashed #c9c6be;box-sizing:border-box;display:block}
+.zs .rk-cell.v{background:#111;border:0}.zs .rk-cell.l{border:1.5px solid #d8432b}
+.zs .rk-cell.x{border:1.5px solid #d8432b;background:linear-gradient(135deg,transparent 44%,#d8432b 44% 56%,transparent 56%)}
+.zs .rk-grid{display:grid;gap:4px;max-width:260px}
+.zs .rk-grid .rk-cell{width:auto;border-radius:2px;border:0;background:#111}
+.zs .rk-grid .rk-cell.l{background:#b9b7b0}.zs .rk-grid .rk-cell.x{background:none;border:1px solid #111}
+.zs .rk-skip{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:13px;color:#5c5b57;margin-top:6px}
+.zs .rk-bar{position:relative;height:14px;border:1px solid #111;max-width:260px}.zs .rk-bar span{display:block;height:100%;background:#111}.zs .rk-bar b{position:absolute;left:calc(100% + 8px);top:-3px;font-size:13px;font-weight:500}
+.zs .rk-line{width:min(100%,420px);height:auto;font-family:inherit}
+.zs .rk-line .as{stroke:#111;stroke-width:1}.zs .rk-line .boog{fill:none;stroke:#d8432b;stroke-width:1.5}.zs .rk-line text{font-size:10px;fill:#111}.zs .rk-line .lab{font-size:11px;font-weight:600}.zs .rk-line .merk{fill:#d8432b}
+.zs .rk-vb{margin-top:4px}
+.zs .rk-vb-rij{display:flex;gap:6px;margin-bottom:6px}
+.zs .rk-vb-rij i{width:16px;height:16px;border-radius:50%;border:1px dashed #c9c6be;box-sizing:border-box;display:block}
+.zs .rk-vb-rij i.v{background:#111;border:0}.zs .rk-vb-rij i.n{border:1.5px solid #d8432b}
+.zs .rk-vb-lijn{width:min(100%,420px);height:auto;font-family:inherit}
+.zs .rk-vb-as,.zs .rk-vb-tik{stroke:#111;stroke-width:1}.zs .rk-vb-boog{fill:none;stroke:#d8432b;stroke-width:1.5}
+.zs .rk-vb-lab,.zs .rk-vb-getal{font-size:11px;fill:#111;text-anchor:middle}
+.zs .rk-vb-rooster{display:grid;gap:4px;max-width:240px}.zs .rk-vb-rooster i{aspect-ratio:1;background:#111;display:block}.zs .rk-vb-rooster i.n{background:#d8432b}
+.zs .rk-vb-delen{display:flex;gap:4px;max-width:420px}.zs .rk-vb-delen span{flex:1;border:1px solid #111;text-align:center;font-size:13px;padding:6px 0;min-width:0}.zs .rk-vb-delen span.v{background:#111;color:#fff}
+.zs .rk-vb-onder{font-size:13px;color:#5c5b57;margin:6px 0 0}
+.zs .rk-vb-groepen{display:flex;flex-wrap:wrap;gap:8px}.zs .rk-vb-groepen span{display:flex;gap:3px;border:1px solid #111;padding:4px}.zs .rk-vb-groepen i{width:8px;height:8px;border-radius:50%;background:#111;display:block}
+.zs .rk-vb-volgorde{display:flex;flex-direction:column;gap:6px;font-size:21px}.zs .rk-vb-volgorde u{text-decoration-color:#d8432b;text-underline-offset:4px}
+@container (max-width:720px){.zs .ptoets.tel .pt{min-height:52px}}
+
+/* M0.20: het vlak van rekenen ligt vast; de inhoud past zich aan de plek aan */
+.zs .pvlak[data-tab=rekenen]{min-height:0}
+.zs .pvlak[data-tab=rekenen] .plinks{height:clamp(410px,41cqi,500px);box-sizing:border-box;gap:0;overflow:hidden;justify-content:flex-start}
+.zs .pvlak[data-tab=rekenen] .pwerk{display:grid;grid-template-rows:30px 82px auto minmax(0,1fr);gap:10px;flex:1;min-height:0;align-content:start;justify-content:stretch}
+.zs .pvlak[data-tab=rekenen] .pwerk[hidden]{display:none}
+.zs .pvlak[data-tab=rekenen] .pkruim{min-height:0;height:30px;overflow:hidden;flex-wrap:nowrap}
+.zs .pvlak[data-tab=rekenen] .pkr{font-size:clamp(13px,1.35cqi,16px);padding:3px 10px}
+.zs .pvlak[data-tab=rekenen] .ptus{height:82px;overflow:hidden;box-sizing:border-box}
+.zs .pvlak[data-tab=rekenen] .ptus[hidden],.zs .pvlak[data-tab=rekenen] .pmodel[hidden]{display:block;visibility:hidden}
+.zs .pvlak[data-tab=rekenen] .ptus[hidden]{display:flex}
+.zs .pvlak[data-tab=rekenen] .ptus .phint{font-size:clamp(15px,1.6cqi,19px);line-height:1.3}
+.zs .pvlak[data-tab=rekenen] .psom{white-space:nowrap;flex-wrap:nowrap;margin:0;min-height:1.1em}
+.zs .psom.lang{font-size:clamp(27px,4.2cqi,52px)}
+.zs .pvlak[data-tab=rekenen] .psom.klein{font-size:clamp(18px,2.2cqi,26px);white-space:normal;flex-wrap:wrap;letter-spacing:-.01em;min-height:2.3em;align-content:flex-start}
+.zs .psom.klein .pslot{border-bottom-width:2px}
+.zs .pvlak[data-tab=rekenen] .pmodel{overflow:hidden;min-height:0}
+.zs .pvlak[data-tab=rekenen] .pmodel:has(.rk-grid){display:flex;gap:14px;align-items:flex-start}
+.zs .pmodel:has(.rk-grid) .rk-skip{margin-top:0;max-width:220px}
+.zs .rk-grid{--c:8px;gap:2px;max-width:none;width:max-content}
+.zs .rk-grid .rk-cell{width:var(--c);height:var(--c);aspect-ratio:auto;border-radius:1px}
+.zs .rk-skip{margin-top:4px;font-size:12px;gap:2px 8px}
+.zs .rk-line{width:min(100%,420px);max-height:100%}
+.zs .pvlak[data-tab=rekenen] .puit{flex:1;min-height:0;overflow:auto}
+.zs .rk-vb-rooster{width:max-content;max-width:none;gap:3px}.zs .rk-vb-rooster i{width:10px}
+@container (max-width:720px){
+ .zs .pvlak[data-tab=rekenen] .plinks{height:392px;min-height:0;padding-top:20px;padding-bottom:16px}
+ .zs .pvlak[data-tab=rekenen] .pwerk{grid-template-rows:28px 80px auto minmax(0,1fr);gap:8px}
+ .zs .pvlak[data-tab=rekenen] .puit li{font-size:15px}
+}
+
+/* M0.21: taal met de drie trainingen van de app, in één kolom; de vormen van de app in de stijl van de website */
+.zs .pvlak[data-tab=taal]{grid-template-columns:1fr;min-height:0}
+.zs .ptl{min-height:clamp(430px,40cqi,500px);box-sizing:border-box;gap:14px;justify-content:flex-start}
+.zs .ptl .pwerk{display:flex;flex-direction:column;gap:16px;justify-content:flex-start;flex:1;padding-top:clamp(8px,2cqi,28px)}
+.zs .ptl .pwerk[hidden]{display:none}
+.zs .ptl .puit{flex:1}
+.zs .phulp[hidden]{display:none}
+.zs .pkop2{margin:0;font-size:clamp(16px,1.75cqi,21px);color:#5c5b57;min-height:1.3em}.zs .pkop2 b{color:#111;font-weight:600}
+.zs .ptaalbord .pl-card{display:flex;flex-direction:column;gap:16px;align-items:flex-start}
+.zs .ptaalbord .pl-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.zs .ptaalbord .pl-row:empty,.zs .ptaalbord .sp-step:empty,.zs .ptaalbord .gr-step:empty,.zs .ptaalbord .ww-steps:empty{display:none}
+.zs .ptaalbord .pl-btn{appearance:none;background:#111;color:#fff;border:1px solid #111;border-radius:0;font:inherit;font-size:16px;font-weight:600;min-height:52px;padding:0 24px;cursor:pointer;transition:background-color .2s,color .2s,opacity .2s}
+.zs .ptaalbord .pl-btn.quiet{background:#fff;color:#111;font-weight:500}
+.zs .ptaalbord .pl-btn:disabled{opacity:.28;cursor:default}
+.zs .ptaalbord.klaar .pl-btn:disabled:not(.quiet){opacity:0}
+.zs .ptaalbord.klaar .pl-btn.quiet:not(:disabled){background:#111;color:#fff}
+.zs .ptaalbord .pl-note{font-size:13px;color:#5c5b57;width:100%;margin:0}
+.zs .ptaalbord .sp-head{display:flex}
+.zs .ptaalbord .sp-frame,.zs .ptaalbord .ww-zin{margin:0;font-size:clamp(26px,3.6cqi,44px);font-weight:600;letter-spacing:-.02em;line-height:1.15}
+.zs .ptaalbord .sp-gap{color:#d8432b}
+.zs .ptaalbord .sp-choice{font-size:clamp(20px,2.2cqi,26px);min-width:8ch}
+.zs .ptaalbord .sp-in{font:inherit;font-size:clamp(22px,2.6cqi,32px);font-weight:600;color:#b5321d;border:0;border-bottom:3px solid #d8432b;background:none;width:min(100%,11em);padding:6px 2px;outline:0;border-radius:0;min-height:52px;box-sizing:border-box}
+.zs .ptaalbord .sp-in:focus-visible{outline:0;border-bottom-color:#111}
+.zs .ptaalbord .sp-in:disabled{color:#111;border-bottom-color:var(--lijn);opacity:1;-webkit-text-fill-color:#111}
+.zs .ptaalbord .sp-step,.zs .ptaalbord .gr-step{display:flex;flex-wrap:wrap;gap:10px}
+.zs .ptaalbord .ww-steps{display:flex;flex-wrap:wrap;gap:8px}
+.zs .ptaalbord .ww-steps span{font-size:13px;color:#5c5b57;border:1px solid var(--lijn);padding:4px 10px}
+.zs .gr-zin{margin:0;font-size:clamp(22px,2.9cqi,36px);font-weight:500;letter-spacing:-.01em;line-height:1.7;display:flex;flex-wrap:wrap;gap:2px 4px;align-items:baseline}
+.zs .gr-w{appearance:none;font:inherit;color:#111;background:none;border:0;border-bottom:2px solid var(--lijn);border-radius:0;padding:0 5px;cursor:pointer;transition:background-color .2s,color .2s,border-color .2s}
+.zs .gr-w.on{background:#111;color:#fff;border-bottom-color:#111}
+.zs .gr-w[disabled]{cursor:default}
+.zs .gr-w[disabled]:not(.on){border-bottom-color:transparent;color:#111}
+.zs .gr-w.gr-vast{border-bottom-color:transparent;padding:0 3px;cursor:default}
+.zs .gr-w.gr-gz,.zs .gr-w.gr-kw{border-bottom:3px solid #d8432b;font-weight:600}
+.zs .gr-w.gr-nd{border-bottom:3px dashed #d8432b;font-weight:600}
+.zs .gr-w.gr-ow{border-bottom:2px solid #111}
+.zs .gr-eind{display:inline-flex;align-items:baseline}
+.zs .gr-zin-bouw{position:relative;padding-bottom:14px}.zs .gr-zin-bouw.gr-met-boog{padding-top:20px}
+.zs .gr-bogen{position:absolute;left:0;top:0;overflow:visible;pointer-events:none}
+.zs .gr-band{fill:none;stroke:#d8432b;stroke-width:1.5;stroke-linejoin:round}
+.zs .gr-boog{fill:none;stroke:#5c5b57;stroke-width:1.5;stroke-dasharray:2 5;stroke-linecap:round}
+.zs .ptaalbord .gr-bouw{display:none}
+.zs .gr-opt.gr-long{font-size:16px;white-space:normal;text-align:left;line-height:1.3;padding:12px 18px;font-weight:500}
+.zs .gr-uitleg{margin-top:4px}
+.zs .gr-vb{display:flex;flex-direction:column;gap:6px;margin:6px 0}
+.zs .gr-vb-zin{font-size:clamp(18px,2cqi,24px)}.zs .gr-vb-naam{font-size:13px;color:#5c5b57}
+.zs .gr-w.gr-klein{font-size:inherit}
+@media (hover:hover){.zs .ptaalbord .pl-btn.quiet:not(:disabled):hover,.zs .gr-w:not([disabled]):hover{background:#111;color:#fff}.zs .ptaalbord .pl-btn:not(.quiet):not(:disabled):hover{background:#3a3a3a}}
+@container (max-width:720px){.zs .ptl{min-height:440px}.zs .ptaalbord .pl-btn{min-height:48px;padding:0 18px}}
+
+/* M0.22: één raster en één reeks afstanden (13, 21, 34, 55) voor beide tabs; de uitleg in het negatief; de steunkleur als één waarde */
+.zs{--steun:#111;--op-steun:#fff;--acc-op-steun:#ff7a5c;--lijn-op-steun:rgba(255,255,255,.28);--a1:13px;--a2:21px;--a3:34px;--a4:55px}
+.zs .pvlak .plinks{padding:clamp(21px,2.8cqi,34px);gap:0;justify-content:flex-start;transition:background-color .25s,color .25s}
+.zs .pvlak .phulp{min-height:44px;padding:0 16px;font-size:13px;margin:0 0 var(--a3);align-self:flex-start;border-color:#111;transition:background-color .25s,color .25s,border-color .25s}
+.zs .pvlak .phulp[aria-expanded=true]{background:none;color:var(--op-steun);border-color:var(--op-steun)}
+.zs .pvlak .pkop2{margin:0 0 var(--a1);font-size:clamp(14px,1.5cqi,18px);line-height:1.3;min-height:1.3em;color:#5c5b57}
+.zs .pvlak .pwerk{padding-top:0;gap:0}
+/* de tussenstap als één groep: label, tekst, en de keuzes of het beeld, met één lijn erlangs */
+.zs .pgroep{border-left:2px solid #d8432b;padding-left:var(--a2);display:flex;flex-direction:column;gap:var(--a1);margin-top:var(--a3)}
+.zs .pgroep.leeg{display:none}
+.zs .pgroep .ptus{border:0;padding:0;height:auto;overflow:visible;gap:6px}
+.zs .pgroep .pjouw{color:#5c5b57}
+.zs .pgroep .phint{font-size:clamp(16px,1.75cqi,21px);line-height:1.35;margin:0;max-width:34em}
+/* rekenen: vaste plekken */
+.zs .pvlak[data-tab=rekenen] .plinks{height:clamp(440px,45cqi,545px);overflow:hidden}
+.zs .pvlak[data-tab=rekenen] .pwerk{display:grid;grid-template-rows:auto auto minmax(0,1fr);gap:0;align-content:start}
+.zs .pvlak[data-tab=rekenen] .pgroep{min-height:0;overflow:hidden;margin-top:var(--a3);align-self:start;max-height:calc(100% - var(--a3));box-sizing:border-box}
+.zs .pvlak[data-tab=rekenen] .pgroep.leeg{display:flex;visibility:hidden}
+.zs .pvlak[data-tab=rekenen] .pkruim{height:auto;min-height:0;flex-wrap:wrap;overflow:visible;gap:var(--a1) 8px}
+.zs .pvlak[data-tab=rekenen] .pkruim:empty{display:none}
+.zs .pvlak[data-tab=rekenen] .ptus{height:auto;overflow:visible}
+.zs .pvlak[data-tab=rekenen] .ptus[hidden]{display:none}
+.zs .pvlak[data-tab=rekenen] .pmodel{flex:1;min-height:0}
+.zs .pvlak[data-tab=rekenen] .pmodel[hidden],.zs .pvlak[data-tab=rekenen] .pmodel:empty{display:none}
+/* taal: dezelfde plekken; de invoer op de maat van de zin */
+.zs .ptl{min-height:clamp(440px,45cqi,545px)}
+.zs .ptl .pwerk{justify-content:flex-start;gap:0;padding-top:0}
+.zs .ptaalbord .pl-card{gap:var(--a2)}
+.zs .ptaalbord .pl-row{gap:var(--a1) var(--a2);align-items:flex-end}
+.zs .ptaalbord .sp-step,.zs .ptaalbord .gr-step,.zs .pgroep .sp-step{gap:var(--a1)}
+.zs .ptaalbord .sp-frame,.zs .ptaalbord .ww-zin,.zs .ptaalbord .sp-in{font-size:clamp(26px,3.6cqi,44px);font-weight:600;letter-spacing:-.02em;line-height:1.15}
+.zs .ptaalbord .sp-in{min-height:var(--a4);padding:0 2px 4px;width:min(100%,9em)}
+.zs .ptaalbord .pl-btn{min-height:var(--a4);padding:0 28px}
+.zs .ptaalbord .pl-note{margin:0 0 -8px}
+.zs .ptaalbord .pgroep{margin-top:var(--a1);align-self:stretch}
+.zs .gr-zin{line-height:1.6}
+/* de steunkleur op alles wat omslaat */
+.zs .pt.ok,.zs .ptaalbord .pl-btn:not(.quiet),.zs .gr-w.on{background:var(--steun);color:var(--op-steun);border-color:var(--steun)}
+.zs .ptaalbord.klaar .pl-btn.quiet:not(:disabled){background:var(--steun);color:var(--op-steun);border-color:var(--steun)}
+@media (hover:hover){
+ .zs .pt:hover,.zs .pchip:not(:disabled):hover,.zs .ptaalbord .pl-btn.quiet:not(:disabled):hover,.zs .gr-w:not([disabled]):hover,.zs .knop2:hover,.zs .cel.c3>*:hover{background:var(--steun);color:var(--op-steun)}
+ .zs .cel.c3>*:hover .lb{color:var(--acc-op-steun)}
+ .zs .pt.ok:hover,.zs .ptaalbord .pl-btn:not(.quiet):not(:disabled):hover,.zs .knop2.donker:hover{background:color-mix(in srgb,var(--steun) 82%,var(--op-steun))}
+ .zs .pvlak .phulp[aria-expanded=false]:hover{background:var(--steun);color:var(--op-steun);border-color:var(--steun)}
+ .zs .pvlak .phulp[aria-expanded=true]:hover{background:var(--op-steun);color:var(--steun)}
+}
+/* de uitleg in het negatief */
+.zs .plinks.uit{background:var(--steun);color:var(--op-steun)}
+.zs .pvlak .puit{display:flex;flex-direction:column;gap:0;flex:1;min-height:0;overflow:auto;max-width:36em}
+.zs .pvlak .puit[hidden]{display:none}
+.zs .puit .ptitel{color:var(--acc-op-steun);margin:0 0 var(--a1)}
+.zs .puit .plead{margin:0 0 var(--a2);font-size:clamp(20px,2.3cqi,28px);font-weight:300;letter-spacing:-.02em;line-height:1.15}
+.zs .puit .prijen{list-style:none;margin:0;padding:0;counter-reset:rij;border-top:1px solid var(--lijn-op-steun)}
+.zs .puit .prijen li{counter-increment:rij;display:grid;grid-template-columns:2.2em 1fr;padding:10px 0;border-bottom:1px solid var(--lijn-op-steun);font-size:clamp(15px,1.5cqi,18px);line-height:1.35}
+.zs .puit .prijen li::before{content:counter(rij,decimal-leading-zero);position:static;width:auto;height:auto;background:none;font-size:13px;font-weight:600;letter-spacing:.08em;opacity:.7;padding-top:.3em}
+.zs .puit .rk-vb,.zs .puit .gr-uitleg{margin-top:var(--a2)}
+.zs .uit .rk-vb-rij i{border-color:var(--lijn-op-steun)}.zs .uit .rk-vb-rij i.v{background:var(--op-steun)}.zs .uit .rk-vb-rij i.n{border-color:var(--acc-op-steun)}
+.zs .uit .rk-vb-as,.zs .uit .rk-vb-tik{stroke:var(--op-steun)}.zs .uit .rk-vb-boog{stroke:var(--acc-op-steun)}.zs .uit .rk-vb-lab,.zs .uit .rk-vb-getal{fill:var(--op-steun)}
+.zs .uit .rk-vb-rooster i{background:var(--op-steun)}.zs .uit .rk-vb-rooster i.n{background:var(--acc-op-steun)}
+.zs .uit .rk-vb-delen span{border-color:var(--op-steun)}.zs .uit .rk-vb-delen span.v{background:var(--op-steun);color:var(--steun)}
+.zs .uit .rk-vb-onder,.zs .uit .gr-vb-naam{color:var(--op-steun);opacity:.7}
+.zs .uit .rk-vb-groepen span{border-color:var(--op-steun)}.zs .uit .rk-vb-groepen i{background:var(--op-steun)}
+.zs .uit .rk-vb-volgorde u{text-decoration-color:var(--acc-op-steun)}
+.zs .uit .gr-w{color:var(--op-steun)}.zs .uit .gr-w.gr-gz,.zs .uit .gr-w.gr-kw,.zs .uit .gr-w.gr-nd{border-bottom-color:var(--acc-op-steun)}.zs .uit .gr-w.gr-ow{border-bottom-color:var(--op-steun)}
+.zs .uit :focus-visible{outline-color:var(--acc-op-steun)}
+@container (max-width:720px){
+ .zs .pvlak[data-tab=rekenen] .plinks{height:470px;padding:21px}
+ .zs .ptl{min-height:470px}
+ .zs .pvlak .phulp{margin-bottom:var(--a2)}
+ .zs .pgroep{margin-top:var(--a2);padding-left:var(--a1)}
+ .zs .pvlak[data-tab=rekenen] .pgroep{margin-top:var(--a2)}
+ .zs .ptaalbord .pl-row{gap:var(--a1)}
+ .zs .pgroep .sp-step .pl-btn,.zs .ptaalbord .gr-opt{flex:1 1 100%}
+}
+
+/* M0.23: drie vlakken (wit = jouw werk, lichtgrijs = hulp, donkergrijs = uitleg); één tempo voor de overgangen */
+.zs{--uitleg:#5c5b57;--op-uitleg:#fff;--hulp:#f1f0ec;--tempo:.34s;--curve:cubic-bezier(.2,.7,.2,1)}
+.zs .pvlak .plinks{transition:background-color var(--tempo) var(--curve),color var(--tempo) var(--curve)}
+.zs .pvlak .plinks.uit{--steun:var(--uitleg);--op-steun:var(--op-uitleg);--acc-op-steun:#ffb9a8;--lijn-op-steun:rgba(255,255,255,.32);background:var(--uitleg);color:var(--op-uitleg)}
+.zs .pvlak .puit .ptitel{color:var(--op-uitleg);opacity:.8}
+.zs .zproef .pvlak .pgroep{border-left:0;background:var(--hulp);padding:var(--a2);gap:var(--a1)}
+.zs .zproef .pvlak .pgroep .ptk{gap:4px var(--a2);align-items:baseline}
+.zs .zproef .pvlak .pgroep .pjouw,.zs .zproef .pvlak .pgroep .phint{font-size:clamp(15px,1.6cqi,19px);line-height:1.3;color:#111}
+.zs .zproef .pvlak .pgroep .pjouw b{font-weight:700}
+.zs .pgroep .pl-btn,.zs .pgroep .pchip,.zs .pgroep .pkr{background:#fff}
+.zs .zproef .pvlak[data-tab=rekenen] .pgroep{margin-top:var(--a2);padding:var(--a1) var(--a2);max-height:calc(100% - var(--a2));gap:10px}
+@keyframes pin{from{opacity:0;transform:translateY(8px)}}
+.zs .pvlak .puit:not([hidden]),.zs .pvlak .pwerk:not([hidden]),.zs .pvlak .pgroep:not(.leeg){animation:pin var(--tempo) var(--curve) both}
+.zs .pvlak .pgroep .phint{animation:pop var(--tempo) var(--curve) both}
+@keyframes pop{from{opacity:0}}
+.zs .pvlak .pmodel>*{animation:pop var(--tempo) var(--curve) both}
+.zs .pt,.zs .pl-btn,.zs .pchip,.zs .gr-w{transition:background-color .2s var(--curve),color .2s var(--curve),border-color .2s var(--curve),opacity .2s var(--curve)}
+@container (max-width:720px){.zs .zproef .pvlak .pgroep{padding:var(--a1)}}
+@media (prefers-reduced-motion:reduce){.zs .pvlak *,.zs .pvlak{animation:none!important;transition:none!important}}
+
 .zs .zheld{height:clamp(560px,100svh,900px)}
 @container (max-width:720px){.zs .zheld{height:auto}.zs .knop2{margin-top:22px}.zs .knop2.donker{margin-top:0}.zs .zwat{grid-template-columns:1fr;gap:22px}.zs .zheld canvas{aspect-ratio:auto;height:clamp(260px,calc(100svh - 430px),520px)}}
 </style>
@@ -98,32 +501,1308 @@ html,body{margin:0;background:#f1f0ec}
       <div class="wl"><span class="lb">De wereld</span><p class="h1"><span class="a">Eerst een naam op de kaart.</span><span class="b">Dan weet je waar je bent.</span></p></div>
       <div class="wl"><span class="lb">Trainen</span><p class="h1"><span class="a">Elke dag een stukje.</span><span class="b">Je merkt het zelf.</span></p></div>
      </div>
+     <div class="stippen" id="stippen" hidden></div>
      <p class="zwhy">Zonata is trainen tot het vanzelf gaat. Zodat een kind vertrouwt op wat het kan.</p>
     </div>
-    <a class="knop2">Probeer een training<i>→</i></a>
+    <a role="button" tabindex="0" class="knop2">Probeer een training<i>→</i></a>
    </div>
+   
   </div>
 
-  <div class="zplek"><p>Zo voelt trainen.</p></div>
+  <div class="zproef" id="proef">
+   <div class="pkop"><p>Zo voelt trainen.</p><div class="ptabs" role="tablist" aria-label="Kies een training"><button role="tab" data-t="rekenen">Rekenen</button><button role="tab" data-t="taal">Taal</button></div></div>
+   <div class="pvlak" id="pvlak" tabindex="-1" aria-live="polite"></div>
+  </div>
 
   <div class="cel c3">
    <div><span class="lb">De wereld</span><strong>Weten waar alles ligt.</strong></div>
    <div><span class="lb">Taal</span><strong>Opschrijven wat je bedenkt.</strong></div>
-   <div><span class="lb">Rekenen</span><strong>Sommen die vanzelf gaan. Ruimte om te denken.</strong></div>
+   <div><span class="lb">Rekenen</span><strong>Je hoofd vrij houden om te denken.</strong></div>
   </div>
 
-  <div class="zwat"><p>Rekenen, taal en de wereld. Gewoon trainen.</p><div class="winkels"><a class="knop2 donker">App Store<i>→</i></a><a class="knop2 donker">Google Play<i>→</i></a></div></div>
+  <div class="zwat"><p>Rekenen, taal en de wereld. Gewoon trainen.</p><div class="winkels"><a role="button" tabindex="0" class="knop2 donker">App Store<i>→</i></a><a role="button" tabindex="0" class="knop2 donker">Google Play<i>→</i></a></div></div>
 
   <div class="kl"><ul><li>Wat je kind traint, blijft op het eigen apparaat.</li><li>In beeld staat alleen de training.</li><li>Eigen tempo. Stoppen kan altijd.</li></ul></div>
  </main>
 <script type="module">
-{const wl=[...document.querySelectorAll('#wissel .wl')];let n=0,tm=0;
+{const wl=[...document.querySelectorAll('#wissel .wl')],st=document.getElementById('stippen');let n=0,tm=0;
  const rust=matchMedia('(prefers-reduced-motion: reduce)').matches;
- const toon=k=>{n=(k+wl.length)%wl.length;wl.forEach((e,i)=>e.classList.toggle('on',i===n))};
+ const toon=k=>{n=(k+wl.length)%wl.length;wl.forEach((e,i)=>e.classList.toggle('on',i===n));[...st.children].forEach((b,i)=>b.setAttribute('aria-pressed',i===n))};
  const loop=()=>{clearInterval(tm);if(!rust)tm=setInterval(()=>toon(n+1),7000)};
+ wl.forEach((e,i)=>{const b=document.createElement('button');b.setAttribute('aria-label','Regel '+(i+1)+': '+e.querySelector('.lb').textContent);b.onclick=()=>{toon(i);loop()};st.append(b)});
  const gl=document.querySelector('.zs .zglas');gl.addEventListener('pointerenter',()=>clearInterval(tm));gl.addEventListener('pointerleave',loop);
  toon(0);loop()}
-try{const {maakBos}=await import('./bos.js');maakBos(document.getElementById('bos'))}catch(e){document.getElementById('bos').classList.add('geen3d');console.warn('bos',e)}
+
+{const vlak=document.getElementById('pvlak');if(vlak){
+ const tabs=[...document.querySelectorAll('#proef [role=tab]')];
+ const h=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+ let tab=Math.random()<.5?'rekenen':'taal';
+ /* de uitleg: kopje, de eerste regel groot, de rest als genummerde rijen, het beeld onderaan */
+ const rustig=matchMedia('(prefers-reduced-motion:reduce)').matches,vloei=e=>{if(e&&!rustig&&e.animate)e.animate([{opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'none'}],{duration:340,easing:'cubic-bezier(.2,.7,.2,1)'})};
+  const vulUitleg=(doel,R,kl)=>{doel.textContent='';doel.append(h('p','ptitel',R.title));const r=R.lines||[];if(r[0])doel.append(h('p','plead',r[0]));
+  if(r.length>1){const ol=h('ol','prijen');r.slice(1).forEach(t=>ol.append(h('li','',t)));doel.append(ol)}
+  if(R.html){const b=h('div',kl);b.innerHTML=R.html;doel.append(b)}};
+ /* de steunkleur: één waarde (--steun); de tekst erop wordt wit of zwart naar wat leesbaar is */
+ {const zs=document.getElementById('zs'),m=getComputedStyle(zs).getPropertyValue('--steun').trim()||'#111',c=document.createElement('canvas').getContext('2d');c.fillStyle=m;c.fillRect(0,0,1,1);
+  const [r,g,b]=c.getImageData(0,0,1,1).data,lin=v=>{v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)},Lm=.2126*lin(r)+.7152*lin(g)+.0722*lin(b),licht=(Lm+.05)/.05>1.05/(Lm+.05);
+  zs.style.setProperty('--op-steun',licht?'#111':'#fff');zs.style.setProperty('--acc-op-steun',licht?'#b5321d':'#ff7a5c');zs.style.setProperty('--lijn-op-steun',licht?'rgba(17,17,17,.22)':'rgba(255,255,255,.28)')}
+ /* ---------- rekenen: alle soorten sommen van de rekenmuur. De sommen, de tussenstappen en de uitleg hieronder zijn
+    overgenomen uit src/rekenen.js van de app (0.34.15); alleen het tekenen is van de website. ---------- */
+ const reken=(()=>{
+  const MIN="−",rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),pick=a=>a[Math.floor(Math.random()*a.length)],choose=(ctx,c)=>pick(c),sleep=ms=>new Promise(r=>setTimeout(r,ms));
+  let run=0,el={},readFn=null,typed="",cur=null,open=false,tried=null,inStap=false;const terug=[];
+  const leeft=n=>n===run&&tab==='rekenen'&&el.som&&el.som.isConnected;
+  const key = it => `${it.type}:${it.a}:${it.b}`;
+function fromKey(k){ const [type, a, b] = k.split(":"); return mk(type, +a, +b); }
+function mk(type, a, b, swap){
+  // bij keer-sommen is a altijd de tafel (sleutel x:<tafel>:<n>); swap toont de som als n × tafel
+  const it = {type, a, b};
+  switch (type){
+    case "m": it.ans = 10 - a; it.eq = `${a} + ? = 10`; it.label = `${a} + ? = 10`; break;
+    case "s": it.ans = a - b; it.eq = `${a} = ${b} + ?`; it.label = `${a} = ${b} + ?`; break;
+    case "g": it.ans = a + b; it.eq = `${a} + ${b} = ?`; it.label = `${a} + ${b}`; break;
+    case "t": it.ans = a - b; it.eq = `${a} ${MIN} ${b} = ?`; it.label = `${a} ${MIN} ${b}`; break;
+    case "j": it.ans = a + b; it.eq = b >= 0 ? `${a} + ${b} = ?` : `${a} ${MIN} ${-b} = ?`; it.label = b >= 0 ? `${a} + ${b}` : `${a} ${MIN} ${-b}`; break;
+    case "h": it.ans = a + b; it.eq = `${a} + ${b} = ?`; it.label = `${a} + ${b}`; break;
+    case "k": it.ans = a - b; it.eq = `${a} ${MIN} ${b} = ?`; it.label = `${a} ${MIN} ${b}`; break;
+    case "x": it.ans = a * b; it.eq = swap ? `${b} × ${a} = ?` : `${a} × ${b} = ?`; it.label = it.eq.replace(" = ?", ""); break;
+    case "d": it.ans = a / b; it.eq = `${a} : ${b} = ?`; it.label = `${a} : ${b}`; break;
+    case "H": it.ans = a + b; it.eq = b >= 0 ? `${a} + ${b} = ?` : `${a} ${MIN} ${-b} = ?`; it.label = it.eq.replace(" = ?", ""); break;                       // sprongen over een honderdtal
+    case "c": it.ans = dec(a + b); it.eq = b >= 0 ? `${dec(a)} + ${dec(b)} = ?` : `${dec(a)} ${MIN} ${dec(-b)} = ?`; it.label = it.eq.replace(" = ?", ""); break;   // tienden over de 1 (a, b in tienden)
+    case "p": it.ans = a * b / 100; it.eq = `${a}% van ${b} = ?`; it.label = it.eq.replace(" = ?", ""); break;
+    case "b": { const n = Math.floor(a / 100), teller = a % 100; it.ans = b / n * teller; it.eq = `${teller}/${n} van ${b} = ?`; it.label = it.eq.replace(" = ?", ""); break; }  // a = teller + 100·noemer
+    case "v": { const [x, y, z] = [Math.floor(a / 100), a % 100, b]; const vorm = z >= 1000 ? 2 : z >= 500 ? 1 : 0; const c = z % 500 % 1000; it.v = [x, y, c, vorm];
+      if (vorm === 0){ it.ans = x + y * c; it.eq = `${x} + ${y} × ${c} = ?`; } else if (vorm === 1){ it.ans = (x + y) * c; it.eq = `(${x} + ${y}) × ${c} = ?`; } else { it.ans = x * y - c; it.eq = `${x} × ${y} ${MIN} ${c} = ?`; }
+      it.label = it.eq.replace(" = ?", ""); break; }
+  }
+  it.key = key(it);
+  return it;
+}
+const dec = t => (t < 0 ? "-" : "") + Math.floor(Math.abs(t) / 10) + "," + Math.abs(t) % 10;    // tienden → "1,3"
+const norm = v => String(v).trim().replace(".", ",").replace(/^(\d+),0$/, "$1");
+const fact = it => it.eq.replace("?", String(it.ans)).replace(" = ?", "");
+const STONES = [
+  {id: "D1", name: "splitsen en samen 10", short: "Samen 10", gen(ctx){
+    const c = []; for (let a = 1; a <= 9; a++) c.push(mk("m", a, 0)); for (let n = 3; n <= 9; n++) for (let a = 1; a < n; a++) c.push(mk("s", n, a)); return choose(ctx, c); }},
+  {id: "D2", name: "sprongen van 10 tot 100", short: "Sprongen", gen(ctx){
+    const c = []; for (let i = 0; i < 14; i++){ const a = rnd(11, 89), plus = Math.random() < .6; const step = 10 * rnd(1, 4); if (plus && a + step <= 100) c.push(mk("j", a, step)); else if (!plus && a - step >= 0) c.push(mk("j", a, -step)); } return c.length ? choose(ctx, c) : mk("j", 34, 10); }},
+  {id: "D3", name: "de brug over 10", short: "Brug over 10", gen(ctx){
+    const c = []; for (let a = 6; a <= 9; a++) for (let b = 2; b <= 9; b++) if (a + b > 10) c.push(mk("g", a, b)); for (let s = 11; s <= 18; s++) for (let b = 2; b <= 9; b++) if (s - b < 10 && s - b >= 1) c.push(mk("t", s, b)); return choose(ctx, c); }},
+  {id: "D4", name: "de brug over een tiental tot 100", short: "Brug tot 100", gen(ctx){
+    const c = []; for (let i = 0; i < 14; i++){ if (Math.random() < .55){ const a = rnd(12, 88); const u = a % 10; const b = rnd(10 - u + 1, 9); if (b >= 2 && b <= 9 && a + b <= 100 && u > 0) c.push(mk("h", a, b)); } else { const a = rnd(21, 99); const u = a % 10; const b = rnd(u + 1, 9); if (u < 9 && b >= 2 && a - b >= 1) c.push(mk("k", a, b)); } } return c.length ? choose(ctx, c) : mk("h", 57, 8); }},
+  {id: "D5a", name: "tafels van 1 tot 5 en 10", short: "Tafels 1-5, 10", gen(ctx){
+    const c = []; for (const t of [2, 3, 4, 5, 10]) for (let n = 1; n <= 10; n++){ c.push(mk("x", t, n, Math.random() < .5)); c.push(mk("d", t * n, t)); } return choose(ctx, c); }},
+  {id: "D5b", name: "tafels van 6 tot 9", short: "Tafels 6-9", gen(ctx){
+    const c = []; for (const t of [6, 7, 8, 9]) for (let n = 1; n <= 10; n++){ c.push(mk("x", t, n, Math.random() < .5)); c.push(mk("d", t * n, t)); } return choose(ctx, c); }},
+  {id: "D6", name: "sprongen over een honderdtal, tot 1000", short: "Tot 1000", requires: ["D4"], gen(ctx){
+    const c = []; for (let i = 0; i < 14; i++){ const a = 10 * rnd(11, 89); const u = a % 100; if (Math.random() < .55){ const b = 10 * rnd((100 - u) / 10 + 1, 9); if (b <= 90 && a + b <= 1000) c.push(mk("H", a, b)); } else { const b = 10 * rnd(u / 10 + 1, 9); if (u < 90 && b <= 90 && a - b >= 0) c.push(mk("H", a, -b)); } } return c.length ? choose(ctx, c) : mk("H", 370, 50); }},
+  {id: "D7", name: "kommagetallen: tienden over de 1", short: "Kommagetallen", requires: ["D3"], gen(ctx){
+    const c = []; for (let i = 0; i < 14; i++){ const a = rnd(1, 39); const u = a % 10; if (Math.random() < .55){ const b = rnd(10 - u + 1, 9); if (u > 0 && b >= 2) c.push(mk("c", a, b)); } else { const b = rnd(u + 1, 9); if (u < 9 && b >= 2 && a - b >= 1) c.push(mk("c", a, -b)); } } return c.length ? choose(ctx, c) : mk("c", 8, 5); }},
+  {id: "D8", name: "procenten via 10% en 1%", short: "Procenten", requires: ["D2", "D5a"], gen(ctx){
+    const c = []; for (let i = 0; i < 14; i++){ const p = pick([10, 50, 25, 20, 5, 1, 75]); const n = p === 25 || p === 75 ? 20 * rnd(1, 20) : p === 5 ? 20 * rnd(1, 25) : p === 1 ? 100 * rnd(1, 9) : 10 * rnd(2, 50); c.push(mk("p", p, n)); } return choose(ctx, c); }},
+  {id: "D9", name: "een breuk van een getal", short: "Breuk van", requires: ["D5b"], gen(ctx){
+    const c = []; for (let i = 0; i < 14; i++){ const n = pick([2, 3, 4, 5, 6, 8, 10]); const teller = Math.random() < .5 ? 1 : rnd(2, n - 1); c.push(mk("b", 100 * n + teller, n * rnd(2, 12))); } return choose(ctx, c); }},
+  {id: "D10", name: "bewerkingsvolgorde", short: "Volgorde", requires: ["D4", "D5b"], gen(ctx){
+    const c = []; for (let i = 0; i < 14; i++){ const vorm = rnd(0, 2); const x = rnd(2, 9), y = rnd(2, 9), z = rnd(2, 9); c.push(mk("v", 100 * x + y, z + (vorm === 1 ? 500 : vorm === 2 ? 1000 : 0))); } return choose(ctx, c); }}
+];
+
+  const slotje=()=>{const s=el.som&&el.som.querySelector('.pslot');if(s){s.textContent=typed;s.classList.toggle('vol',!!typed)}};
+  function press(k){ if(open){zetUitleg(false);if(k==="klaar"||k==="wis")return}
+   if(!readFn)return;
+   if(k==="wis"){typed=typed.slice(0,-1);slotje();return}
+   if(k==="klaar"){if(typed!==""&&typed!==","){const v=typed.includes(",")?typed:+typed,f=readFn;typed="";readFn=null;f(v)}return}
+   if(k===","&&(typed.includes(",")||!typed))return;
+   if(typed.length<5){typed+=k;slotje()} }
+  function read(eq){ const n=run; if(!leeft(n))return new Promise(()=>{});
+   typed="";el.som.textContent="";el.som.className='psom'+(/[a-zà-ü]{4,}/i.test(eq)?' klein':String(eq).length>11?' lang':'');const d=String(eq).split("?");
+   if(d[0].trim())el.som.append(d[0].trim());el.som.append(h('span','pslot',''));if(d[1]&&d[1].trim())el.som.append(d[1].trim());
+   return new Promise(res=>{readFn=v=>{if(leeft(n))res(v)}}) }
+  function trail(lines){ if(!el.trail||!el.trail.isConnected)return;el.trail.textContent="";lines.forEach((l,i)=>el.trail.append(h('span','pkr'+(i===lines.length-1&&lines.length>1?' nu':''),l))) }
+  function show(html){ if(el.model&&el.model.isConnected){el.model.innerHTML=html;el.model.hidden=false} }
+  function hideModel(){ if(el.model)el.model.hidden=true }
+  function clearModel(){ if(el.model){el.model.innerHTML="";el.model.hidden=false} }
+  function frames(groups){ const cells=[];for(const g of groups)for(let i=0;i<g.n;i++)cells.push(g.cls);
+   const strips=Math.max(1,Math.ceil(cells.length/10));let o="";
+   for(let s=0;s<Math.min(strips,4);s++){o+='<div class="rk-strip">';for(let i=0;i<10;i++){const c=cells[s*10+i];o+='<span class="rk-cell '+(c||"")+'"></span>'}o+='</div>'}show(o) }
+  function numberLine(from,to,jumps,mark){
+   const lo=Math.floor(Math.min(from,to,...jumps.map(j=>j[0]+j[1]))/10)*10,hi=Math.ceil(Math.max(from,to,...jumps.map(j=>j[0]+j[1]))/10)*10+(lo===Math.ceil(Math.max(from,to)/10)*10?10:0);
+   const W=300,x=v=>10+(v-lo)/Math.max(1,hi-lo)*(W-20);
+   let s='<svg class="rk-line" viewBox="0 0 '+W+' 70" aria-hidden="true"><line x1="10" y1="48" x2="'+(W-10)+'" y2="48" class="as"/>';
+   for(let v=lo;v<=hi;v+=(hi-lo>40?10:1)){const big=v%10===0;s+='<line x1="'+x(v)+'" y1="'+(big?40:44)+'" x2="'+x(v)+'" y2="'+(big?56:52)+'" class="as"/>';if(big)s+='<text x="'+x(v)+'" y="68" text-anchor="middle">'+v+'</text>'}
+   for(const [a,d,lab] of jumps){const x1=x(a),x2=x(a+d),mid=(x1+x2)/2;s+='<path d="M'+x1+' 46 Q '+mid+' 8 '+x2+' 46" class="boog"/><text x="'+mid+'" y="20" text-anchor="middle" class="lab">'+lab+'</text>'}
+   if(mark!=null)s+='<circle cx="'+x(mark)+'" cy="48" r="5" class="merk"/>';
+   show(s+'</svg>') }
+  function tableGrid(t,n){ let o='<div class="rk-grid" style="grid-template-columns:repeat('+Math.min(n,10)+',var(--c,8px))">';
+   for(let i=0;i<n*t;i++)o+='<span class="rk-cell '+(Math.floor(i/n)%2?"l":"v")+'"></span>';
+   show(o+'</div><div class="rk-skip">'+Array.from({length:n},(_,i)=>'<span>'+t*(i+1)+'</span>').join("")+'</div>') }
+  const fb={ tried(v){tried=v;tekenFb()}, step(t){fb.t=t;tekenFb()}, clear(){fb.t="";tekenFb()}, t:"" };
+  function tekenFb(){ if(!el.fb||!el.fb.isConnected)return;el.fb.textContent="";
+   if(!inStap&&!fb.t){el.fb.hidden=true;el.groep.classList.add('leeg');return} el.fb.hidden=false;el.groep.classList.remove('leeg');
+   const k=h('p','ptk');if(tried!=null){const j=h('span','pjouw','Jouw antwoord: ');j.append(h('b','',String(tried).replace(".",",")));k.append(j)}k.append(h('span','plabel','Tussenstap'));el.fb.append(k);
+   if(fb.t)el.fb.append(h('p','phint',fb.t)) }
+  const ctx={fb,log(){}};
+  async function solve(ctx, eq, ans, help){
+  let wrong = 0;
+  while (true){
+    const v = await read(eq);
+    if (norm(v) === norm(ans)) return wrong === 0;
+    wrong++; await help(wrong);
+  }
+}
+async function helpMaak10(ctx, a){
+  frames([{n: a, cls: "v"}]); ctx.fb.step(`Kijk naar de tienstrook: ${a} vakjes zijn vol. Hoeveel zijn er leeg?`);
+  while ((await read("? lege vakjes")) !== 10 - a) ctx.fb.step("Tel de lege vakjes één voor één.");
+  ctx.fb.step(`Ja, ${10 - a} leeg. Dus ${a} + ${10 - a} = 10. Nu de som zelf.`);
+}
+async function helpSplits(ctx, n, a){
+  frames([{n: a, cls: "v"}, {n: n - a, cls: "l"}]); ctx.fb.step(`Er zijn ${n} stippen. ${a} zijn zwart. Hoeveel hebben een rode rand?`);
+  while ((await read("? stippen met een rode rand")) !== n - a) ctx.fb.step("Tel alleen de stippen met een rode rand.");
+  ctx.fb.step(`Ja. ${n} is ${a} en ${n - a}. Nu de som zelf.`);
+}
+async function stepsBrug(ctx, a, b){            // a + b over een tiental, in stappen
+  const tien = Math.ceil(a / 10) * 10, r1 = tien - a, r2 = b - r1;
+  trail([`${a} + ${b}`, `eerst naar ${tien}`]);
+  await solve(ctx, `${a} + ? = ${tien}`, r1, async () => { tien === 10 ? await helpMaak10(ctx, a) : (numberLine(a, tien, [[a, r1, "+" + r1]], tien), ctx.fb.step(`Van ${a} naar ${tien} is een sprong van ${r1}.`)); });
+  ctx.fb.clear(); clearModel(); trail([`${a} + ${b}`, `${a} + ${r1} = ${tien}`, `splits de ${b}`]);
+  await solve(ctx, `${b} = ${r1} + ?`, r2, async () => helpSplits(ctx, b, r1));
+  ctx.fb.clear(); clearModel(); trail([`${a} + ${b}`, `${a} + ${r1} = ${tien}`, `${b} = ${r1} + ${r2}`]);
+  await solve(ctx, `${tien} + ${r2} = ?`, tien + r2, async () => { numberLine(tien, tien + r2, [[tien, r2, "+" + r2]], null); ctx.fb.step(`${tien} en ${r2} erbij.`); });
+  ctx.fb.clear(); clearModel(); trail([]);
+}
+async function stepsTerug(ctx, c, b){           // c - b terug over een tiental
+  const tien = Math.floor(c / 10) * 10, r1 = c - tien, r2 = b - r1;
+  trail([`${c} ${MIN} ${b}`, `eerst terug naar ${tien}`]);
+  await solve(ctx, `${c} ${MIN} ? = ${tien}`, r1, async () => { numberLine(tien, c, [[c, -r1, MIN + r1]], tien); ctx.fb.step(`${c} is ${tien} en ${r1}. Hoeveel eraf om op ${tien} te komen?`); });
+  ctx.fb.clear(); clearModel(); trail([`${c} ${MIN} ${b}`, `${c} ${MIN} ${r1} = ${tien}`, `splits de ${b}`]);
+  await solve(ctx, `${b} = ${r1} + ?`, r2, async () => helpSplits(ctx, b, r1));
+  ctx.fb.clear(); clearModel(); trail([`${c} ${MIN} ${b}`, `${c} ${MIN} ${r1} = ${tien}`, `${b} = ${r1} + ${r2}`]);
+  await solve(ctx, `${tien} ${MIN} ${r2} = ?`, tien - r2, async () => { tien === 10 ? frames([{n: 10 - r2, cls: "v"}, {n: r2, cls: "x"}]) : numberLine(tien - r2, tien, [[tien, -r2, MIN + r2]], null); ctx.fb.step(`Haal ${r2} weg van ${tien}.`); });
+  ctx.fb.clear(); clearModel(); trail([]);
+}
+async function stepsSprong(ctx, it){
+  const d = it.b, n = Math.abs(d) / 10; let cur = it.a;
+  for (let i = 0; i < n; i++){
+    const nxt = cur + (d > 0 ? 10 : -10);
+    trail([it.label, `sprong ${i + 1} van ${n}`]); numberLine(it.a, it.ans, [[cur, d > 0 ? 10 : -10, d > 0 ? "+10" : MIN + "10"]], cur);
+    await solve(ctx, `${cur} ${d > 0 ? "+" : MIN} 10 = ?`, nxt, async () => { ctx.fb.step(`Alleen het tiental verandert: ${cur} wordt ${nxt}. De ${cur % 10} blijft staan.`); });
+    cur = nxt; ctx.fb.clear();
+  }
+  clearModel(); trail([]);
+}
+async function stepsTafel(ctx, it){
+  // via de sprongen: t, 2t, 3t ... tot n×t; of via 5× / 10× als steun
+  const t = it.type === "x" ? it.a : it.b;
+  const n = it.type === "x" ? it.b : it.ans;
+  const anchor = n > 5 ? 5 : 0;
+  if (anchor){ trail([it.label, `eerst 5 × ${t}`]); tableGrid(t, 5); await solve(ctx, `5 × ${t} = ?`, 5 * t, async () => ctx.fb.step(`Tel in sprongen van ${t}: ${Array.from({length: 5}, (_, i) => t * (i + 1)).join(", ")}.`)); ctx.fb.clear(); }
+  let cur = anchor * t;
+  for (let i = anchor + 1; i <= n; i++){
+    trail([it.label, `sprong ${i}: ${cur} + ${t}`]); tableGrid(t, i);
+    await solve(ctx, `${cur} + ${t} = ?`, cur + t, async () => ctx.fb.step(`Nog één sprong van ${t} erbij.`));
+    cur += t; ctx.fb.clear();
+  }
+  if (it.type === "d") ctx.fb.step(`${n} sprongen van ${t} is ${it.a}. Dus ${it.a} : ${t} = ${n}.`);
+  clearModel(); trail([]);
+}
+
+async function stepsBrug100(ctx, it){
+  if (it.b > 0){ const hon = Math.ceil(it.a / 100) * 100, r1 = hon - it.a, r2 = it.b - r1;
+    trail([it.label, `eerst naar ${hon}`]); await solve(ctx, `${it.a} + ? = ${hon}`, r1, async () => { numberLine(it.a, hon, [[it.a, r1, "+" + r1]], hon); ctx.fb.step(`Van ${it.a} naar ${hon} is een sprong van ${r1}.`); });
+    ctx.fb.clear(); clearModel(); trail([it.label, `${it.a} + ${r1} = ${hon}`, `nog ${r2} erbij`]); await solve(ctx, `${hon} + ${r2} = ?`, hon + r2, async () => ctx.fb.step(`${hon} en ${r2} erbij.`));
+  } else { const hon = Math.floor(it.a / 100) * 100, r1 = it.a - hon, r2 = -it.b - r1;
+    trail([it.label, `eerst terug naar ${hon}`]); await solve(ctx, `${it.a} ${MIN} ? = ${hon}`, r1, async () => { numberLine(hon, it.a, [[it.a, -r1, MIN + r1]], hon); ctx.fb.step(`${it.a} is ${hon} en ${r1}.`); });
+    ctx.fb.clear(); clearModel(); trail([it.label, `${it.a} ${MIN} ${r1} = ${hon}`, `nog ${r2} eraf`]); await solve(ctx, `${hon} ${MIN} ${r2} = ?`, hon - r2, async () => ctx.fb.step(`Haal ${r2} van ${hon} af.`));
+  }
+  ctx.fb.clear(); clearModel(); trail([]);
+}
+async function stepsKomma(ctx, it){
+  const a = it.a, b = it.b;
+  if (b > 0){ const heel = Math.ceil(a / 10) * 10, r1 = heel - a, r2 = b - r1;
+    trail([it.label, `eerst naar ${dec(heel)}`]); await solve(ctx, `${dec(a)} + ? = ${dec(heel)}`, dec(r1), async () => { frames([{n: a, cls: "v"}]); ctx.fb.step(`Elk vakje is 0,1. Hoeveel vakjes tot ${dec(heel)}?`); });
+    ctx.fb.clear(); clearModel(); trail([it.label, `${dec(a)} + ${dec(r1)} = ${dec(heel)}`, `nog ${dec(r2)} erbij`]); await solve(ctx, `${dec(heel)} + ${dec(r2)} = ?`, dec(heel + r2), async () => ctx.fb.step(`${dec(heel)} en ${dec(r2)} erbij: ${dec(heel + r2)}. Typ het met een komma.`));
+  } else { const heel = Math.floor(a / 10) * 10, r1 = a - heel, r2 = -b - r1;
+    trail([it.label, `eerst terug naar ${dec(heel)}`]); await solve(ctx, `${dec(a)} ${MIN} ? = ${dec(heel)}`, dec(r1), async () => { frames([{n: a, cls: "v"}]); ctx.fb.step(`${dec(a)} is ${dec(heel)} en ${dec(r1)}.`); });
+    ctx.fb.clear(); clearModel(); trail([it.label, `${dec(a)} ${MIN} ${dec(r1)} = ${dec(heel)}`, `nog ${dec(r2)} eraf`]); await solve(ctx, `${dec(heel)} ${MIN} ${dec(r2)} = ?`, dec(heel - r2), async () => ctx.fb.step(`Haal ${dec(r2)} van ${dec(heel)} af. Typ het met een komma.`));
+  }
+  ctx.fb.clear(); clearModel(); trail([]);
+}
+async function stepsProcent(ctx, it){
+  const p = it.a, n = it.b;
+  if (p === 1 || p === 5 || p === 20 || p === 10){ trail([it.label, "eerst 10%"]); await solve(ctx, `10% van ${n} = ?`, n / 10, async () => ctx.fb.step(`10% is een tiende: ${n} : 10.`)); ctx.fb.clear();
+    if (p === 1){ trail([it.label, `10% = ${n / 10}`, "1% is nog eens : 10"]); await solve(ctx, `${n / 10} : 10 = ?`, n / 100, async () => ctx.fb.step(`1% is 10% gedeeld door 10.`)); }
+    if (p === 5){ trail([it.label, `10% = ${n / 10}`, "5% is de helft"]); await solve(ctx, `${n / 10} : 2 = ?`, n / 20, async () => ctx.fb.step(`5% is de helft van 10%.`)); }
+    if (p === 20){ trail([it.label, `10% = ${n / 10}`, "20% is twee keer"]); await solve(ctx, `2 × ${n / 10} = ?`, n / 5, async () => ctx.fb.step(`20% is twee keer 10%.`)); }
+  } else if (p === 50){ trail([it.label, "50% is de helft"]); await solve(ctx, `${n} : 2 = ?`, n / 2, async () => ctx.fb.step(`De helft van ${n}.`)); }
+  else { trail([it.label, "eerst 50%"]); await solve(ctx, `${n} : 2 = ?`, n / 2, async () => ctx.fb.step(`50% is de helft.`)); ctx.fb.clear(); trail([it.label, `50% = ${n / 2}`, "25% is de helft daarvan"]); await solve(ctx, `${n / 2} : 2 = ?`, n / 4, async () => ctx.fb.step(`25% is de helft van 50%.`));
+    if (p === 75){ ctx.fb.clear(); trail([it.label, `25% = ${n / 4}`, "75% is drie keer"]); await solve(ctx, `3 × ${n / 4} = ?`, 3 * n / 4, async () => ctx.fb.step(`75% is drie keer 25%.`)); } }
+  ctx.fb.clear(); clearModel(); trail([]);
+}
+async function stepsBreuk(ctx, it){
+  const n = Math.floor(it.a / 100), tl = it.a % 100, deel = it.b / n;
+  trail([it.label, `eerst 1/${n}`]); await solve(ctx, `${it.b} : ${n} = ?`, deel, async () => ctx.fb.step(`1/${n} van ${it.b} is ${it.b} gedeeld door ${n}. Tel in sprongen van ${n}.`));
+  if (tl > 1){ ctx.fb.clear(); trail([it.label, `1/${n} = ${deel}`, `${tl}/${n} is ${tl} keer`]); await solve(ctx, `${tl} × ${deel} = ?`, tl * deel, async () => ctx.fb.step(`${tl}/${n} is ${tl} keer zo'n deel.`)); }
+  ctx.fb.clear(); clearModel(); trail([]);
+}
+async function stepsVolgorde(ctx, it){
+  const [x, y, c, vorm] = it.v;
+  if (vorm === 0){ trail([it.label, "eerst keer"]); await solve(ctx, `${y} × ${c} = ?`, y * c, async () => ctx.fb.step(`Keer gaat voor plus. Eerst ${y} × ${c}.`)); ctx.fb.clear(); trail([it.label, `${y} × ${c} = ${y * c}`, "dan plus"]); await solve(ctx, `${x} + ${y * c} = ?`, x + y * c, async () => ctx.fb.step(`Nu ${x} erbij.`)); }
+  else if (vorm === 1){ trail([it.label, "eerst de haakjes"]); await solve(ctx, `${x} + ${y} = ?`, x + y, async () => ctx.fb.step(`Haakjes gaan voor alles.`)); ctx.fb.clear(); trail([it.label, `(${x} + ${y}) = ${x + y}`, "dan keer"]); await solve(ctx, `${x + y} × ${c} = ?`, (x + y) * c, async () => ctx.fb.step(`Nu keer ${c}.`)); }
+  else { trail([it.label, "eerst keer"]); await solve(ctx, `${x} × ${y} = ?`, x * y, async () => ctx.fb.step(`Keer gaat voor min.`)); ctx.fb.clear(); trail([it.label, `${x} × ${y} = ${x * y}`, "dan min"]); await solve(ctx, `${x * y} ${MIN} ${c} = ?`, x * y - c, async () => ctx.fb.step(`Nu ${c} eraf.`)); }
+  ctx.fb.clear(); clearModel(); trail([]);
+}
+
+const kc = n => String(n).replace(".", ",");
+function strook(cells){   // cells: lijst van "v" (er al), "n" (erbij), "" (leeg); per tien een rij
+  const rows = []; for (let i = 0; i < cells.length; i += 10) rows.push(cells.slice(i, i + 10));
+  return `<div class="rk-vb-strook">${rows.map(r => `<div class="rk-vb-rij">${r.map(c => `<i class="${c}"></i>`).join("")}</div>`).join("")}</div>`;
+}
+function lijn(from, to, jumps, marks, fmt){   // getallenlijn met boogjes; jumps: [van, naar, label]
+  fmt = fmt || (x => String(x)); const W = 300, L = 14, R = W - 14, y = 52, X = v => L + (v - from) / (to - from) * (R - L);
+  const arcs = jumps.map(([a, b, lab]) => { const xa = X(a), xb = X(b), h = Math.min(30, Math.abs(xb - xa) * .6 + 8); return `<path d="M${xa} ${y - 2} Q ${(xa + xb) / 2} ${y - 2 - h * 1.6} ${xb} ${y - 2}" class="rk-vb-boog"/><text x="${(xa + xb) / 2}" y="${y - 6 - h * .8}" class="rk-vb-lab">${lab}</text>`; }).join("");
+  const ticks = marks.map(v => `<line x1="${X(v)}" y1="${y - 5}" x2="${X(v)}" y2="${y + 5}" class="rk-vb-tik"/><text x="${X(v)}" y="${y + 20}" class="rk-vb-getal">${fmt(v)}</text>`).join("");
+  return `<svg class="rk-vb-lijn" viewBox="0 0 ${W} 80" role="img" aria-label="getallenlijn"><line x1="${L}" y1="${y}" x2="${R}" y2="${y}" class="rk-vb-as"/>${ticks}${arcs}</svg>`;
+}
+function rooster(rows, cols, nieuw){ return `<div class="rk-vb-rooster" style="grid-template-columns:repeat(${cols},1fr)">${Array.from({length: rows * cols}, (_, i) => `<i class="${Math.floor(i / cols) >= rows - nieuw ? "n" : "v"}"></i>`).join("")}</div>`; }
+function delen(n, parts, take, lab){ return `<div class="rk-vb-delen">${Array.from({length: parts}, (_, i) => `<span class="${i < take ? "v" : ""}">${lab}</span>`).join("")}</div><p class="rk-vb-onder">${kc(n)} in ${parts} gelijke stukken</p>`; }
+const dk = t => kc(Math.round(t) / 10);                                   // tienden → "0,8", "1", "1,3"
+const woord = n => ["nul", "één", "twee", "drie", "vier", "vijf"][n] || String(n);
+const reeks = (n, f) => Array.from({length: n}, (_, i) => f(i));
+const HOE = {
+  m: it => { const a = it.a; return {title: "Samen 10", lines: [`Een doos voor tien eieren, met er ${a} in.`, "De lege vakjes zijn de eieren die er nog bij passen.", `Tel de lege vakjes: zoveel moet er bij ${a} om 10 te maken.`], html: strook(reeks(10, i => i < a ? "v" : "n"))}; },
+  s: it => { const n = it.a, a = it.b; return {title: "Splitsen", lines: [`${n} knikkers in twee bakjes. In het ene bakje zitten er ${a}.`, "Samen zijn de twee bakjes weer het hele getal.", `Tel wat er in het andere bakje zit: ${n} = ${a} + ?`], html: strook(reeks(10, i => i < a ? "v" : i < n ? "n" : ""))}; },
+  j: it => { const a = it.a, d = it.b, n = Math.abs(d) / 10, s = d > 0 ? 10 : -10, pts = reeks(n + 1, i => a + i * s);
+    const lo = Math.floor(Math.min(a, a + d) / 10) * 10 - 10, hi = Math.ceil(Math.max(a, a + d) / 10) * 10 + 10;
+    return {title: "Sprongen van 10", lines: [d > 0 ? `Je hebt ${a} euro en krijgt er ${woord(n)} ${n === 1 ? "tientje" : "tientjes"} bij.` : `Je hebt ${a} euro en geeft ${woord(n)} ${n === 1 ? "tientje" : "tientjes"} uit.`, `Bij ${d > 0 ? "+" : MIN} ${Math.abs(d)} spring je ${woord(n)} keer tien ${d > 0 ? "verder" : "terug"}: ${pts.slice(0, -1).join(" → ")} → ?`, "Het getal achteraan blijft staan; alleen de tientallen veranderen."], html: lijn(lo, hi, reeks(n, i => [pts[i], pts[i + 1], (d > 0 ? "+" : MIN) + "10"]), pts.slice(0, -1))}; },
+  g: it => { const a = it.a, b = it.b, r = 10 - a, rest = b - r; return {title: "De brug over 10", lines: [`Je hebt ${a} knikkers en krijgt er ${b} bij.`, `Eerst aanvullen tot 10: ${a} + ${r} = 10.`, `De ${b} knip je in ${r} en ${rest}.`, `Dan de rest erbij: 10 + ${rest} = ?`], html: strook(reeks(20, i => i < a ? "v" : i < a + b ? "n" : ""))}; },
+  t: it => { const a = it.a, b = it.b, r = a - 10, rest = b - r; return {title: "Terug over 10", lines: [`Er liggen ${a} koekjes en je eet er ${b} op.`, `Eerst terug naar 10: ${a} ${MIN} ${r} = 10.`, `De ${b} knip je in ${r} en ${rest}.`, `Dan de rest eraf: 10 ${MIN} ${rest} = ?`], html: lijn(a - b - 2, a + 1, [[a, 10, MIN + r], [10, a - b, MIN + rest]], [10, a])}; },
+  h: it => { const a = it.a, b = it.b, t = Math.ceil(a / 10) * 10, r = t - a, rest = b - r; return {title: "De brug over een tiental", lines: [`In de bus zitten ${a} mensen en er stappen er ${b} in.`, `Eerst naar het volle tiental: ${a} + ${r} = ${t}.`, `De ${b} knip je in ${r} en ${rest}.`, `Dan de rest erbij: ${t} + ${rest} = ?`], html: lijn(a - 2, a + b + 2, [[a, t, "+" + r], [t, a + b, "+" + rest]], [a, t])}; },
+  k: it => { const a = it.a, b = it.b, t = Math.floor(a / 10) * 10, r = a - t, rest = b - r; return {title: "Terug over een tiental", lines: [`Je hebt ${a} stickers en geeft er ${b} weg.`, `Eerst terug naar het tiental: ${a} ${MIN} ${r} = ${t}.`, `De ${b} knip je in ${r} en ${rest}.`, `Dan de rest eraf: ${t} ${MIN} ${rest} = ?`], html: lijn(a - b - 2, a + 2, [[a, t, MIN + r], [t, a - b, MIN + rest]], [t, a])}; },
+  x: it => { const t = it.a, n = it.b, groot = t >= 6 && t <= 9, wie = groot ? "doosjes" : "zakjes", wat = groot ? "stiften" : "knikkers";
+    const weg = n > 5 && n < 10 ? `Je kent 5 × ${t} = ${5 * t}. Daar ${n - 5 === 1 ? "komt nog één rij" : `komen nog ${n - 5} rijen`} van ${t} bij: ${5 * t} + ${n - 5 === 1 ? t : `${n - 5} × ${t}`} = ?`
+      : n === 10 ? `Bij keer 10 schuift ${t} een plek op en komt er een 0 achter. Wat wordt het?`
+      : n === 5 ? `5 × ${t} is de helft van tien keer ${t}, en dat is ${10 * t}. Wat is de helft?`
+      : n === 1 ? `Eén rij van ${t}: zoveel is het.`
+      : `Tel in sprongen van ${t}: ${reeks(n - 1, i => (i + 1) * t).join(", ")}, en nog één sprong: ?`;
+    return {title: groot ? "Tafels van 6 tot 9" : "Tafels", lines: [`${n} ${n === 1 ? wie.replace(/jes$/, "je") : wie} met elk ${t} ${wat}.`, `${it.label} is ${n} ${n === 1 ? "rij" : "rijen"} van ${t}. Omdraaien mag: ${n} × ${t} is hetzelfde als ${t} × ${n}.`, weg], html: rooster(n, t, n > 5 && n < 10 ? n - 5 : 0)}; },
+  d: it => { const a = it.a, t = it.b; return {title: "Delen", lines: [`${a} snoepjes, eerlijk verdeeld in zakjes van ${t}.`, `${a} : ${t} betekent: hoe vaak past ${t} in ${a}?`, `Tel in sprongen van ${t} tot je bij ${a} bent. Het aantal sprongen is het antwoord.`], html: `<div class="rk-vb-groepen">${reeks(a / t, () => `<span>${"<i></i>".repeat(t)}</span>`).join("")}</div>`}; },
+  H: it => { const a = it.a, d = it.b, plus = d > 0, t = plus ? Math.floor(a / 100) * 100 + 100 : Math.floor(a / 100) * 100, r = Math.abs(t - a), b = Math.abs(d), rest = b - r;
+    const lines = [plus ? `Een boek van ${a} bladzijden, en je leest er nog ${b}.` : `Er staan ${a} stoelen en er gaan er ${b} weg.`];
+    if (r) lines.push(`Eerst naar het volle honderdtal: ${a} ${plus ? "+" : MIN} ${r} = ${t}.`, `De ${b} knip je in ${r} en ${rest}.`);
+    lines.push(`Dan de rest ${plus ? "erbij" : "eraf"}: ${t} ${plus ? "+" : MIN} ${rest} = ?`);
+    const lo = Math.min(a, a + d) - 20, hi = Math.max(a, a + d) + 20;
+    return {title: "Over een honderdtal", lines, html: lijn(lo, hi, r ? [[a, t, (plus ? "+" : MIN) + r], [t, a + d, (plus ? "+" : MIN) + rest]] : [[a, a + d, (plus ? "+" : MIN) + b]], r ? [a, t] : [a])}; },
+  c: it => { const a = it.a, d = it.b, plus = d > 0, b = Math.abs(d), h = plus ? Math.ceil(a / 10) * 10 : Math.floor(a / 10) * 10, r = Math.abs(h - a), rest = b - r;
+    return {title: "Kommagetallen: over de hele", lines: [plus ? `${dec(a)} liter melk, en er komt ${dec(b)} liter bij.` : `${dec(a)} liter melk, en je schenkt er ${dec(b)} liter uit.`, `Eerst naar ${dk(h)}: ${dec(a)} ${plus ? "+" : MIN} ${dec(r)} = ${dk(h)}.`, `Dan de rest ${plus ? "erbij" : "eraf"}: ${dk(h)} ${plus ? "+" : MIN} ${dec(rest)} = ?`, "Tien tienden is één hele."],
+      html: lijn(Math.min(a, a + d) / 10 - .2, Math.max(a, a + d) / 10 + .2, [[a / 10, h / 10, (plus ? "+" : MIN) + dec(r)], [h / 10, (a + d) / 10, (plus ? "+" : MIN) + dec(rest)]], [a / 10, h / 10], v => kc(Math.round(v * 10) / 10))}; },
+  p: it => { const pc = it.a, n = it.b, t = n / 10;
+    const weg = pc === 10 ? [`10% is een tiende: ${n} in tien gelijke stukken. Hoeveel is één stuk?`]
+      : pc === 1 ? [`1% is een honderdste: ${n} : 100 = ?`]
+      : pc === 50 ? [`50% is de helft: ${n} : 2 = ?`]
+      : pc === 25 ? [`50% is de helft: ${n} : 2 = ${kc(n / 2)}.`, `25% is daar weer de helft van: de helft van ${kc(n / 2)} = ?`]
+      : pc === 75 ? [`50% is de helft: ${kc(n / 2)}. 25% is de helft daarvan: ${kc(n / 4)}.`, `75% is 50% en 25% samen: ${kc(n / 2)} + ${kc(n / 4)} = ?`]
+      : pc === 5 ? [`10% is een tiende: ${kc(t)}.`, `5% is de helft daarvan: de helft van ${kc(t)} = ?`]
+      : [`10% is een tiende: ${kc(t)}.`, `${pc}% is ${pc / 10} keer zoveel: ${pc / 10} × ${kc(t)} = ?`];
+    return {title: "Procenten", lines: [`Korting in de winkel: ${pc}% van ${n} euro.`, ...weg], html: `<div class="rk-vb-delen">${reeks(10, i => `<span class="${i < pc / 10 ? "v" : ""}">${pc === 10 ? "?" : kc(t)}</span>`).join("")}</div><p class="rk-vb-onder">${n} in tien stukken: elk stuk is 10%</p>`}; },
+  b: it => { const no = Math.floor(it.a / 100), te = it.a % 100, n = it.b, deel = n / no;
+    return {title: "Een breuk van een getal", lines: [`${te}/${no} van ${n} snoepjes.`, te === 1 ? `De noemer zegt: ${n} in ${no} gelijke stukken. ${n} : ${no} = ?` : `De noemer zegt: ${n} in ${no} gelijke stukken. ${n} : ${no} = ${deel}.`, te === 1 ? "De teller zegt: neem er één stuk van." : `De teller zegt: neem er ${te}. ${te} × ${deel} = ?`], html: delen(n, no, te, te === 1 ? "?" : deel)}; },
+  v: it => { const [x, y, c, vorm] = it.v;
+    const [eerst, tus, dan] = vorm === 0 ? [`${y} × ${c}`, y * c, `${x} + ${y * c}`] : vorm === 1 ? [`${x} + ${y}`, x + y, `${x + y} × ${c}`] : [`${x} × ${y}`, x * y, `${x * y} ${MIN} ${c}`];
+    return {title: "Bewerkingsvolgorde", lines: ["Eerst wat tussen haakjes staat. Dan keer en gedeeld door. Dan plus en min.", `In ${it.label} gaat ${vorm === 1 ? "het stuk tussen haakjes" : "keer"} voor: ${eerst} = ${tus}.`, `Dan de rest: ${dan} = ?`], html: `<div class="rk-vb-volgorde"><span>${it.label.replace(eerst, `<u>${eerst}</u>`)}</span><span>${dan}</span><span><b>?</b></span></div>`}; }
+};
+
+  const EERST=({H: "We gaan eerst naar het volgende honderdtal.", c: "Tienden werken net als de brug over 10: eerst naar het hele getal.", p: "We beginnen met 10% of 1%.", b: "Eerst één deel, dan de rest.", v: "Eerst keer en delen, dan plus en min. Haakjes gaan voor.", m: "We tellen eerst de lege vakjes.", s: "We kijken eerst naar de stippen.", g: "We gaan via de 10.", t: "We gaan eerst terug naar de 10.", j: "Eén sprong tegelijk.", h: "We gaan eerst naar het volgende tiental.", k: "We gaan eerst terug naar het tiental.", x: "We tellen in sprongen.", d: "We tellen in sprongen tot we er zijn."});
+  function zetUitleg(aan){ open=aan&&!!cur;if(!el.uit)return;el.knop.textContent=open?'Terug':'Laat zien hoe het werkt';el.knop.setAttribute('aria-expanded',String(open));el.werk.hidden=open;el.uit.hidden=!open;el.L.classList.toggle('uit',open);
+   if(open){const f=HOE[cur.type],R=f?f(cur):null;el.uit.textContent="";if(R)vulUitleg(el.uit,R,'rk-vb')} }
+  async function ask(it){
+   cur=it;tried=null;inStap=false;fb.t="";tekenFb();clearModel();trail([]);zetUitleg(false);
+   const pv=read(it.eq);vloei(el.werk.querySelector('.psom'));const v=await pv;let mis=false;
+   if(norm(v)!==norm(it.ans)){ mis=true;inStap=true;fb.tried(v);
+    fb.step(EERST[it.type]);await sleep(1300);
+    if(it.type==="m")await helpMaak10(ctx,it.a);
+    else if(it.type==="s")await helpSplits(ctx,it.a,it.b);
+    else if(it.type==="g"||it.type==="h")await stepsBrug(ctx,it.a,it.b);
+    else if(it.type==="t"||it.type==="k")await stepsTerug(ctx,it.a,it.b);
+    else if(it.type==="j")await stepsSprong(ctx,it);
+    else if(it.type==="H")await stepsBrug100(ctx,it);
+    else if(it.type==="c")await stepsKomma(ctx,it);
+    else if(it.type==="p")await stepsProcent(ctx,it);
+    else if(it.type==="b")await stepsBreuk(ctx,it);
+    else if(it.type==="v")await stepsVolgorde(ctx,it);
+    else await stepsTafel(ctx,it);
+    trail([it.label,"en nu in één keer"]);
+    while(norm(await read(it.eq))!==norm(it.ans))fb.step("Je kwam net uit op "+it.ans+". Typ dat maar."); }
+   const s=el.som.querySelector('.pslot');if(s){s.textContent=String(it.ans);s.classList.add('vol')}el.som.classList.add('klaar');
+   inStap=false;fb.t="";tekenFb();trail([]);hideModel();
+   return mis }
+  function volgendeSom(){ terug.forEach(t=>t.over--);const i=terug.findIndex(t=>t.over<=0);
+   if(i>=0){const t=terug.splice(i,1)[0];return fromKey(t.key)}
+   return pick(STONES).gen(ctx) }
+  async function loop(n){ while(leeft(n)){ const it=volgendeSom(),mis=await ask(it);if(!leeft(n))return;if(mis)terug.push({key:it.key,over:3});await sleep(1500) } }
+  function start(){ run++;readFn=null;typed="";open=false;
+   const L=h('div','plinks'),K=h('div','ptoets tel');
+   el.knop=h('button','phulp','Laat zien hoe het werkt');el.knop.setAttribute('aria-expanded','false');el.knop.onclick=()=>zetUitleg(!open);
+   el.L=L;el.werk=h('div','pwerk');el.vraag=h('p','pkop2','Reken uit');el.trail=h('div','pkruim');el.fb=h('div','ptus');el.fb.hidden=true;el.som=h('p','psom');el.som.setAttribute('aria-live','polite');el.model=h('div','pmodel');el.model.setAttribute('aria-hidden','true');
+   el.groep=h('div','pgroep leeg');el.groep.append(el.fb,el.trail,el.model);el.werk.append(el.vraag,el.som,el.groep);el.uit=h('div','puit');el.uit.hidden=true;L.append(el.knop,el.werk,el.uit);
+   ['1','2','3','4','5','6','7','8','9',',','0','wis'].forEach(c=>{const k=h('button','pt'+(c==='wis'?' wis':''),c==='wis'?'Wis':c);k.onclick=()=>press(c);K.append(k)});
+   const ok=h('button','pt ok','Klaar');ok.onclick=()=>press('klaar');K.append(ok);
+   vlak.append(L,K);loop(run) }
+  return {start,press,stop(){run++;readFn=null}};
+ })();
+
+ /* ---------- taal: de drie taaltrainingen van de app (Eén of twee, Werkwoorden, Zinnen). De bestanden hieronder zijn
+    onveranderd overgenomen uit src/ van de app (0.34.15); ze draaien op een dunne tussenlaag (PL en ctx) van de website. ---------- */
+ const taal=(()=>{
+  const lijst=[];
+  const PL={register:T=>lijst.push(T),slug:x=>String(x),esc:x=>String(x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])),sleep:ms=>new Promise(r=>setTimeout(r,ms)),
+   rnd:(a,b)=>a+Math.floor(Math.random()*(b-a+1)),pick:a=>a[Math.floor(Math.random()*a.length)],shuffle:a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}};
+  /* ===== src/spelling.js ===== */
+  (function(PL){
+/* Training: Eén of twee v0.4 — vier stenen, grote woordbank, aanvulbaar met pakketten
+   S1 lange klank (boom → bomen) · S2 korte klank (bal → ballen) · S3 door elkaar · S4 de uitzonderingen (dag → dagen, glas → glazen) */
+(function(){
+/* ---------- woordbank: alleen enkelvoud + regel; de code maakt het meervoud ---------- */
+const LANG = "boom raam muur boot maan been vuur haan schaap peer uur spoor kroon straat meer naam baan taak haak laan traan kraan jaar paar maat plaat steen teen beer veer deel school boor toon troon loon zoon droom stroom boon noot koor oor buur schuur stuur beek week reep streep heer speer boog kool taal paal zaal schaal staal kraal kraam zaak spaak kaak graat poot sloot zool pool kraag haag daad raad draad naad zaad kleed beet spleet zoom room". split(/\s+/).filter(w => !w.includes("?")).filter(w => /(aa|ee|oo|uu)[bdgklmnprt]$/.test(w));
+const KORT = "bal kat pen pop bus kip hut mug vis pet sok bel fles ster bril bom man kam rok pot tak kan pan tas jas das bek hek nek kar bed pit zak bak rat mat lat hap kap lap map trap klap stap kus mus put rug brug kok bok blok klok stok lip pil bil wip tip rib net bes mes les stem kom ton zon bon mop dop knop stop trom tol bol rol knol mol bot mot stuk kruk lus zus kin pin spin vin zin gil mok vlek plek stek lak pak rek hak plak kop top nok schop prop ram dam bul".split(/\s+/).filter(w => !w.includes("?")).filter(w => /[aeiou][bdgklmnprst]$/.test(w) && !/(aa|ee|oo|uu|ie|oe|eu|ui|au|ou|ij|ei)/.test(w));
+const VAST = "dier boek stoel deur tuin hoed boer bier vloer koek doek broek beuk kuip duim bloem spoel kruik riem lied poel zeil trein plein".split(" ");
+const SZ = {vaas: "vazen", kaas: "kazen", baas: "bazen", raaf: "raven", graaf: "graven", poes: "poezen", neef: "neven", reus: "reuzen", muis: "muizen", huis: "huizen", brief: "brieven", dief: "dieven", roos: "rozen", doos: "dozen", hoes: "hoezen", wolf: "wolven", kalf: "kalveren", lijf: "lijven", duif: "duiven", kous: "kousen"};
+const UITZ = {dag: "dagen", weg: "wegen", glas: "glazen", schip: "schepen", stad: "steden", gat: "gaten", bad: "baden", dak: "daken", vat: "vaten", spel: "spelen", pad: "paden", slot: "sloten", lot: "loten", god: "goden", lid: "leden", blad: "bladen", schot: "schoten", hof: "hoven", staf: "staven", gebed: "gebeden", bevel: "bevelen", hol: "holen", graf: "graven", oorlog: "oorlogen"};
+
+function meervoud(ev, k){
+  if (SZ[ev]) return SZ[ev];
+  if (UITZ[ev]) return UITZ[ev];
+  if (k === "lang"){ const m = ev.match(/^(.*)(aa|ee|oo|uu)([bdgklmnprt])$/); return m ? m[1] + m[2][0] + m[3] + "en" : null; }
+  if (k === "kort"){ if (/(aa|ee|oo|uu|ie|oe|eu|ui|au|ou|ij|ei)[^aeiou]*$/.test(ev)) return null; const m = ev.match(/^(.*[aeiou])([bdgklmnprst])$/); return m ? ev + m[2] + "en" : null; }
+  if (k === "vast"){ return /(ie|oe|eu|ui|au|ou|ij|ei)[bdgklmnprst]$/.test(ev) || /[^aeiou][^aeiou]$/.test(ev) || /(auw|ouw|aai|ooi|oei|eeuw|ieuw)$/.test(ev) ? ev + "en" : null; }
+  if (k === "s"){ return /[aeiou][^aeiou]+(el|er|en|em)$|(ie|je)$/.test(ev) ? ev + "s" : null; }
+  return null;
+}
+function fout(w){
+  // de andere schrijfwijze: lang → dubbele klinker (boomen) of dubbele medeklinker (bommen); kort → enkele medeklinker (balen)
+  if (w.k === "lang"){ const m = w.ev.match(/^(.*)(aa|ee|oo|uu)([bdgklmnprt])$/); return m ? (Math.random() < .5 ? w.ev + "en" : m[1] + m[2][0] + m[3] + m[3] + "en") : w.ev + "en"; }
+  if (w.k === "kort"){ return w.ev + "en"; }
+  if (w.k === "sz"){ return Math.random() < .5 ? w.ev + "en" : w.ev + w.ev.slice(-1) + "en"; }
+  if (w.k === "vast"){ return /[aeiou]$|(aai|ooi|oei)$/.test(w.ev) ? w.ev + "ën" : w.ev + w.ev.slice(-1) + "en"; }
+  if (w.k === "s"){ return w.ev + "en"; }
+  // uitzondering: de "logische" verdubbeling
+  const m = w.ev.match(/^(.*[aeiou])([bdgklmnprst])$/); return m ? w.ev + m[2] + "en" : w.ev + "en";
+}
+const klinker = ev => (ev.match(/(aa|ee|oo|uu|[aeiou])(?=[^aeiou]*$)/) || [""])[0][0];
+const grepen = w => { const mv = w.mv; const m = mv.match(/^(.*?[aeiou]+)([^aeiou])([^aeiou]?)(en)$/); if (!m) return [mv.slice(0, -2), "en"]; return m[3] ? [m[1] + m[2], m[3] + m[4]] : [m[1], m[2] + m[4]]; };
+
+let BANK = {};
+function build(packs){
+  BANK = {};
+  const add = (ev, k, mv, bron) => { ev = String(ev || "").trim().toLowerCase(); if (!ev) return false; mv = mv || meervoud(ev, k); if (!mv) return false; BANK[ev] = {ev, mv, k, l: klinker(ev), bron}; BANK[ev].g = grepen(BANK[ev]); return true; };
+  LANG.forEach(w => add(w, "lang", null, "basis")); KORT.forEach(w => add(w, "kort", null, "basis"));
+  Object.keys(SZ).forEach(w => add(w, "sz", SZ[w], "basis")); VAST.forEach(w => add(w, "vast", null, "basis"));
+  Object.keys(UITZ).forEach(w => add(w, "uitz", UITZ[w], "basis"));
+  const guess = ev => UITZ[ev] ? "uitz" : SZ[ev] ? "sz" : /(aa|ee|oo|uu)[bdgklmnprt]$/.test(ev) ? "lang" : /[aeiou][^aeiou]+(el|er|en|em)$/.test(ev) ? "s" : (/(ie|oe|eu|ui|au|ou|ij|ei)[bdgklmnprst]$/.test(ev) || /[^aeiou][^aeiou]$/.test(ev) || /(auw|ouw|aai|ooi|oei|eeuw|ieuw)$/.test(ev)) ? "vast" : "kort";
+  for (const p of packs || []) for (const it of p.items || []) add(it.ev, it.k || (it.mv && !meervoud(it.ev, guess(it.ev)) ? "uitz" : guess(it.ev)), it.mv, p.name);
+}
+function checkPack(obj){ const bad = []; let ok = 0; for (const it of obj.items){ const ev = String(it.ev || "").toLowerCase(); const k = it.k || (UITZ[ev] ? "uitz" : SZ[ev] ? "sz" : /(aa|ee|oo|uu)[bdgklmnprt]$/.test(ev) ? "lang" : /[aeiou][^aeiou]+(el|er|en|em)$/.test(ev) ? "s" : (/(ie|oe|eu|ui|au|ou|ij|ei)[bdgklmnprst]$/.test(ev) || /[^aeiou][^aeiou]$/.test(ev) || /(auw|ouw|aai|ooi|oei|eeuw|ieuw)$/.test(ev)) ? "vast" : "kort"); if (ev && (it.mv || meervoud(ev, k))) ok++; else bad.push(ev || "?"); } return {ok, bad}; }
+const byKind = k => Object.values(BANK).filter(w => k === "mix" ? (w.k === "lang" || w.k === "kort" || w.k === "vast") : k === "uitz" ? (w.k === "uitz" || w.k === "sz" || w.k === "s") : w.k === k);
+
+function choose(ctx, cands){
+  const score = w => { const r = ctx.rec("w:" + w.ev); return (ctx.due("w:" + w.ev) ? -20 : 0) + (ctx.known("w:" + w.ev) ? 10 : 0) + (r.st > 0 && r.last === "step" ? -5 : 0) + (r.n === 0 ? -2 : 0) + (ctx.sessScore ? ctx.sessScore("w:" + w.ev) : 0) + Math.random() * 6; };
+  const w = cands.map(w => [score(w), w]).sort((a, b) => a[0] - b[0])[0][1];
+  return {key: "w:" + w.ev, w, label: w.mv};
+}
+const STONES = [
+  {id: "S1", name: "lange klank, één letter", gen: ctx => choose(ctx, byKind("lang"))},
+  {id: "S2", requires: ["S1"], name: "korte klank, dubbele medeklinker", gen: ctx => choose(ctx, byKind("kort"))},
+  {id: "S3", requires: ["S1", "S2"], name: "lang en kort door elkaar", gen: ctx => choose(ctx, byKind("mix"))},
+  {id: "S4", requires: ["S3"], name: "de rare (dag, glas, poes)", gen: ctx => choose(ctx, byKind("uitz").concat(ctx.shuffle(byKind("mix")).slice(0, 6)))}
+];
+// bij herhaling: een lang/kort-woord telt voor "door elkaar" (S3) zodra die steen in beeld is, anders voor zijn eigen steen
+const stoneOf = (k, ctx) => { const w = BANK[k.slice(2)]; if (!w) return "S1"; if (w.k === "uitz" || w.k === "sz" || w.k === "s") return "S4"; if (w.k === "vast") return "S3"; if (ctx && ctx.data.stones.S3 && ctx.data.stones.S3.n > 0) return "S3"; return w.k === "lang" ? "S1" : "S2"; };
+
+const waitBtn = box => new Promise(res => box.querySelectorAll("button:not([disabled])[data-v]").forEach(b => { b.onclick = () => res(b.dataset.v); }));
+/* tussenstap-regel (v0.7): een deelvraag die zij zelf beantwoordt, dan de regel in woorden. Het meervoud zelf (ook niet in
+   lettergrepen) staat er niet. Geeft true terug als het antwoord toch getoond moest worden. */
+async function deelvraag(ctx, box, vraag, opts, want, hint){
+  ctx.fb.step(vraag);
+  box.innerHTML = opts.map(([v, t]) => `<button type="button" class="pl-btn quiet" data-v="${v}">${ctx.esc(t)}</button>`).join("");
+  let v = await waitBtn(box);
+  while (v !== want){ box.querySelector(`[data-v="${v}"]`).disabled = true; ctx.fb.step(hint); v = await waitBtn(box); }
+  box.innerHTML = "";
+}
+async function tussenstap(ctx, w){
+  const box = document.getElementById("sp-step");
+  if (w.k === "s"){
+    await deelvraag(ctx, box, `Waar eindigt "${w.ev}" op?`, [["el", "-el, -er, -en of -em"], ["ander", "iets anders"]], "el", `Kijk naar de laatste twee letters: "${w.ev.slice(-2)}".`);
+    ctx.fb.step(`Woorden op -el, -er, -en of -em krijgen in het meervoud alleen een s. Schrijf het nu zelf.`); return;
+  }
+  if (w.k === "vast"){
+    const kl = (w.ev.match(/(ie|oe|eu|ui|au|ou|ij|ei)/) || [""])[0];
+    if (kl){ await deelvraag(ctx, box, `Staan er in "${w.ev}" twee klinkers samen die één klank maken (zoals ie, oe, ui)?`, [["ja", "Ja"], ["nee", "Nee"]], "ja", `Kijk naar "${kl}" in "${w.ev}".`);
+      ctx.fb.step(`Zo'n klank blijft hetzelfde, en de medeklinker erna blijft één letter. Je plakt er -en achter. Schrijf het nu zelf.`); return; }
+    ctx.fb.step(`In "${w.ev}" verandert niets: je plakt er alleen -en achter. Schrijf het nu zelf.`); return;
+  }
+  if (w.k === "sz"){
+    const eind = w.ev.slice(-1);
+    await deelvraag(ctx, box, `Wat hoor je aan het eind van "${w.ev}"?`, [["s", "een s"], ["f", "een f"]], eind, `Zeg "${w.ev}" hardop en luister naar de laatste klank.`);
+    ctx.fb.step(`In het meervoud wordt de ${eind} een ${eind === "s" ? "z" : "v"}: je hoort hem dan zachter. Schrijf het nu zelf.`); return;
+  }
+  if (w.k === "uitz"){
+    await deelvraag(ctx, box, `Zeg hardop: "één ${w.ev}, twee ...". Klinkt de klinker in het meervoud lang of kort?`, [["lang", "Lang"], ["kort", "Kort"]], "lang", `Zeg het nog eens: "twee ..." met een lange klank.`);
+    ctx.fb.step(`"${w.ev}" is een rare: in het meervoud wordt de klank lang. Lang aan het eind van een stukje: één letter. Schrijf het nu zelf.`); return;
+  }
+  // lang of kort: luisteren, dan de regel
+  if (ctx.canSay) ctx.say(w.ev, "woord-" + PL.slug(w.ev));
+  await deelvraag(ctx, box, `Luister naar "${w.ev}". Hoor je een lange of een korte ${w.l}?`, [["lang", "Lang"], ["kort", "Kort"]], w.k, `Luister nog eens naar "${w.ev}". Tik op Lees voor als je het wilt horen.`);
+  ctx.fb.step(w.k === "lang" ? `Een lange ${w.l}. In het meervoud eindigt het eerste stukje op de ${w.l}; dan blijft hij lang met één ${w.l}. Schrijf het nu zelf.` : `Een korte ${w.l}. Om hem kort te houden schrijf je de medeklinker erna twee keer. Schrijf het nu zelf.`);
+}
+
+/* ---------- de regel (knop "Laat de regel zien"): per steen, zodat hij bij "door elkaar" niet verraadt of de klank lang of kort is ---------- */
+const R_LANG = ["Lange klank (aa, ee, oo, uu)? In het meervoud eindigt het eerste stukje op die klank: bo-men.", "Aan het eind van een stukje blijft hij lang met één letter: boom → bomen, raam → ramen."];
+const R_KORT = ["Korte klank (a, e, i, o, u)? Dan schrijf je de medeklinker erna twee keer: bal → bal-len.", "Zo blijft de klank kort: kat → katten, pen → pennen."];
+const R_VAST = ["Twee letters die samen één klank maken (ie, oe, ui, eu, ij, ei) blijven hetzelfde: deur → deuren.", "Eindigt het woord op twee medeklinkers? Dan komt er alleen -en achter: tent → tenten."];
+const REGELS = {
+  S1: {title: "Lange klank: één letter", lines: ["Eén = enkelvoud, meer dan één = meervoud. Meestal komt er -en achter.", ...R_LANG]},
+  S2: {title: "Korte klank: dubbele medeklinker", lines: ["Eén = enkelvoud, meer dan één = meervoud. Meestal komt er -en achter.", ...R_KORT]},
+  S3: {title: "Lang of kort?", lines: ["Zeg \"twee …\" hardop en luister: is de klank lang of kort?", ...R_LANG, ...R_KORT, R_VAST[0]]},
+  S4: {title: "De rare", lines: ["Bij een paar woorden wordt de klank in het meervoud lang: dag → dagen, glas → glazen, schip → schepen.", "Soms wordt de s een z of de f een v: huis → huizen, brief → brieven.", "Woorden op -el, -er, -en of -em krijgen alleen een s: tafel → tafels.", "Zeg \"twee …\" hardop; dan hoor je het meestal."]}
+};
+/* ---------- waarom: de regel voor dit woord (na het antwoord) ---------- */
+function waarom(w){
+  const een = `Eén ${w.ev}, twee ${w.mv}.`;
+  if (w.k === "lang") return `${een} Een lange ${w.l}: ${w.g.join(" - ")}. Het eerste stukje eindigt op de ${w.l}, dus één ${w.l}.`;
+  if (w.k === "kort"){ const c = w.mv.slice(w.ev.length - 1, w.ev.length); return `${een} Een korte ${w.l}: ${w.g.join(" - ")}. De ${c} staat er twee keer; zo blijft de ${w.l} kort.`; }
+  if (w.k === "vast") return `${een} De klank verandert niet, dus er komt alleen -en achter.`;
+  if (w.k === "sz"){ const e = w.ev.slice(-1); return `${een} De ${e} wordt een ${e === "s" ? "z" : "v"}: in het meervoud hoor je hem zachter.`; }
+  if (w.k === "s") return `${een} Het eindigt op -${w.ev.slice(-2)}, dus alleen een s erachter.`;
+  return `${een} Een rare: in het meervoud wordt de klank lang.`;
+}
+const T = {
+  id: "spelling-een-of-twee", title: "Eén of twee", version: "v0.7", noun: "woorden", subject: "Spelling", glyph: "aa", tint: "#FBF1DC",
+  practices: "het meervoud: één of twee letters (bomen, ballen)",
+  rules: it => REGELS[it.stone] || REGELS.S3,
+  _test: {waarom, REGELS},
+  helps: "werkwoorden (lopen, loopt), lezen en schrijven van lange woorden",
+  stones: STONES, stoneOf, fromKey(k){ const w = BANK[k.slice(2)]; return w ? {key: k, w, label: w.mv} : null; },
+  loadContent: build, checkPack,
+  forms: { A: {name: "Kies de goede", desc: "Je ziet twee schrijfwijzen en kiest de goede."}, B: {name: "Typ het zelf", desc: "Je schrijft het meervoud zelf."} },
+  aiFact: "AI leert taal van heel veel teksten. Het schrijft woorden meestal goed, maar kan niet altijd uitleggen waarom. Jij leert hier de regel zelf.",
+  canTitle: "Deze woorden schrijf ik goed",
+  startText(ctx){ return ctx.data.sessions.length ? `We beginnen met woorden die je al goed schrijft. Daarna: ${STONES[ctx.stage - 1].name}.` : "Eén boom, twee bomen. Eén bal, twee ballen. We oefenen wanneer je één of twee letters schrijft."; },
+  keyLabel: k => (BANK[k.slice(2)] || {mv: k}).mv,
+  voiceLabel: k => `"${(BANK[k.slice(2)] || {ev: k.slice(2)}).ev}"`,   // v0.12: de stem noemt het woord in het enkelvoud; het meervoud is het antwoord
+  canDo(ctx){ return Object.keys(ctx.data.items).filter(k => ctx.known(k) && BANK[k.slice(2)]).map(k => BANK[k.slice(2)].mv).sort((a, b) => a.localeCompare(b, "nl")).slice(0, 60); },
+
+  setup(ctx){ ctx.work.innerHTML = `<div class="pl-card sp-board"><div class="sp-head"><p class="sp-frame" id="sp-frame"></p>${ctx.canSay ? `<button type="button" class="pl-btn quiet sp-saybtn" id="sp-say">Lees voor</button>` : ""}</div><div class="pl-row" id="sp-answer"></div><div class="sp-step" id="sp-step"></div></div>`; },
+
+  async ask(item, ctx){
+    const w = item.w, box = document.getElementById("sp-answer");
+    document.getElementById("sp-step").innerHTML = "";
+    document.getElementById("sp-frame").innerHTML = `Eén ${ctx.esc(w.ev)}, twee <span class="sp-gap">…</span>`;
+    ctx.setAsk("Hoe schrijf je het?", "");
+    let step = false, typingMs = 0;
+    const sup = ctx.support(item.stone);
+    const sayB = document.getElementById("sp-say"); if (sayB) sayB.onclick = () => ctx.say(`één ${w.ev}, twee ${w.mv}`, "zin-" + PL.slug(w.ev));
+    let revealed = false;
+    if (ctx.form === "B"){
+      box.innerHTML = `<label class="pl-note" for="sp-in">Typ het meervoud</label><input id="sp-in" class="sp-in" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done"><button type="button" class="pl-btn" id="sp-ok">Klaar</button>`;
+      const inp = document.getElementById("sp-in"); inp.focus();
+      let t0 = 0; inp.addEventListener("input", () => { if (!t0) t0 = performance.now(); }, {once: true});
+      const get = () => new Promise(res => { const go = () => { const v = inp.value.trim().toLowerCase(); if (v) res(v); }; document.getElementById("sp-ok").onclick = go; inp.onkeydown = e => { if (e.key === "Enter") go(); }; });
+      let v = await get(); typingMs = t0 ? performance.now() - t0 : 0;
+      let rounds = 0;
+      while (v !== w.mv){ step = true; rounds++; ctx.fb.tried(v); inp.disabled = true;
+        if (rounds >= 3){ revealed = true; ctx.fb.step(`Het is "${w.mv}". Typ het maar; het komt straks nog een keer.`); } else await tussenstap(ctx, w);
+        inp.disabled = false; inp.value = ""; inp.focus(); v = await get(); }
+      inp.disabled = true;
+    } else {
+      const opts = ctx.shuffle([w.mv, fout(w)]);
+      box.innerHTML = opts.map(o => `<button type="button" class="pl-btn quiet sp-choice" data-v="${ctx.esc(o)}">${ctx.esc(o)}</button>`).join("");
+      if (sup === "vol" && ctx.canSay) ctx.say(`één ${w.ev}, twee ${w.mv}`, "zin-" + PL.slug(w.ev));
+      const choose2 = () => new Promise(res => box.querySelectorAll(".sp-choice:not([disabled])").forEach(b => { b.onclick = () => res(b.dataset.v); }));
+      let v = await choose2();
+      // na de tussenstap staan beide keuzes er weer: de tweede poging is een echte keuze. Gaat die ook mis, dan blijft er één over (= getoond).
+      if (v !== w.mv){ step = true; ctx.fb.tried(v); box.querySelectorAll(".sp-choice").forEach(b => { b.disabled = true; }); await tussenstap(ctx, w); box.querySelectorAll(".sp-choice").forEach(b => { b.disabled = false; }); while ((v = await choose2()) !== w.mv){ revealed = true; box.querySelector(`[data-v="${v}"]`).disabled = true; } }
+      box.querySelectorAll(".sp-choice").forEach(b => { b.disabled = b.dataset.v !== w.mv; });
+    }
+    document.getElementById("sp-frame").innerHTML = `Eén ${ctx.esc(w.ev)}, twee <b>${ctx.esc(w.mv)}</b>`;
+    ctx.fb.ok(waarom(w));
+    return {first: !step, step, typingMs, support: sup, revealed};
+  }
+};
+build([]);
+PL.register(T);
+})();
+
+  })(PL);
+  /* ===== src/werkwoorden.js ===== */
+  (function(PL){
+/* Training: Werkwoorden v0.4 — werkwoordspelling uit regels (oneindig materiaal)
+   W1 stam en tegenwoordige tijd · W2 verleden tijd met 't kofschip · W3 voltooid deelwoord · W4 bijvoeglijk gebruikt voltooid deelwoord · W5 sterke werkwoorden */
+(function(){
+const {pick, shuffle} = PL;
+/* regelmatige werkwoorden: infinitief; stam en vormen worden afgeleid */
+const REG = "werken fietsen wachten praten koken spelen maken zetten pakken rennen leren tekenen horen bouwen reizen leven stoffen kloppen hopen zwaaien verven stoppen plakken landen antwoorden melden redden geloven beloven betalen vertellen verhuizen ontdekken herhalen ontmoeten knippen sturen trappen huilen gooien schudden dansen poetsen kletsen missen plukken rusten lenen tellen vissen wonen zagen kussen drukken bellen proeven durven niezen groeien wandelen".split(" ");
+const PREFIXED = new Set("geloven beloven betalen vertellen verhuizen ontdekken herhalen ontmoeten vergeten beginnen begrijpen verliezen vertrekken".split(" "));
+/* sterke werkwoorden: infinitief, vt enkelvoud, vt meervoud, voltooid deelwoord */
+const STERK = [["lopen","liep","liepen","gelopen"],["geven","gaf","gaven","gegeven"],["lezen","las","lazen","gelezen"],["zingen","zong","zongen","gezongen"],["vinden","vond","vonden","gevonden"],["slapen","sliep","sliepen","geslapen"],["drinken","dronk","dronken","gedronken"],["eten","at","aten","gegeten"],["kijken","keek","keken","gekeken"],["schrijven","schreef","schreven","geschreven"],["rijden","reed","reden","gereden"],["vliegen","vloog","vlogen","gevlogen"],["breken","brak","braken","gebroken"],["nemen","nam","namen","genomen"],["spreken","sprak","spraken","gesproken"],["vergeten","vergat","vergaten","vergeten"],["beginnen","begon","begonnen","begonnen"],["komen","kwam","kwamen","gekomen"],["bakken","bakte","bakten","gebakken"],["wassen","waste","wasten","gewassen"],["zoeken","zocht","zochten","gezocht"],["begrijpen","begreep","begrepen","begrepen"],["zwemmen","zwom","zwommen","gezwommen"],["helpen","hielp","hielpen","geholpen"],["winnen","won","wonnen","gewonnen"],["dragen","droeg","droegen","gedragen"],["roepen","riep","riepen","geroepen"],["vallen","viel","vielen","gevallen"],["blijven","bleef","bleven","gebleven"],["zitten","zat","zaten","gezeten"],["liggen","lag","lagen","gelegen"],["verliezen","verloor","verloren","verloren"],["vertrekken","vertrok","vertrokken","vertrokken"],["fluiten","floot","floten","gefloten"],["lachen","lachte","lachten","gelachen"]];
+/* gemengd: de verleden tijd gaat met 't kofschip, het voltooid deelwoord eindigt op -en (bakte, gebakken) */
+const MENG = new Set(["bakken", "wassen", "lachen"]);
+const KOFSCHIP = "tkfschxp";
+const STAM_UITZ = {komen: "kom"};
+function stam(inf){
+  if (STAM_UITZ[inf]) return STAM_UITZ[inf];
+  const pre = PREFIXED.has(inf) ? inf.match(/^(be|ge|her|ont|ver)/)[0] : "";
+  let s = inf.slice(pre.length, -2);
+  if (/(aai|ooi|oei)$/.test(s)) return pre + s;                                           // zwaaien → zwaai
+  if (/([bdfgklmnprst])\1$/.test(s)) s = s.slice(0, -1);                                  // pakken → pak
+  else { const m = s.match(/^([^aeiou]*)([aeou])([bdfgklmnprstvz])$/); if (m) s = m[1] + m[2] + m[2] + m[3]; }   // maken → maak (alleen één lettergreep); tekenen → teken blijft
+  if (/v$/.test(s)) s = s.slice(0, -1) + "f";                                              // leven → leef
+  if (/z$/.test(s)) s = s.slice(0, -1) + "s";                                              // reizen → reis
+  return pre + s;
+}
+const laatste = inf => inf.slice(0, -2).slice(-1);                      // letter vóór -en: bepaalt 't kofschip (leven → v → d)
+const isKof = inf => KOFSCHIP.includes(laatste(inf));
+const prefix = inf => PREFIXED.has(inf);
+function vormen(inf){
+  const st = stam(inf), sterk = STERK.find(x => x[0] === inf);
+  const t = isKof(inf) ? "t" : "d";
+  const tt3 = st.endsWith("t") ? st : st + "t";
+  if (sterk) return {inf, st, tt1: st, tt3, ttpl: inf, vt1: sterk[1], vtpl: sterk[2], vd: sterk[3], sterk: !MENG.has(inf), meng: MENG.has(inf), t: isKof(inf) ? "t" : "d"};
+  const vt1 = st + t + "e", vd = (prefix(inf) ? "" : "ge") + st + (st.endsWith(t) ? "" : t);
+  return {inf, st, tt1: st, tt3, ttpl: inf, vt1, vtpl: vt1 + "n", vd, t, sterk: false};
+}
+function bijv(v){ // bijvoeglijk gebruikt: de gekookte aardappel, het gebakken brood, de geredde kat
+  const vd = v.vd; if (vd.endsWith("en")) return vd;                                                        // sterk: gebakken brood
+  if (/[^aeiou][aeiou][dt]$/.test(vd) && !/(aa|ee|oo|uu|ie|oe|eu|ui|ij|ei|au|ou)[dt]$/.test(vd)) return vd + vd.slice(-1) + "e";   // gered → geredde, gezet → gezette
+  return vd + "e";                                                                                           // gekookt → gekookte, geleefd → geleefde
+}
+const SUBJ = [["ik","1"],["jij","2"],["hij","3"],["zij","3"],["het kind","3"],["de juf","3"],["mijn opa","3"],["wij","p"],["jullie","p"],["de kinderen","p"]];
+/* per werkwoord: het stukje zin en het hulpwerkwoord (h = hebben, z = zijn) dat bij precies dát stukje hoort.
+   Met een richting of eindpunt (naar school, naar huis) gaat een beweging met "zijn": ik ben naar school gefietst.
+   Elke regel is met de hand nagekeken; tests/generatoren.js houdt de hele lijst tegen een waarheidstabel. */
+const ZIN = {fluiten: ["h", "een liedje"], knippen: ["h", "het papier"], sturen: ["h", "een kaart"], trappen: ["h", "tegen de bal"], huilen: ["h", "om de film"], gooien: ["h", "de bal"], schudden: ["h", "de fles"], begrijpen: ["h", "de som"],
+  werken: ["h", "hard"], fietsen: ["z", "naar school"], wachten: ["h", "op de bus"], praten: ["h", "zachtjes"], koken: ["h", "soep"], bakken: ["h", "een taart"], spelen: ["h", "buiten"], maken: ["h", "een tekening"], zetten: ["h", "thee"], pakken: ["h", "de bal"],
+  rennen: ["z", "naar huis"], leren: ["h", "de tafels"], tekenen: ["h", "een hond"], zoeken: ["h", "de sleutel"], wassen: ["h", "de auto"], lachen: ["h", "hard"], horen: ["h", "muziek"], bouwen: ["h", "een hut"], reizen: ["z", "naar Spanje"], leven: ["h", "in de stad"],
+  stoffen: ["h", "de kast"], kloppen: ["h", "op de deur"], hopen: ["h", "op zon"], zwaaien: ["h", "naar oma"], verven: ["h", "de deur"], stoppen: ["h", "de bal"], plakken: ["h", "een sticker"], landen: ["z", "op Schiphol"], antwoorden: ["h", "op de vraag"], melden: ["h", "het aan de juf"],
+  redden: ["h", "de kat"], geloven: ["h", "het verhaal"], beloven: ["h", "het"], betalen: ["h", "de taart"], vertellen: ["h", "een verhaal"], verhuizen: ["z", "naar Delft"], ontdekken: ["h", "een nest"], herhalen: ["h", "de som"], ontmoeten: ["h", "de buurman"],
+  dansen: ["h", "op het plein"], poetsen: ["h", "de tanden"], kletsen: ["h", "met oma"], missen: ["h", "de bus"], plukken: ["h", "een bloem"], rusten: ["h", "even"], lenen: ["h", "een boek"], tellen: ["h", "de knikkers"], vissen: ["h", "in de sloot"], wonen: ["h", "in Delft"],
+  zagen: ["h", "een plank"], kussen: ["h", "oma"], drukken: ["h", "op de knop"], bellen: ["h", "opa"], proeven: ["h", "de soep"], durven: ["h", "het"], niezen: ["h", "hard"], groeien: ["z", "snel"], wandelen: ["z", "naar het park"],
+  lopen: ["z", "naar school"], geven: ["h", "een cadeau"], lezen: ["h", "een boek"], zingen: ["h", "een lied"], vinden: ["h", "een schelp"], slapen: ["h", "lang"], drinken: ["h", "melk"], eten: ["h", "een appel"], kijken: ["h", "naar de zee"], schrijven: ["h", "een brief"],
+  rijden: ["z", "naar zee"], vliegen: ["z", "naar Rome"], breken: ["h", "de vaas"], nemen: ["h", "een koek"], spreken: ["h", "zachtjes"], vergeten: ["h", "de sleutel"], beginnen: ["z", "om acht uur"], komen: ["z", "naar huis"],
+  zwemmen: ["h", "in het meer"], helpen: ["h", "de juf"], winnen: ["h", "de wedstrijd"], dragen: ["h", "de tas"], roepen: ["h", "de hond"], vallen: ["z", "van de fiets"], blijven: ["z", "thuis"], zitten: ["h", "op de bank"], liggen: ["h", "in bed"],
+  verliezen: ["h", "de wedstrijd"], vertrekken: ["z", "om negen uur"]};
+const NA = Object.fromEntries(Object.entries(ZIN).map(([k, v]) => [k, v[1]]));
+const HULP = {h: {"1": "heb", "2": "hebt", "3": "heeft", p: "hebben"}, z: {"1": "ben", "2": "bent", "3": "is", p: "zijn"}};
+const hulpVan = (inf, s) => HULP[(ZIN[inf] || ["h"])[0]][s[1]];
+const zijnWw = inf => (ZIN[inf] || ["h"])[0] === "z";
+const DING = [["de","vaas","breken"],["het","brood","bakken"],["de","deur","verven"],["de","brief","schrijven"],["de","auto","wassen"],["de","som","herhalen"],["het","boek","lezen"],["de","hut","bouwen"],["de","taart","betalen"],["de","sticker","plakken"],["de","kat","redden"],["het","lied","zingen"],["de","tekening","maken"],["de","schelp","vinden"],["het","verhaal","vertellen"],["de","thee","zetten"],["de","plank","zagen"],["de","bloem","plukken"],["het","boek","lenen"],["de","soep","proeven"],["de","wedstrijd","winnen"],["de","kast","stoffen"],["het","geld","tellen"],["de","sleutel","vergeten"]];
+
+function tt(v, s){ return s[1] === "1" ? v.tt1 : s[1] === "p" ? v.ttpl : v.tt3; }
+function vt(v, s){ return s[1] === "p" ? v.vtpl : v.vt1; }
+const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
+const STONES = [
+  {id: "W1", name: "stam en tegenwoordige tijd", gen(ctx){ const inf = pick(REG.concat(STERK.map(x => x[0]))); const v = vormen(inf), s = pick(SUBJ); return item(`tt:${inf}:${s[1]}`, v, `${cap(s[0])} ___ ${NA[inf] || ""} (${inf})`, tt(v, s), "tt", s); }},
+  {id: "W2", requires: ["W1"], name: "verleden tijd met 't kofschip", gen(ctx){ const inf = pick(REG); const v = vormen(inf), s = pick(SUBJ); return item(`vt:${inf}:${s[1] === "p" ? "p" : "s"}`, v, `Gisteren ___ ${s[0]} ${NA[inf] || ""} (${inf})`, vt(v, s), "vt", s); }},
+  {id: "W3", requires: ["W2"], name: "voltooid deelwoord", gen(ctx){ const inf = pick(REG); const v = vormen(inf), s = pick(SUBJ); const hulp = hulpVan(inf, s); return item(`vd:${inf}`, v, `${cap(s[0])} ${hulp} ${NA[inf] || ""} ___ (${inf})`, v.vd, "vd", s); }},
+  {id: "W4", requires: ["W3"], name: "bijvoeglijk gebruikt voltooid deelwoord", gen(ctx){ const d = pick(DING); const v = vormen(d[2]); return item(`bv:${d[2]}`, v, `${d[0]} ___ ${d[1]} (${d[2]})`, bijv(v), "bv", null); }},
+  {id: "W5", requires: ["W1"], name: "sterke werkwoorden", gen(ctx){ const st = pick(STERK); const v = vormen(st[0]), s = pick(SUBJ); const which = pick(["vt", "vd"]); const hulp = hulpVan(st[0], s); return which === "vt" ? item(`vt:${st[0]}:${s[1] === "p" ? "p" : "s"}`, v, `Gisteren ___ ${s[0]} ${NA[st[0]] || ""} (${st[0]})`, vt(v, s), "vt", s) : item(`vd:${st[0]}`, v, `${cap(s[0])} ${hulp} ${NA[st[0]] || ""} ___ (${st[0]})`, v.vd, "vd", s); }}
+];
+function item(key, v, zin, ans, kind, s){
+  const it = {key, v, zin, ans, kind, s, label: `${v.inf}: ${ans}`};
+  if (kind === "vd" && s) it.hulp = hulpVan(v.inf, s);
+  if (kind === "bv") it.noun = (DING.find(x => x[2] === v.inf) || ["de", "vaas"])[1];
+  return it;
+}
+/* ---------- waarom: de regel voor precies deze zin (na het antwoord, in "Gelukt") ---------- */
+const ZREDEN = {landen: "landen gaat met zijn", groeien: "groeien gaat altijd met zijn", beginnen: "beginnen gaat altijd met zijn", vallen: "vallen gaat altijd met zijn", blijven: "blijven gaat altijd met zijn", vertrekken: "vertrekken gaat altijd met zijn"};
+const zReden = inf => ZREDEN[inf] || `met een richting (${NA[inf]}) gaat ${inf} met zijn`;
+const PRE = inf => (inf.match(/^(be|ge|her|ont|ver)/) || [""])[0];
+const wieIs = s => { const w = s[0]; return s[1] === "p" ? `"${cap(w)}" is meer dan één: meervoud` : s[1] === "1" ? `"Ik"` : `"${cap(w)}" is één ${/^(jij|hij|zij)$/.test(w) ? "persoon" : "persoon of ding"}: enkelvoud`; };
+function waarom(it){
+  const v = it.v, s = it.s, pl = s && s[1] === "p";
+  if (it.kind === "tt"){
+    if (s[1] === "1") return `${wieIs(s)}: dan schrijf je alleen de stam, ${it.ans}.`;
+    if (pl) return `${wieIs(s)}. Dan schrijf je het hele werkwoord: ${it.ans}.`;
+    return `${wieIs(s)}. Dan is het stam + t: ${it.ans}.${v.st.endsWith("t") ? ` De stam "${v.st}" eindigt al op een t; er komt geen tweede bij.` : v.st.endsWith("d") ? ` Je hoort de t niet, maar hij hoort erbij: ${v.st} + t.` : ""}`;
+  }
+  if (it.kind === "vt"){
+    if (v.sterk) return `${cap(v.inf)} is een sterk werkwoord: de klank verandert (${v.inf} → ${v.vt1}) en er komt geen -te of -de achter.${pl ? ` "${cap(s[0])}" is meervoud: ${v.vtpl}.` : ""}`;
+    const l = laatste(v.inf), dubbel = v.st.endsWith(v.t) ? ` De stam eindigt al op ${v.t}, en dan komt -${v.t}e erachter: twee keer ${v.t}.` : "";
+    return `Gisteren: verleden tijd. De ${l} ${isKof(v.inf) ? "zit in" : "zit niet in"} 't kofschip, dus -${v.t}e${pl ? "n, want \"" + s[0] + "\" is meervoud" : ""}: ${it.ans}.${dubbel}${v.meng ? ` (Het voltooid deelwoord van ${v.inf} is ${v.vd}.)` : ""}`;
+  }
+  if (it.kind === "vd"){
+    const hulp = it.hulp ? `Bij "${it.hulp}" hoort het voltooid deelwoord. ` : "";
+    const zijn = zijnWw(v.inf) ? ` Het hulpwerkwoord is hier zijn, niet hebben: ${zReden(v.inf)}.` : "";
+    const pre = PRE(v.inf) && prefix(v.inf) ? ` Geen ge- erbij: het begint al met ${PRE(v.inf)}-.` : "";
+    if (v.meng) return `${hulp}${cap(v.inf)} is gemengd: de verleden tijd is ${v.vt1}, maar het voltooid deelwoord eindigt op -en: ${it.ans}.${zijn}`;
+    if (v.sterk) return `${hulp}${cap(v.inf)} is een sterk werkwoord: het voltooid deelwoord eindigt op -en, ${it.ans}.${pre}${zijn}`;
+    return `${hulp}${prefix(v.inf) ? "De stam" : "Ge- + stam"} ${v.st} + ${v.t} (de ${laatste(v.inf)} ${isKof(v.inf) ? "zit in" : "zit niet in"} 't kofschip)${v.st.endsWith(v.t) ? `; de stam eindigt al op ${v.t}, dus er komt niets bij` : ""}: ${it.ans}.${pre}${zijn}`;
+  }
+  // bijvoeglijk
+  if (v.vd.endsWith("en")) return `"${v.vd}" staat vóór "${it.noun}". Het eindigt op -en, en dan komt er niets bij: ${it.ans}.`;
+  if (it.ans.length === v.vd.length + 2) return `"${v.vd}" staat vóór "${it.noun}", dus er komt een e achter. Na de korte klank wordt de ${v.vd.slice(-1)} dubbel: ${it.ans}.`;
+  return `"${v.vd}" staat vóór "${it.noun}", dus er komt een e achter: ${it.ans}.`;
+}
+/* ---------- de regel van de vorm (knop "Laat de regel zien"): de regel zelf, niet het antwoord ---------- */
+const REGELS = {
+  tt: {title: "Tegenwoordige tijd", lines: ["Ik: alleen de stam. Ik werk.", "Jij, hij, zij, of één persoon of ding: stam + t. Hij werkt, de juf werkt.", "Meer dan één (wij, jullie, de kinderen): het hele werkwoord. Wij werken.", "De stam vind je door hardop \"ik …\" te zeggen. Een v of z aan het eind wordt f of s: ik leef, ik reis.", "Eindigt de stam al op een t, dan komt er geen tweede t bij: hij praat."]},
+  vt: {title: "Verleden tijd", lines: ["Neem de stam: werk.", "Kijk naar de letter vóór -en in het hele werkwoord. Zit die in 't kofschip (t, k, f, s, ch, p)? Dan -te. Anders -de.", "Meer dan één: -ten of -den. Wij werkten.", "Bij een v of z kijk je naar het hele werkwoord: leven → leefde, reizen → reisde.", "Sterke werkwoorden veranderen van klank: lopen → liep. Die schrijf je zoals je ze zegt."]},
+  vd: {title: "Voltooid deelwoord", lines: ["Het hoort bij heb, hebt, heeft, hebben of bij ben, bent, is, zijn.", "Ge- + stam + t of d: gewerkt, gespeeld. 't Kofschip beslist of het een t of een d is.", "Twijfel je? Maak het woord langer: de gespeelde wedstrijd, dus een d.", "Begint het werkwoord met be-, ge-, her-, ont- of ver-? Dan komt er geen ge- bij: betaald, verteld.", "Sterke werkwoorden eindigen op -en: gelopen, gezongen."]},
+  bv: {title: "Vóór een zelfstandig naamwoord", lines: ["Maak eerst het voltooid deelwoord: gekookt.", "Zet er een e achter: de gekookte aardappel.", "Na een korte klank wordt de laatste letter dubbel: gered → de geredde kat.", "Eindigt het op -en, dan blijft het zo: het gebakken brood."]}
+};
+const stoneOf = k => { const [kind, inf] = k.split(":"); const sterk = STERK.some(x => x[0] === inf); return kind === "tt" ? "W1" : kind === "bv" ? "W4" : sterk ? "W5" : kind === "vt" ? "W2" : "W3"; };
+const keyLabel = k => { const [kind, inf, p] = k.split(":"); const v = vormen(inf); return `${inf} (${kind === "tt" ? "tegenwoordige tijd" : kind === "vt" ? "verleden tijd" : kind === "vd" ? "voltooid deelwoord" : "bijvoeglijk"})`; };
+
+/* tussenstappen: stam → ('t kofschip) → uitgang */
+/* tussenstap-regel (v0.7): een deelvraag die zij zelf beantwoordt; het antwoord staat er niet. Pas na twee keer mis
+   bij een deelvraag noemen we het stukje, en dan meldt de training "revealed" (telt niet voor de uitlegmeting). */
+async function stapStam(ctx, v, R){
+  ctx.fb.step(`Eerst de stam: zeg hardop "ik ..." met "${v.inf}", en schrijf precies op wat je zegt. Wat is de stam?`);
+  let miss = 0;
+  while ((await lees()).toLowerCase() !== v.st){
+    miss++;
+    if (miss === 1) ctx.fb.step(`Zeg het nog eens hardop: "ik ...". Lange klank? Dan schrijf je die met twee letters (ik maak). Een v of z aan het eind wordt een f of s (ik leef, ik reis).`);
+    else { R.revealed = true; ctx.fb.step(`De stam van "${v.inf}" is "${v.st}". Typ die maar.`); }
+  }
+  ctx.fb.step(`Ja, de stam is "${v.st}".`); await PL.sleep(900);
+}
+/* een deelvraag met knoppen; een keuze die niet past gaat uit, met één regel waarom */
+async function kies(ctx, vraag, opts, want, hint){
+  ctx.fb.step(vraag);
+  box().innerHTML = opts.map(([v, t]) => `<button type="button" class="pl-btn quiet ww-opt" data-v="${v}">${PL.esc(t)}</button>`).join("");
+  let got;
+  while ((got = await waitOpt()) !== want){ box().querySelector(`[data-v="${got}"]`).disabled = true; ctx.fb.step(hint); }
+  box().innerHTML = "";
+}
+async function stapKof(ctx, v){
+  const l = laatste(v.inf);
+  ctx.fb.step(`Kijk naar de laatste letter vóór -en: "${v.inf}" → ${l}. Zit die in 't kofschip (t, k, f, s, ch, p)?`);
+  box().innerHTML = `<button type="button" class="pl-btn quiet ww-opt" data-v="ja">Ja</button><button type="button" class="pl-btn quiet ww-opt" data-v="nee">Nee</button>`;
+  const want = isKof(v.inf) ? "ja" : "nee";
+  while ((await waitOpt()) !== want) ctx.fb.step(`De ${l} ${want === "ja" ? "zit wél in 't kofschip, dus -t" : "zit niet in 't kofschip, dus -d"}.`);
+  box().innerHTML = "";
+  ctx.fb.step(`${want === "ja" ? "Ja, dus de uitgang is -t" : "Nee, dus de uitgang is -d"}. Nu het hele woord.`); await PL.sleep(900);
+}
+let readFn = null, t0 = 0;
+function lees(){ const inp = document.getElementById("ww-in"); inp.value = ""; inp.disabled = false; inp.focus(); return new Promise(res => { readFn = res; }); }
+const box = () => document.getElementById("ww-step");
+const waitOpt = () => new Promise(res => box().querySelectorAll(".ww-opt").forEach(b => { b.onclick = () => res(b.dataset.v); }));
+
+const T = {
+  id: "werkwoorden", title: "Werkwoorden", version: "v0.6", noun: "werkwoorden", subject: "Spelling", glyph: "-t", tint: "#FBF1DC",
+  practices: "werkwoorden goed schrijven: de stam, -t of -d, verleden tijd en voltooid deelwoord",
+  helps: "schrijven met de goede d of t, de lijdende vorm en begrijpend lezen",
+  keyLabel,   // v0.12: ook voor het ouderscherm (was de ruwe sleutel)
+  voiceLabel: k => { const [kind, inf] = k.split(":"); return `"${inf}" (${kind === "tt" ? "tegenwoordige tijd" : kind === "vt" ? "verleden tijd" : kind === "vd" ? "voltooid deelwoord" : "bijvoeglijk"})`; },   // de stem: het werkwoord, nooit de vorm die ze moet typen
+  stones: STONES, stoneOf, fromKey(k){ const [kind, inf, p] = k.split(":"); const v = vormen(inf); const s = p === "p" ? ["wij", "p"] : p === "1" ? ["ik", "1"] : p === "2" ? ["jij", "2"] : ["hij", "3"]; const hulp = hulpVan(inf, s); if (kind === "tt") return item(k, v, `${cap(s[0])} ___ ${NA[inf] || ""} (${inf})`, tt(v, s), "tt", s); if (kind === "vt") return item(k, v, `Gisteren ___ ${s[0]} ${NA[inf] || ""} (${inf})`, vt(v, s), "vt", s); if (kind === "vd") return item(k, v, `${cap(s[0])} ${hulp} ${NA[inf] || ""} ___ (${inf})`, v.vd, "vd", s); const d = DING.find(x => x[2] === inf) || ["de", "vaas", inf]; return item(k, v, `${d[0]} ___ ${d[1]} (${inf})`, bijv(v), "bv", null); },
+  forms: { A: {name: "Met de stappen", desc: "Eerst de stam en 't kofschip in beeld, dan het woord."}, B: {name: "In één keer", desc: "Je typt het goede woord meteen."} },
+  rules: it => REGELS[it.kind],
+  _test: {vormen, bijv, REG, STERK, ZIN, DING, hulpVan, waarom, item},   // alleen voor tests/generatoren.js
+  aiFact: "AI kan zich vergissen bij d en t, net als mensen. De regels hier staan in code, dus elk antwoord klopt.",
+  canTitle: "Deze werkwoorden schrijf ik goed",
+  // v0.12: ontbrak (Mijn tuin in Werkwoorden gaf een fout): de vormen die vanzelf gaan, zoals ze ze schrijft
+  canDo(ctx){ const out = new Set(); for (const k of Object.keys(ctx.data.items)) if (ctx.known(k)){ try { const it = T.fromKey(k); if (it && it.ans) out.add(it.ans); } catch(e){} } return [...out].sort((a, b) => a.localeCompare(b, "nl")).slice(0, 60); },
+  startText(ctx){ return ctx.data.sessions.length ? `We beginnen met wat al lukt. Daarna: ${STONES[ctx.stage - 1].name}.` : "Elke werkwoordsvorm begint bij de stam. Daar beginnen we."; },
+  setup(ctx){
+    ctx.work.innerHTML = `<div class="pl-card ww-board"><p class="ww-zin" id="ww-zin"></p><div class="ww-steps" id="ww-trail"></div>
+      <div class="pl-row"><input id="ww-in" class="sp-in" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done" aria-label="Typ het woord"><button type="button" class="pl-btn" id="ww-ok">Klaar</button></div><div class="sp-step" id="ww-step"></div></div>`;
+    const inp = document.getElementById("ww-in"); const go = () => { const v = inp.value.trim(); if (v && readFn){ const f = readFn; readFn = null; inp.disabled = true; f(v); } };
+    document.getElementById("ww-ok").addEventListener("click", go); inp.addEventListener("keydown", e => { if (e.key === "Enter") go(); });
+    inp.addEventListener("input", () => { if (!t0) t0 = performance.now(); });
+  },
+  async ask(it, ctx){
+    const sup = ctx.form === "B" ? "opvraag" : ctx.support(it.stone);
+    document.getElementById("ww-zin").innerHTML = PL.esc(it.zin).replace("___", `<span class="sp-gap">___</span>`);
+    const trail = document.getElementById("ww-trail"); trail.innerHTML = "";
+    ctx.setAsk("Vul in", "");
+    if (sup === "vol" && it.kind !== "tt"){ trail.innerHTML = `<span>stam: ${PL.esc(it.v.st)}</span>${it.v.sterk ? `<span>sterk werkwoord</span>` : it.v.meng && it.kind === "vd" ? `<span>gemengd: eindigt op -en</span>` : `<span>laatste letter: ${laatste(it.v.inf)} → ${isKof(it.v.inf) ? "'t kofschip, -t" : "-d"}</span>`}`; }
+    else if (sup === "flits" && it.kind !== "tt"){ trail.innerHTML = `<span>stam: ${PL.esc(it.v.st)}</span>`; }
+    else if (sup === "vol" && it.kind === "tt" && it.s){ const p = it.s[1]; trail.innerHTML = `<span>wie: ${PL.esc(it.s[0])}</span><span>${p === "p" ? "meervoud → hele werkwoord" : p === "1" ? "ik → stam" : "één → stam + t"}</span>`; }
+    t0 = 0;
+    let first = true, v = (await lees()).toLowerCase(), rounds = 0;
+    const typingMs = t0 ? performance.now() - t0 : 0;
+    const R = {revealed: false};
+    while (v !== it.ans){
+      first = false; rounds++; ctx.fb.tried(v);
+      if (rounds >= 3){ R.revealed = true; ctx.fb.step(`Het is "${it.ans}". Typ het maar; hij komt straks nog een keer.`); v = (await lees()).toLowerCase(); continue; }
+      if (it.kind === "tt"){
+        // deelvragen: wie doet het → welke vorm hoort daarbij → (zo nodig) de stam. Het woord zelf noemen we niet.
+        const wie = it.s ? it.s[0] : "het onderwerp", p = it.s ? it.s[1] : "3";
+        const grp = p === "1" ? "1" : p === "p" ? "p" : "3";
+        await kies(ctx, `Wie doet het in deze zin?`, [["1", "Ik"], ["3", "Eén persoon of ding"], ["p", "Meer dan één"]], grp, `Kijk naar het begin van de zin: "${cap(wie)}".`);
+        const want = grp === "1" ? "st" : grp === "p" ? "inf" : "stt";
+        await kies(ctx, `${grp === "1" ? "Ik" : grp === "p" ? "Meer dan één" : "Eén persoon of ding"}. Welke vorm past daarbij?`, [["st", "Alleen de stam"], ["stt", "Stam + t"], ["inf", "Het hele werkwoord"]], want,
+          `Bij ik: alleen de stam. Bij één ander (jij, hij, de juf): stam + t. Bij meer dan één: het hele werkwoord.`);
+        if (want !== "inf") await stapStam(ctx, it.v, R);
+        ctx.fb.step(want === "st" ? "Nu het woord: alleen de stam." : want === "stt" ? "Nu het woord: de stam, en dan een t erachter (eindigt de stam al op een t, dan geen tweede t)." : "Nu het woord: het hele werkwoord.");
+      }
+      else if (it.v.meng && it.kind === "vd"){
+        await kies(ctx, `${cap(it.v.inf)}: in de verleden tijd is het ${it.v.vt1}. Hoe eindigt het voltooid deelwoord?`, [["en", "Op -en"], ["td", "Op -t of -d"]], "en", `${cap(it.v.inf)} is gemengd: de verleden tijd gaat gewoon, het voltooid deelwoord eindigt op -en.`);
+        ctx.fb.step(`Ge- + het hele werkwoord: zo schrijf je het voltooid deelwoord van ${it.v.inf}.`);
+      }
+      else if (it.v.sterk){
+        await kies(ctx, `Zeg hardop: "vandaag ${it.v.st} ik, gisteren ... ik". Verandert de klank?`, [["ja", "Ja, de klank verandert"], ["nee", "Nee, het blijft hetzelfde"]], "ja", `Zeg het nog eens hardop. "${it.v.inf}" is een sterk werkwoord: de klank verandert, en er komt geen -te of -de achter.`);
+        ctx.fb.step(`Een sterk werkwoord: schrijf het zoals je het zegt${it.kind === "vd" ? ", met ge- ervoor als je dat hoort" : ""}.`);
+      }
+      else { await stapStam(ctx, it.v, R); await stapKof(ctx, it.v); if (it.kind === "bv") ctx.fb.step(`Dit staat vóór een zelfstandig naamwoord: maak eerst het voltooid deelwoord, en zet er dan een -e achter.`); else if (it.kind === "vd") ctx.fb.step(`Voltooid deelwoord: ${prefix(it.v.inf) ? "" : "ge- + "}stam + ${it.v.t}. Nooit -te of -de.`); else ctx.fb.step(`Verleden tijd: stam + ${it.v.t}e${it.s && it.s[1] === "p" ? "n (meervoud)" : ""}.`); }
+      v = (await lees()).toLowerCase();
+    }
+    ctx.fb.ok(waarom(it));
+    return {first, step: !first, typingMs, support: sup, revealed: R.revealed};
+  }
+};
+PL.register(T);
+})();
+
+  })(PL);
+  /* ===== src/grammatica.js ===== */
+  (function(PL){
+/* Training: Zinnen v0.7 — woordsoorten en zinsdelen uit zinsjablonen (oneindig materiaal, labels kloppen per constructie)
+   G1 zelfstandig naamwoord en lidwoord · G2 bijvoeglijk naamwoord en werkwoord · G3 voorzetsel, voegwoord, telwoord, voornaamwoord
+   G4 onderwerp en persoonsvorm · G5 gezegde en lijdend voorwerp · G6 meewerkend voorwerp en bijwoordelijke bepaling · G7 bijzin, bedrijvend en lijdend */
+(function(){
+const {rnd, pick, shuffle} = PL;
+/* ---------- woordbank ---------- */
+const ZN = [ // zelfstandige naamwoorden: enkelvoud met lidwoord, meervoud
+  ["de","hond","honden"],["de","kat","katten"],["het","kind","kinderen"],["de","jongen","jongens"],["het","meisje","meisjes"],["de","juf","juffen"],["de","meester","meesters"],["de","buurman","buurmannen"],["de","oma","oma's"],["de","opa","opa's"],
+  ["de","bal","ballen"],["het","boek","boeken"],["de","fiets","fietsen"],["de","appel","appels"],["de","taart","taarten"],["het","cadeau","cadeaus"],["de","brief","brieven"],["de","tekening","tekeningen"],["het","spel","spellen"],["de","koek","koeken"],["het","brood","broden"],["de","sok","sokken"],
+  ["de","tuin","tuinen",["in","achter"]],["de","keuken","keukens",["in"]],["de","school","scholen",["op","bij","achter"]],["het","park","parken",["in","bij"]],["de","klas","klassen",["in"]],["het","bos","bossen",["in","bij"]],["de","zolder","zolders",["op"]],["de","straat","straten",["op","in"]]
+];
+const PERS = ZN.slice(0, 10), DING = ZN.slice(10, 22), PLEK = ZN.slice(22);
+const MENS = PERS.slice(2);                                                   // zonder hond en kat
+const DIER_OK = ["pakken", "zoeken", "vinden", "schoppen", "slapen", "rennen", "wachten"];   // wat een hond of kat kan doen (v0.7)
+const byName = n => ZN.find(z => z[1] === n);
+const OBJ = { pakken: ["bal","boek","appel","koek","taart","fiets","brief","tekening","sok","brood"], zoeken: ["bal","boek","fiets","brief","sok","spel","cadeau"], lezen: ["boek","brief"], tekenen: ["hond","kat","fiets","boek","bal"], vinden: ["bal","boek","fiets","brief","sok","cadeau","appel"], schoppen: ["bal","sok"], wassen: ["fiets","hond","kat","appel","sok"], bakken: ["taart","koek","brood","appel"],
+  geven: ["boek","cadeau","brief","tekening","koek","taart","appel","bal"], sturen: ["brief","tekening","cadeau","boek"], brengen: ["boek","cadeau","brief","taart","koek","fiets","brood"], "laten zien": ["tekening","boek","brief","cadeau","spel","fiets"] };
+const BN_P = [["groot","grote"],["klein","kleine"],["oud","oude"],["vrolijk","vrolijke"],["stil","stille"],["lang","lange"],["dik","dikke"],["lief","lieve"]];
+const BN_D = [["groot","grote"],["klein","kleine"],["oud","oude"],["nieuw","nieuwe"],["rood","rode"],["blauw","blauwe"],["mooi","mooie"],["vies","vieze"]];
+// werkwoorden: [infinitief, pv enkelvoud tt, pv meervoud tt, vt enkelvoud, vt meervoud, voltooid deelwoord, soort] soort: t (lijdend voorwerp), m (met meewerkend voorwerp), i (zonder voorwerp)
+const WW = [
+  ["pakken","pakt","pakken","pakte","pakten","gepakt","t","pak"],["zoeken","zoekt","zoeken","zocht","zochten","gezocht","t","zoek"],["lezen","leest","lezen","las","lazen","gelezen","t","lees"],["tekenen","tekent","tekenen","tekende","tekenden","getekend","t","teken"],
+  ["vinden","vindt","vinden","vond","vonden","gevonden","t","vind"],["schoppen","schopt","schoppen","schopte","schopten","geschopt","t","schop"],["wassen","wast","wassen","waste","wasten","gewassen","t","was"],["bakken","bakt","bakken","bakte","bakten","gebakken","t","bak"],
+  ["geven","geeft","geven","gaf","gaven","gegeven","m","geef"],["sturen","stuurt","sturen","stuurde","stuurden","gestuurd","m","stuur"],["brengen","brengt","brengen","bracht","brachten","gebracht","m","breng"],["laten zien","laat zien","laten zien","liet zien","lieten zien","laten zien","m","laat zien"],
+  ["lachen","lacht","lachen","lachte","lachten","gelachen","i","lach"],["slapen","slaapt","slapen","sliep","sliepen","geslapen","i","slaap"],["fietsen","fietst","fietsen","fietste","fietsten","gefietst","i","fiets"],["wachten","wacht","wachten","wachtte","wachtten","gewacht","i","wacht"],["rennen","rent","rennen","rende","renden","gerend","i","ren"],["zingen","zingt","zingen","zong","zongen","gezongen","i","zing"]
+];
+const TIJD = {tt: ["vandaag","morgen","straks","elke dag","zondag","vanmiddag"], vt: ["gisteren","zondag","vanmiddag","vanmorgen"]};   // tijdwoorden: nooit gevraagd als woordsoort
+const HOE = ["snel","rustig","voorzichtig","blij"];
+const PVNW = [["ik","1"],["jij","2"],["hij","3"],["zij","3"],["wij","p"],["jullie","p"]];      // persoonlijk voornaamwoord
+const BVNW = ["mijn","jouw","zijn","haar","onze"];                                         // bezittelijk
+const AVNW = ["deze","die","dit","dat"];                                                   // aanwijzend
+const VGW_BIJ = ["omdat","terwijl","als","nadat","hoewel"];                                 // onderschikkend: bijzin
+const VGW_NEV = ["want","maar","en"];                                                      // nevenschikkend
+const TW = [["twee","b"],["drie","b"],["vier","b"],["tien","b"],["veel","o"],["weinig","o"],["enkele","o"],["alle","o"]];
+
+const SOORT = {zn: "zelfstandig naamwoord", lw: "lidwoord", bn: "bijvoeglijk naamwoord", ww: "werkwoord", vz: "voorzetsel", vw: "voegwoord", vnw: "voornaamwoord", tw: "telwoord"};
+const DEEL = {O: "onderwerp", PV: "persoonsvorm", WG: "gezegde", NWG: "gezegde", LV: "lijdend voorwerp", MV: "meewerkend voorwerp", BWB: "bijwoordelijke bepaling"};
+const tok = (w, s, d) => ({w, s, d: d || null});
+const tokx = (w, s, d) => Object.assign(tok(w, s, d), {x: 1});   // twijfelgeval (tijdwoord, bijwoord): nooit als vraag, nooit als goed of fout aangerekend
+const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
+
+/* ---------- zinsbouw: elke zin is een lijst tokens met woordsoort (s) en zinsdeel (d) ---------- */
+function np(role, pool, opts){  // naamwoordgroep: lidwoord (+ bn) + zn, of voornaamwoord, of telwoord + meervoud
+  opts = opts || {};
+  const n = pick(pool);
+  const kind = opts.kind || pick(["lw", "lw", "lw", "bn", "bn", "bez", "aanw", "tw"]);
+  if (kind === "pron" || (opts.pron && Math.random() < .5)){ const p = pick(opts.subject ? PVNW : [["hem","3"],["haar","3"],["ons","p"]]); return {toks: [tok(p[0], "vnw", role)], num: p[1] === "p" ? "pl" : "sg", pers: p[1], head: p[0]}; }
+  if (kind === "tw"){ const t = pick(TW); return {toks: [tok(t[0], "tw", role), tok(n[2], "zn", role)], num: "pl", pers: "3", head: n[2]}; }
+  if (kind === "bez"){ const b = pick(BVNW); return {toks: [tok(b === "onze" && n[0] === "het" ? "ons" : b, "vnw", role), tok(n[1], "zn", role)], num: "sg", pers: "3", head: n[1]}; }   // ons kind, onze juf
+  if (kind === "aanw"){ const a = n[0] === "het" ? pick(["dit", "dat"]) : pick(["deze", "die"]); return {toks: [tok(a, "vnw", role), tok(n[1], "zn", role)], num: "sg", pers: "3", head: n[1]}; }
+  const lw = opts.indef ? "een" : n[0];
+  const toks = [tok(lw, "lw", role)]; if (kind === "bn"){ const b = pick(pool === PERS || pool === MENS ? BN_P : BN_D); toks.push(tok(lw === "een" && n[0] === "het" ? b[0] : b[1], "bn", role)); } toks.push(tok(n[1], "zn", role));
+  return {toks, num: "sg", pers: "3", head: n[1]};
+}
+function bwb(kind, tense){
+  kind = kind || pick(["tijd", "plek", "hoe"]);
+  if (kind === "tijd"){ const t = pick(TIJD[tense || "tt"]); return t === "elke dag" ? [tokx("elke", "vnw", "BWB"), tokx("dag", "zn", "BWB")] : [tokx(t, "zn", "BWB")]; }
+  if (kind === "plek"){ const p = pick(PLEK); return [tok(pick(p[3]), "vz", "BWB"), tok(p[0], "lw", "BWB"), tok(p[1], "zn", "BWB")]; }
+  return [tokx(pick(HOE), "bn", "BWB")];   // bijwoord; in groep 8 wordt 'snel' bij de bijvoeglijke naamwoorden/bijwoorden gerekend; we vragen er nooit de woordsoort van
+}
+function pvForm(v, num, tense, pers){ if (tense === "vt") return num === "pl" ? v[4] : v[3]; if (num === "pl") return v[2]; return pers === "1" ? v[7] : v[1]; }
+function sentence(opts){
+  opts = opts || {};
+  const tense = opts.tense || pick(["tt", "tt", "vt"]);
+  const vpool = opts.vsoort ? WW.filter(v => v[6] === opts.vsoort) : WW;
+  const v = pick(vpool);
+  const S = np("O", DIER_OK.includes(v[0]) ? PERS : MENS, {subject: true, pron: opts.pron, kind: opts.skind});
+  const parts = [];
+  const bw = opts.bwb === false ? [] : bwb(opts.bwbKind, tense);
+  const front = opts.front != null ? opts.front : (bw.length && bw[0].d === "BWB" && bw[0].s !== "bn" && Math.random() < .35);
+  // jij achter de persoonsvorm: geen t (vandaag pak jij)
+  const pv = front && bw.length && S.pers === "2" && tense === "tt" ? v[7] : pvForm(v, S.num, tense, S.pers);
+  const pvToks = pv.split(" ").map((w, i) => tok(w, "ww", i === 0 ? "PV" : "WG"));
+  let obj = null, mv = null;
+  const opool = (OBJ[v[0]] || []).map(byName).filter(Boolean);
+  if (v[6] === "t") obj = np("LV", opool, {indef: Math.random() < .4, kind: opts.okind});
+  if (v[6] === "m"){ mv = np("MV", PERS, {kind: pick(["lw", "bez", "aanw"])}); obj = np("LV", opool, {indef: true, kind: "lw"}); }
+  // volgorde: [BWB] PV O ... | O PV ...
+  // woordvolgorde (v0.9): tijd en hoe direct na de persoonsvorm (de jongen pakt snel de bal), een plek achteraan (… in de tuin)
+  const plekAchter = bw.length && bw[0].s === "vz";
+  if (front && bw.length){ parts.push(...bw, ...pvToks.slice(0, 1), ...S.toks); }
+  else { parts.push(...S.toks, ...pvToks.slice(0, 1)); if (bw.length && !plekAchter) parts.push(...bw); }
+  if (mv) parts.push(...mv.toks);
+  if (obj) parts.push(...obj.toks);
+  if (!front && plekAchter) parts.push(...bw);
+  if (pvToks.length > 1) parts.push(...pvToks.slice(1));
+  return {toks: parts, v, S, obj, mv, tense, num: S.num};
+}
+function render(toks){ return toks.map((t, i) => i === 0 ? cap(t.w) : t.w).join(" ") + "."; }
+function withBijzin(){
+  const hz = sentence({vsoort: "i", bwb: false, front: false, pron: false});
+  const bz = sentence({bwb: false, front: false, pron: false});
+  // bijzin: voegwoord + onderwerp + (voorwerpen) + werkwoord(en) achteraan
+  const vw = tok(pick(VGW_BIJ), "vw", null);
+  const bzToks = [vw, ...bz.S.toks];
+  if (bz.mv) bzToks.push(...bz.mv.toks); if (bz.obj) bzToks.push(...bz.obj.toks);
+  const pvs = pvForm(bz.v, bz.num, bz.tense, bz.S.pers).split(" ");
+  bzToks.push(...pvs.map((w, i) => tok(w, "ww", i === 0 ? "PV" : "WG")));
+  const toks = hz.toks.map(t => Object.assign({}, t, {z: "hz"})).concat(bzToks.map(t => Object.assign({}, t, {z: "bz"})));
+  return {toks, hz, bz, vw: vw.w};
+}
+function withNevens(){
+  const tense = pick(["tt", "vt"]); const a = sentence({vsoort: "i", bwb: false, front: false, tense}), b = sentence({vsoort: "i", bwb: false, front: false, tense});
+  const vw = tok(pick(VGW_NEV), "vw", null);
+  return {toks: a.toks.map(t => Object.assign({}, t, {z: "hz"})).concat([Object.assign({}, vw, {z: "vw"})], b.toks.map(t => Object.assign({}, t, {z: "hz2"})))};
+}
+function lijdend(){  // bedrijvend: O pv LV → lijdend: LV wordt door O vd
+  const s = sentence({vsoort: "t", bwb: false, front: false, pron: false, okind: "lw", skind: "lw"});
+  const bedr = render(s.toks);
+  const hulp = s.tense === "vt" ? (s.obj.num === "pl" ? "werden" : "werd") : (s.obj.num === "pl" ? "worden" : "wordt");
+  const lijd = cap(s.obj.toks.map(t => t.w).join(" ")) + ` ${hulp} door ` + s.S.toks.map(t => t.w).join(" ") + ` ${s.v[5]}.`;
+  return {bedr, lijd, s};
+}
+
+/* ---------- het gezegde (v0.7) ----------
+   Werkwoordelijk gezegde (WWG): alle werkwoorden samen, ook als ze uit elkaar staan, en "aan het".
+   Naamwoordelijk gezegde (NWG): koppelwerkwoord + naamwoordelijk deel (hoe of wat het onderwerp is of wordt).
+   Tokens: d "PV" (persoonsvorm), "WG" (andere werkwoorden), "ND" (naamwoordelijk deel). Alle vormen met de hand
+   uitgeschreven; tests/generatoren.js controleert elke vorm tegen een eigen tabel. */
+const VORM = {   // [ik, jij, hij/zij/het, meervoud] tegenwoordige tijd · [enkelvoud, meervoud] verleden tijd
+  hebben: {tt: ["heb", "hebt", "heeft", "hebben"], vt: ["had", "hadden"]},
+  zijn: {tt: ["ben", "bent", "is", "zijn"], vt: ["was", "waren"]},
+  worden: {tt: ["word", "wordt", "wordt", "worden"], vt: ["werd", "werden"]},
+  blijven: {tt: ["blijf", "blijft", "blijft", "blijven"], vt: ["bleef", "bleven"]},
+  lijken: {tt: ["lijk", "lijkt", "lijkt", "lijken"], vt: ["leek", "leken"]},
+  willen: {tt: ["wil", "wilt", "wil", "willen"], vt: ["wilde", "wilden"]},
+  moeten: {tt: ["moet", "moet", "moet", "moeten"], vt: ["moest", "moesten"]},
+  kunnen: {tt: ["kan", "kunt", "kan", "kunnen"], vt: ["kon", "konden"]}
+};
+const vorm = (ww, S, tense) => { const f = VORM[ww]; if (tense === "vt") return f.vt[S.num === "pl" ? 1 : 0]; return f.tt[S.num === "pl" ? 3 : S.pers === "1" ? 0 : S.pers === "2" ? 1 : 2]; };
+const KOPPEL = ["zijn", "worden", "blijven", "lijken"];
+const ND_PERS = ["moe", "blij", "vrolijk", "ziek", "boos", "stil", "lief", "nat"];
+const ND_DING = ["nieuw", "oud", "mooi", "vies", "groot", "klein", "nat"], ND_ETEN = ["lekker", "warm", "koud"], ETEN = ["taart", "koek", "brood", "appel"];
+const ND_BEROEP = ["juf", "meester", "kok", "bakker"];
+const RICHTING = [["naar", "huis"], ["naar", "school"], ["naar", "het", "park"], ["naar", "de", "winkel"]];
+const ZIJN_VD = [["lopen", "gelopen"], ["fietsen", "gefietst"], ["rennen", "gerend"], ["komen", "gekomen"]];
+const MODAAL = ["willen", "moeten", "kunnen"];
+function gezegde(sub){
+  const tense = pick(["tt", "tt", "vt"]);
+  const lw = (n, role) => tokx(n, "zn", role);
+  if (sub === "nwg"){
+    const ding = Math.random() < .3, beroep = !ding && Math.random() < .2;
+    const S = ding ? np("O", DING, {subject: true, kind: pick(["lw", "lw", "bez", "aanw"])}) : np("O", beroep ? MENS : PERS, {subject: true, pron: true, kind: beroep ? pick(["lw", "bez"]) : undefined});
+    if (beroep && S.num === "pl") return gezegde(sub);   // wij worden bakker: liever niet
+    const kw = beroep ? pick(["worden", "zijn"]) : pick(KOPPEL);
+    const head = S.head; const nd = beroep ? pick(ND_BEROEP) : ding ? pick(ND_DING.concat(ETEN.includes(head) ? ND_ETEN : [])) : pick(ND_PERS);
+    const toks = [...S.toks, tok(vorm(kw, S, tense), "ww", "PV"), tokx(nd, beroep ? "zn" : "bn", "ND")];
+    return {toks, sub, type: "nwg", kw, nd, ow: S.toks.map(t => t.w).join(" "), beroep, tense};
+  }
+  if (sub === "zijn"){
+    const S = np("O", PERS.filter(z => !["hond", "kat"].includes(z[1])), {subject: true, pron: true}); const [inf, vd] = pick(ZIJN_VD), r = pick(RICHTING);
+    return {toks: [...S.toks, tok(vorm("zijn", S, tense), "ww", "PV"), ...r.map(w => tokx(w, w === "naar" ? "vz" : ["de", "het"].includes(w) ? "lw" : "zn", "BWB")), tok(vd, "ww", "WG")], sub, type: "wwg", inf, vd, tense};
+  }
+  const v = pick(WW.filter(x => sub !== "aanhet" || (x[6] !== "m" && x[0] !== "vinden")));   // vinden gebeurt in één tel: niet "aan het vinden"
+  const S = np("O", DIER_OK.includes(v[0]) ? PERS : MENS, {subject: true, pron: true});
+  const opool = (OBJ[v[0]] || []).map(byName).filter(Boolean);
+  const mv = v[6] === "m" ? np("MV", PERS, {kind: pick(["lw", "bez"])}).toks : [];
+  const obj = v[6] === "t" || v[6] === "m" ? np("LV", opool, {indef: v[6] === "m" || Math.random() < .4, kind: "lw"}).toks : [];
+  const inf = v[0].split(" ");   // laten zien = twee woorden
+  if (sub === "vtt"){
+    const vd = v[5].split(" ");
+    return {toks: [...S.toks, tok(vorm("hebben", S, tense), "ww", "PV"), ...mv, ...obj, ...vd.map(w => tok(w, "ww", "WG"))], sub, type: "wwg", inf: v[0], vd: v[5], tense};
+  }
+  if (sub === "modaal"){
+    const m = pick(MODAAL);
+    return {toks: [...S.toks, tok(vorm(m, S, tense), "ww", "PV"), ...mv, ...obj, ...inf.map(w => tok(w, "ww", "WG"))], sub, type: "wwg", inf: v[0], modaal: m, tense};
+  }
+  if (sub === "aanhet"){   // is (de taart) aan het bakken
+    return {toks: [...S.toks, tok(vorm("zijn", S, tense), "ww", "PV"), ...obj, tokx("aan", "vz", "WG"), tokx("het", "lw", "WG"), ...inf.map(w => tok(w, "ww", "WG"))], sub, type: "wwg", inf: v[0], tense};
+  }
+  // simpel of uit elkaar (liet … zien): de gewone zinsbouw
+  const s0 = sentence({tense, vsoort: sub === "split" ? "m" : pick(["t", "m", "i"]), bwb: Math.random() < .5 ? undefined : false, front: false});
+  if (sub === "split" && s0.v[0] !== "laten zien") return gezegde(sub);
+  return {toks: s0.toks, sub: s0.v[0] === "laten zien" ? "split" : "simpel", type: "wwg", inf: s0.v[0], tense: s0.tense};
+}
+const gIdx = g => g.toks.map((t, i) => [t, i]).filter(([t]) => t.d === "PV" || t.d === "WG" || t.d === "ND").map(([, i]) => i);
+
+/* ---------- stenen ---------- */
+const STONES = [
+  {id: "G1", name: "zelfstandig naamwoord en lidwoord", ask: ["zn", "lw"]},
+  {id: "G2", requires: ["G1"], name: "bijvoeglijk naamwoord en werkwoord", ask: ["bn", "ww"]},
+  {id: "G3", requires: ["G2"], name: "voorzetsel, voegwoord, telwoord en voornaamwoord", ask: ["vz", "vw", "tw", "vnw"]},
+  {id: "G4", requires: ["G2"], name: "onderwerp en persoonsvorm", deel: ["O", "PV"]},
+  {id: "G5", requires: ["G4"], name: "gezegde en lijdend voorwerp", deel: ["WG", "WG", "LV"]},
+  {id: "G5b", requires: ["G5"], name: "werkwoordelijk en naamwoordelijk gezegde", deel: ["NWG", "GS"]},
+  {id: "G6", requires: ["G5"], name: "meewerkend voorwerp en bijwoordelijke bepaling", deel: ["MV", "BWB"]},
+  {id: "G7", requires: ["G6"], name: "bijzin, bedrijvend en lijdend", zin: true}
+];
+STONES.forEach(st => { st.gen = ctx => genFor(st, ctx); });
+let seq = 0;
+function genFor(st, ctx){
+  seq++;
+  if (st.ask){
+    const want = pick(st.ask);
+    for (let i = 0; i < 20; i++){
+      let s;
+      if (want === "vw"){ s = Math.random() < .5 ? withBijzin() : withNevens(); }
+      else if (want === "vz") s = sentence({bwbKind: "plek"});
+      else if (want === "tw") s = sentence({skind: "tw"});
+      else if (want === "vnw") s = sentence({pron: true, skind: pick(["pron", "bez", "aanw"]), bwb: false});
+      else if (want === "bn") s = sentence({skind: "bn", okind: "bn"});
+      else s = sentence({});
+      const hits = s.toks.map((t, i) => [t, i]).filter(([t]) => t.s === want && !t.x);
+      if (hits.length){ const [t, i] = pick(hits); return {key: `s:${want}:${t.w}`, kind: "soort", want, toks: s.toks, idx: i, label: `${t.w} (${SOORT[want]})`}; }
+    }
+  }
+  if (st.deel){
+    const want = pick(st.deel);
+    if (want === "WG"){ const g = gezegde(pick(["simpel", "split", "vtt", "vtt", "modaal", "aanhet", "zijn"])); const idxs = gIdx(g); return {key: `d:WG:${g.sub}:${g.inf}:${seq % 5}`, kind: "deel", want, toks: g.toks, idxs, g, label: `${idxs.map(i => g.toks[i].w).join(" ")} (gezegde)`}; }
+    if (want === "NWG" || want === "GS"){
+      const g = gezegde(want === "NWG" ? "nwg" : pick(["nwg", "nwg", "zijn", "aanhet"])); const idxs = gIdx(g);
+      return {key: `d:${want}:${g.sub}:${g.kw || g.inf}:${seq % 5}`, kind: want === "GS" ? "gsoort" : "deel", want, toks: g.toks, idxs, g, ans: g.type, label: `${idxs.map(i => g.toks[i].w).join(" ")} (${g.type === "nwg" ? "naamwoordelijk" : "werkwoordelijk"} gezegde)`};
+    }
+    for (let i = 0; i < 20; i++){
+      const s = want === "MV" ? sentence({vsoort: "m"}) : want === "LV" ? sentence({vsoort: pick(["t", "m"])}) : want === "WG" ? sentence({tense: "vt", vsoort: pick(["t", "m"])}) : sentence({});
+      let idxs = s.toks.map((t, i) => [t, i]).filter(([t]) => t.d === want || (want === "WG" && (t.d === "PV" || t.d === "WG"))).map(([, i]) => i);
+      if (want === "BWB"){ const first = s.toks.findIndex(t => t.d === "BWB"); idxs = idxs.filter(i => { let j = i; while (j > first && s.toks[j - 1].d === "BWB") j--; return j === first; }); }
+      if (idxs.length){ const text = idxs.map(i => s.toks[i].w).join(" "); return {key: `d:${want}:${s.v[0]}:${seq % 7}`, kind: "deel", want, toks: s.toks, idxs, label: `${text} (${DEEL[want]})`}; }
+    }
+  }
+  const r = Math.random();
+  if (r < .4){ const s = withBijzin(); return {key: `z:bz:${s.vw}:${seq % 9}`, kind: "bijzin", toks: s.toks, label: `bijzin met ${s.vw}`}; }
+  if (r < .7){ const l = lijdend(); const vorm = pick(["bedr", "lijd"]); return {key: `z:vorm:${l.s.v[0]}:${vorm}`, kind: "vorm", zin: vorm === "bedr" ? l.bedr : l.lijd, ans: vorm === "bedr" ? "bedrijvend" : "lijdend", label: (vorm === "bedr" ? "bedrijvend: " : "lijdend: ") + (vorm === "bedr" ? l.bedr : l.lijd)}; }
+  const l = lijdend(); return {key: `z:maak:${l.s.v[0]}:${seq % 5}`, kind: "maaklijdend", bedr: l.bedr, lijd: l.lijd, fout: l.lijd.replace(" door ", " met "), label: "lijdend maken: " + l.bedr};
+}
+function keyLabel(k){ const p = k.split(":"); return p[0] === "s" ? `${p[2]} (${SOORT[p[1]]})` : p[0] === "d" ? (DEEL[p[1]] || "soort gezegde") + " bij " + p[2] : p[1] === "bz" ? "bijzin met " + p[2] : p[1] === "vorm" ? "bedrijvend of lijdend" : "lijdend maken"; }
+const stoneOf = k => { const p = k.split(":"); if (p[0] === "s") return ["zn", "lw"].includes(p[1]) ? "G1" : ["bn", "ww"].includes(p[1]) ? "G2" : "G3"; if (p[0] === "d") return ["O", "PV"].includes(p[1]) ? "G4" : ["WG", "LV"].includes(p[1]) ? "G5" : ["NWG", "GS"].includes(p[1]) ? "G5b" : "G6"; return "G7"; };
+
+/* ---------- vragen en tussenstappen ---------- */
+const VRAAG = {
+  zn: "Kun je er 'de', 'het' of 'een' voor zetten? Dan is het een zelfstandig naamwoord.", lw: "De, het en een: dat zijn de lidwoorden. Welk woord is dat hier?",
+  bn: "Welk woord zegt hoe iets of iemand is, en staat vóór een zelfstandig naamwoord?", ww: "Welk woord verandert als je de zin in een andere tijd zet?",
+  vz: "Welk woord kun je voor 'de kast' zetten? Op de kast, onder de kast…", vw: "Welk woord plakt twee stukken zin aan elkaar?",
+  tw: "Welk woord zegt hoeveel?", vnw: "Welk woord wijst naar iemand of iets zonder de naam te noemen (ik, hij, mijn, deze, welke)?",
+  O: "Wie of wat + persoonsvorm? Het antwoord is het onderwerp.", PV: "Zet de zin in een andere tijd. Het woord dat verandert is de persoonsvorm.",
+  WG: "Zoek eerst de persoonsvorm, dan de andere werkwoorden. Samen zijn ze het gezegde.", NWG: "Zoek de persoonsvorm. Zegt het stuk erna hoe of wat het onderwerp is of wordt? Dat hoort er ook bij.", LV: "Wie of wat + gezegde + onderwerp?", MV: "Aan wie of voor wie + gezegde + onderwerp + lijdend voorwerp?", BWB: "Wanneer, waar of hoe gebeurt het?"
+};
+/* ---------- de regel van de vorm (knop "Laat de regel zien"): de regel en de test, nooit het antwoord ---------- */
+const REGELS = {
+  zn: {title: "Zelfstandig naamwoord", lines: ["Een mens, dier, ding of plek: juf, hond, boek, school.", "Test: kun je er de, het of een voor zetten? De hond, het boek, een fiets.", "Bijna altijd kun je er een meervoud van maken: hond → honden. Ook een meervoud is een zelfstandig naamwoord."]},
+  lw: {title: "Lidwoord", lines: ["Er zijn er maar drie: de, het en een.", "De en het: je weet welke (de hond). Een: het maakt niet uit welke (een hond).", "Een meervoud krijgt altijd de: de honden, de boeken."]},
+  bn: {title: "Bijvoeglijk naamwoord", lines: ["Het zegt hoe iets of iemand is: groot, rood, lief.", "Het staat vaak vóór een zelfstandig naamwoord: de grote hond.", "Test: past het tussen de en het zelfstandig naamwoord? De … hond."]},
+  ww: {title: "Werkwoord", lines: ["Het zegt wat iemand doet of wat er gebeurt: lezen, pakt, sliep.", "Test: zet de zin in een andere tijd. Het woord dat verandert, is een werkwoord.", "Test: past ik, jij of wij ervoor? Ik lees."]},
+  vz: {title: "Voorzetsel", lines: ["Het zegt waar iets is of waar het heen gaat: in, op, achter, bij.", "Test: past het vóór de kast? In de kast, op de kast."]},
+  vw: {title: "Voegwoord", lines: ["Het plakt twee stukken zin aan elkaar: en, maar, want, omdat, terwijl.", "Na omdat, als, terwijl, nadat en hoewel komt een bijzin: daar staat het werkwoord achteraan."]},
+  tw: {title: "Telwoord", lines: ["Het zegt hoeveel: twee, tien, veel, weinig, alle.", "Precies (drie) of niet precies (veel, enkele): allebei telwoorden."]},
+  vnw: {title: "Voornaamwoord", lines: ["Het staat in de plaats van een naam: ik, jij, hij, wij (persoonlijk).", "Het zegt van wie iets is: mijn, jouw, onze (bezittelijk).", "Het wijst iets aan: deze, die, dit, dat (aanwijzend)."]},
+  O: {title: "Onderwerp", lines: ["Zoek eerst de persoonsvorm.", "Vraag: wie of wat + persoonsvorm? Het antwoord is het onderwerp.", "Ze horen bij elkaar: één (enkelvoud) → de hond loopt; meer (meervoud) → de honden lopen."]},
+  PV: {title: "Persoonsvorm", lines: ["Zet de zin in een andere tijd (nu ↔ vroeger). Het werkwoord dat verandert, is de persoonsvorm.", "Of maak er een vraag van: de persoonsvorm komt dan vooraan.", "Hij past bij het onderwerp: één → de hond loopt, meer → de honden lopen."]},
+  WG: {title: "Gezegde", lines: ["Het gezegde zegt wat er gebeurt. Het bestaat uit alle werkwoorden in de zin: Ben plukt bloemen → plukt.", "Staan de werkwoorden uit elkaar? Ze horen toch samen: De juf heeft de bal gepakt → heeft … gepakt.", "Ook 'aan het' hoort erbij: De kinderen zijn aan het spelen → zijn aan het spelen.", "Zoek eerst de persoonsvorm, dan de andere werkwoorden. Dit heet een werkwoordelijk gezegde."], html: () => voorbeeld("wwg")},
+  NWG: {title: "Twee soorten gezegde", lines: ["Werkwoordelijk gezegde: alleen werkwoorden. Het kind is naar huis gelopen → is … gelopen.", "Naamwoordelijk gezegde: een koppelwerkwoord + wat het onderwerp is of wordt. De hond is vrolijk → is vrolijk.", "Koppelwerkwoorden: zijn, worden, blijven, lijken, schijnen, blijken, heten.", "Test: staat er bij 'is' of 'wordt' nog een werkwoord (gelopen, spelen)? Dan is het een hulpwerkwoord: werkwoordelijk.", "Zegt het woord erna hoe of wat het onderwerp is (vrolijk, juf)? Dan naamwoordelijk."], html: () => voorbeeld("nwg") + voorbeeld("zijn")},
+  LV: {title: "Lijdend voorwerp", lines: ["Vraag: wie of wat + gezegde + onderwerp?", "Voorbeeld: Ik lees een boek. Wat lees ik? Een boek."]},
+  MV: {title: "Meewerkend voorwerp", lines: ["Vraag: aan wie of voor wie + gezegde + onderwerp + lijdend voorwerp?", "Je kunt er vaak aan of voor bij zetten: ik geef (aan) de juf een boek."]},
+  BWB: {title: "Bijwoordelijke bepaling", lines: ["Het zegt wanneer, waar of hoe het gebeurt: gisteren, in de tuin, snel.", "Vraag: wanneer? waar? hoe?"]},
+  bijzin: {title: "Bijzin", lines: ["Hij begint met een voegwoord: omdat, terwijl, als, nadat, hoewel.", "Het werkwoord staat achteraan.", "Een bijzin kan niet in zijn eentje een zin zijn."]},
+  vorm: {title: "Bedrijvend en lijdend", lines: ["Bedrijvend: het onderwerp doet het zelf. De jongen pakt de bal.", "Lijdend: het onderwerp ondergaat het. Je ziet wordt of werd, en vaak door. De bal wordt door de jongen gepakt."]},
+
+  maaklijdend: {title: "Lijdend maken", lines: ["Het lijdend voorwerp gaat vooraan.", "Dan wordt of werd.", "Dan door + wie het doet.", "Het voltooid deelwoord komt achteraan."]}
+};
+/* ---------- het gezegde in beeld (v0.7) ----------
+   Na het antwoord ziet ze de bouw: werkwoorden van het gezegde roze onderstreept, met een boogje eronder als ze uit elkaar
+   staan (ze horen samen); bij een naamwoordelijk gezegde is het koppelwerkwoord roze, het naamwoordelijk deel lichtroze
+   gestippeld, en een boog over de zin koppelt het onderwerp aan dat deel. Daaronder een rustige legenda in woorden. */
+const gStukken = (toks, idxs) => { const out = []; idxs.forEach(i => { const last = out[out.length - 1]; if (last && last[last.length - 1] === i - 1) last.push(i); else out.push([i]); }); return out; };
+const gTekst = (toks, idxs) => gStukken(toks, idxs).map(st => st.map(i => toks[i].w).join(" ")).join(" … ");
+function bouwKlassen(item){
+  const c = {}; if (!item.g) return c;
+  item.idxs.forEach(i => { const t = item.toks[i]; c[i] = item.g.type === "nwg" ? (t.d === "ND" ? "gr-nd" : "gr-kw") : "gr-gz"; });
+  if (item.g.type === "nwg") item.toks.forEach((t, i) => { if (t.d === "O") c[i] = "gr-ow"; });
+  return c;
+}
+function legenda(item){
+  const g = item.g, t = item.toks, pv = t.find(x => x.d === "PV").w;
+  if (g.type === "nwg") return `<div class="gr-bouw"><span><i class="gr-sw kw"></i>koppelwerkwoord: <b>${PL.esc(pv)}</b></span><span><i class="gr-sw nd"></i>naamwoordelijk deel: <b>${PL.esc(g.nd)}</b></span><span class="gr-bouw-naam">samen: het naamwoordelijk gezegde</span></div>`;
+  return `<div class="gr-bouw"><span><i class="gr-sw gz"></i><b>${PL.esc(gTekst(t, item.idxs))}</b></span><span class="gr-bouw-naam">alle werkwoorden samen: het werkwoordelijk gezegde</span></div>`;
+}
+/* boogjes: alleen tussen woorden op dezelfde regel (op een smal scherm kan een zin breken; dan blijven de strepen) */
+function bogen(Z, item){
+  const p = Z.querySelector(".gr-zin-bouw"); if (!p || !item.g) return;
+  const old = p.querySelector("svg.gr-bogen"); if (old) old.remove();
+  const pr = p.getBoundingClientRect(), r = i => { const b = p.querySelector(`[data-i="${i}"]`).getBoundingClientRect(); return {x: b.left - pr.left + b.width / 2, t: b.top - pr.top, b: b.bottom - pr.top, l: b.left - pr.left, rr: b.right - pr.left}; };
+  const paths = [];
+  if (item.g.type === "nwg"){
+    const ow = item.toks.map((t, i) => t.d === "O" ? i : -1).filter(i => i >= 0), nd = item.toks.findIndex(t => t.d === "ND");
+    if (ow.length && nd >= 0){ const a = r(ow[ow.length - 1]), b = r(nd); if (Math.abs(a.t - b.t) < 6){ const top = Math.max(2, a.t - 22); paths.push(`<path class="gr-boog" d="M${a.x} ${a.t - 2} C ${a.x} ${top}, ${b.x} ${top}, ${b.x} ${b.t - 2}"/>`); } }
+  } else {
+    const st = gStukken(item.toks, item.idxs);
+    for (let k = 0; k + 1 < st.length; k++){ const a = r(st[k][st[k].length - 1]), b = r(st[k + 1][0]); if (Math.abs(a.t - b.t) < 6){ const y = a.b + 10; paths.push(`<path class="gr-band" d="M${a.x} ${a.b + 3} L ${a.x} ${y} L ${b.x} ${y} L ${b.x} ${b.b + 3}"/>`); } }
+  }
+  if (paths.length) p.insertAdjacentHTML("beforeend", `<svg class="gr-bogen" aria-hidden="true" width="${pr.width}" height="${pr.height + 16}">${paths.join("")}</svg>`);
+}
+function toonBouw(Z, item){
+  const c = bouwKlassen(item);
+  Z.innerHTML = `<p class="gr-zin gr-zin-bouw${item.g.type === "nwg" ? " gr-met-boog" : ""}">${item.toks.map((t, i) => eind(item.toks, i, `<span class="gr-w gr-vast ${c[i] || ""}" data-i="${i}">${PL.esc(i === 0 ? cap(t.w) : t.w)}</span>${komma(item.toks, i)}`)).join(" ")}</p>${legenda(item)}`;
+  requestAnimationFrame(() => bogen(Z, item));
+  lastBouw = [Z, item];
+}
+let lastBouw = null;
+if (typeof window !== "undefined" && window.addEventListener) window.addEventListener("resize", () => { if (lastBouw && lastBouw[0].isConnected) bogen(lastBouw[0], lastBouw[1]); });
+/* een vast voorbeeld voor "Laat de regel zien" (zonder boog; de strepen en de legenda zeggen het) */
+function voorbeeld(soort){
+  const zin = soort === "nwg" ? [["De", ""], ["hond", "gr-ow"], ["is", "gr-kw"], ["vrolijk", "gr-nd"]] : soort === "zijn" ? [["Het", ""], ["kind", ""], ["is", "gr-gz"], ["naar", ""], ["huis", ""], ["gelopen", "gr-gz"]] : [["De", ""], ["juf", ""], ["heeft", "gr-gz"], ["de", ""], ["bal", ""], ["gepakt", "gr-gz"]];
+  const naam = soort === "nwg" ? "is vrolijk: naamwoordelijk gezegde" : soort === "zijn" ? "is … gelopen: werkwoordelijk gezegde" : "heeft … gepakt: werkwoordelijk gezegde";
+  return `<div class="gr-vb"><span class="gr-vb-zin">${zin.map(([w, c]) => `<span class="gr-w gr-vast gr-klein ${c}">${w}</span>`).join(" ")}.</span><span class="gr-vb-naam">${naam}</span></div>`;
+}
+function waaromG(item){
+  const g = item.g, t = item.toks, pv = t.find(x => x.d === "PV").w, alles = gTekst(t, item.idxs), los = gStukken(t, item.idxs).length > 1;
+  if (g.type === "nwg") return `'${pv}' is hier een koppelwerkwoord: het koppelt '${lc(g.ow)}' aan '${g.nd}'. '${cap(g.nd)}' zegt ${g.beroep ? "wat" : "hoe"} ${lc(g.ow)} ${pv}. Samen: ${pv} ${g.nd}, een naamwoordelijk gezegde.`;
+  if (g.sub === "zijn") return `Hier is '${pv}' een hulpwerkwoord: er staat nog een werkwoord bij, '${g.vd}'. Samen: ${alles}, een werkwoordelijk gezegde.`;
+  if (g.sub === "aanhet") return `'${pv}' + aan het + het hele werkwoord: dat hoort allemaal bij het gezegde. ${cap(alles)}: een werkwoordelijk gezegde.`;
+  if (g.sub === "vtt") return `'${pv}' (persoonsvorm) en '${g.vd}' (voltooid deelwoord) horen samen${los ? ", ook al staan ze uit elkaar" : ""}: ${alles}. Een werkwoordelijk gezegde.`;
+  if (g.sub === "modaal") return `'${pv}' en '${g.inf}' horen samen${los ? ", ook al staan ze uit elkaar" : ""}: ${alles}. Een werkwoordelijk gezegde.`;
+  if (los) return `'${alles}': de werkwoorden staan uit elkaar, maar horen samen. Een werkwoordelijk gezegde.`;
+  return `'${pv}' is het enige werkwoord, dus het gezegde is alleen '${pv}'. Een werkwoordelijk gezegde.`;
+}
+
+/* ---------- waarom: de regel voor precies deze zin (na het antwoord) ---------- */
+const lc = w => w.toLowerCase();
+const zinNum = toks => { const o = toks.filter(t => t.d === "O" && (!t.z || t.z === "hz")); if (!o.length) return null; if (o.some(t => t.s === "tw")) return "pl"; const f = lc(o[0].w); return ["wij", "jullie"].includes(f) ? "pl" : "sg"; };
+const groep = (toks, d) => toks.filter(t => t.d === d && (!t.z || t.z === "hz")).map(t => t.w).join(" ");
+const andereTijd = pv => { const v = WW.find(x => [x[1], x[2], x[3], x[4], x[7]].includes(pv)); if (!v) return null; const f = pv; return f === v[1] ? v[3] : f === v[2] ? v[4] : f === v[3] ? v[1] : f === v[4] ? v[2] : f === v[7] ? v[3] : null; };
+function waarom(item){
+  if (item.g) return waaromG(item);
+  const toks = item.toks, num = zinNum(toks), pv = groep(toks, "PV"), O = groep(toks, "O"), WGrest = toks.filter(t => t.d === "WG" && (!t.z || t.z === "hz")).map(t => t.w).join(" ");
+  if (item.kind === "soort"){
+    const t = toks[item.idx], w = lc(t.w);
+    if (item.want === "zn"){ const ev = ZN.find(z => z[1] === w), mv = ZN.find(z => z[2] === w);
+      if (ev) return `'${w}': je kunt er '${ev[0]}' voor zetten, ${ev[0]} ${w}. Het is enkelvoud (één); meer dan één is '${ev[2]}'.`;
+      if (mv) return `'${w}' is meervoud: meer dan één ${mv[1]}. Een meervoud krijgt 'de': de ${w}.`;
+      return `'${w}': je kunt er de, het of een voor zetten.`; }
+    if (item.want === "lw"){ const n = toks.slice(item.idx + 1).find(x => x.s === "zn"); const nw = n ? lc(n.w) : ""; const pl = ZN.some(z => z[2] === nw);
+      return w === "een" ? `'Een' hoort bij '${nw}': het maakt niet uit welke ${nw}.` : `'${cap(w)}' hoort bij '${nw}'${pl ? ": dat is meervoud, en een meervoud krijgt altijd 'de'" : `: ${w} ${nw}`}.`; }
+    if (item.want === "bn"){ const n = toks.slice(item.idx + 1).find(x => x.s === "zn"); const nw = n ? lc(n.w) : "";
+      const zonderE = !/e$/.test(w); return `'${w}' zegt hoe ${nw ? "de " + nw : "het"} is.${zonderE ? ` Bij een het-woord met 'een' komt er geen e achter: een ${w} ${nw}.` : nw ? ` Het staat vóór '${nw}', daarom staat er een e achter.` : ""}`; }
+    if (item.want === "ww"){ const at = andereTijd(w); return `'${w}' zegt wat er gebeurt.${at ? ` In een andere tijd wordt het '${at}'.` : ""}`; }
+    if (item.want === "vz"){ const rest = toks.slice(item.idx + 1, item.idx + 3).map(x => x.w).join(" "); return `'${w}' zegt waar: ${w} ${rest}.`; }
+    if (item.want === "vw") return VGW_BIJ.includes(w) ? `'${w}' plakt twee stukken zin aan elkaar. Daarna komt een bijzin, met het werkwoord achteraan.` : `'${w}' plakt twee hele zinnen aan elkaar.`;
+    if (item.want === "tw"){ const b = (TW.find(x => x[0] === w) || [])[1]; return `'${w}' zegt hoeveel${b === "b" ? ", precies" : b === "o" ? ", niet precies" : ""}. Daarna komt een meervoud.`; }
+    if (item.want === "vnw"){ const voorZn = toks[item.idx + 1] && toks[item.idx + 1].s === "zn";
+      const soort = voorZn && AVNW.includes(w) ? "aanwijzend: het wijst iets aan" : voorZn ? "bezittelijk: het zegt van wie iets is" : "persoonlijk: het staat in de plaats van een naam";
+      return `'${w}' is ${soort}.`; }
+  }
+  if (item.kind === "deel"){
+    const text = item.idxs.map(i => toks[i].w).join(" ");
+    if (item.want === "O") return `Wie of wat ${pv}${WGrest ? " " + WGrest : ""}? ${cap(lc(text))}. ${num === "pl" ? "Meer dan één (meervoud), dus de persoonsvorm is ook meervoud" : "Eén (enkelvoud), dus de persoonsvorm is ook enkelvoud"}: '${pv}'.`;
+    if (item.want === "PV"){ const at = andereTijd(lc(pv)); return `'${pv}' is de persoonsvorm${at ? `: in een andere tijd wordt het '${at}'` : ""}. Het onderwerp is '${lc(O)}', ${num === "pl" ? "meervoud" : "enkelvoud"}, en '${pv}' past daarbij.`; }
+    if (item.g) return waaromG(item);
+    if (item.want === "WG") return `Alle werkwoorden samen: ${text}.`;
+    if (item.want === "LV") return `Wie of wat ${pv} ${lc(O)}${WGrest ? " " + WGrest : ""}? ${cap(lc(text))}.`;
+    if (item.want === "MV"){ const lv = groep(toks, "LV"); return `Aan wie ${pv} ${lc(O)} ${lv}${WGrest ? " " + WGrest : ""}? Aan ${lc(text)}.`; }
+    if (item.want === "BWB"){ const first = toks[item.idxs[0]]; const vraag = first.s === "vz" ? "waar" : HOE.includes(lc(first.w)) ? "hoe" : "wanneer"; return `'${lc(text)}' zegt ${vraag} het gebeurt.`; }
+  }
+  return "";
+}
+const eind = (toks, i, html) => i === toks.length - 1 ? `<span class="gr-eind">${html}<span class="gr-punt">.</span></span>` : html;   // de punt breekt nooit los
+const komma = (toks, i) => toks[i + 1] && toks[i + 1].s === "vw" && ["maar", "want"].includes(toks[i + 1].w) ? "," : "";   // komma vóór maar en want
+function sent(toks, hl, clickable){
+  return `<p class="gr-zin">${toks.map((t, i) => eind(toks, i, `<button type="button" class="gr-w${hl && hl.includes(i) ? " on" : ""}" data-i="${i}" ${clickable ? "" : "disabled"}>${PL.esc(i === 0 ? cap(t.w) : t.w)}</button>${komma(toks, i)}`)).join(" ")}</p>`;
+}
+const waitWord = box => new Promise(res => box.querySelectorAll(".gr-w:not([disabled])").forEach(b => { b.onclick = () => res(+b.dataset.i); }));
+const waitOpt = box => new Promise(res => box.querySelectorAll(".gr-opt:not([disabled])").forEach(b => { b.onclick = () => res(b.dataset.v); }));
+function other(label, pool, n){ return shuffle(pool.filter(x => x !== label)).slice(0, n); }
+
+const T = {
+  id: "zinnen", title: "Zinnen", version: "v0.7", noun: "zinnen", subject: "Grammatica", glyph: "O", tint: "#E2F3E9",
+  practices: "woordsoorten en zinsdelen herkennen in een zin",
+  helps: "werkwoordspelling, begrijpend lezen en zelf schrijven",
+  voiceNoun: "woorden",   // v0.12: wat vanzelf gaat zijn woorden en zinsdelen, geen hele zinnen
+  keyLabel,   // v0.12: ook voor het ouderscherm (was de ruwe sleutel)
+  voiceLabel: k => { const p = k.split(":"); return p[0] === "s" ? `"${p[2]}" (${SOORT[p[1]] || "woordsoort"})` : keyLabel(k); },
+  stones: STONES, stoneOf, fromKey: () => null,   // zinnen zijn elke keer nieuw; herhaling loopt via de steen
+  forms: { A: {name: "Tik aan in de zin", desc: "Je ziet de zin en tikt het woord of het stuk aan."}, B: {name: "Kies de naam", desc: "Een stuk licht op; jij kiest hoe het heet."} },
+  aiFact: "Deze zinnen maakt de code uit bouwstenen, zodat elk label zeker klopt. AI zou zinnen mooier maken, maar soms een label verkeerd hebben.",
+  rules: item => { const R = REGELS[item.kind === "soort" || item.kind === "deel" ? (item.want === "GS" ? "NWG" : item.want) : item.kind === "gsoort" ? "NWG" : item.kind]; return R && Object.assign({}, R, {html: R.html ? R.html() : ""}); },
+  migrate(data){ if ((data.zv || 1) < 2){ if (data.stage >= 6) data.stage++; data.zv = 2; } },   // v0.7: nieuwe steen G5b na G5
+  _test: {waarom, REGELS, VORM, gezegde},
+  canTitle: "Dit herken ik in een zin",
+  startText(ctx){ return ctx.data.sessions.length ? `We beginnen met wat al lukt. Daarna: ${STONES[ctx.stage - 1].name}.` : "Elke zin is gebouwd uit woordsoorten en zinsdelen. We beginnen bij het zelfstandig naamwoord en het lidwoord."; },
+  canDo(ctx){ const seen = {}; for (const k of Object.keys(ctx.data.items)) if (ctx.known(k)){ const p = k.split(":"); seen[p[0] === "s" ? SOORT[p[1]] : p[0] === "d" ? (p[1] === "NWG" || p[1] === "GS" ? "naamwoordelijk gezegde" : DEEL[p[1]]) : p[1] === "bz" ? "bijzin" : "lijdende vorm"] = 1; } return Object.keys(seen); },
+  setup(ctx){ ctx.work.innerHTML = `<div class="pl-card gr-board"><div id="gr-zin"></div><div class="pl-row" id="gr-opts"></div><div class="gr-step" id="gr-step"></div></div>`; },
+
+  async ask(item, ctx){
+    const Z = document.getElementById("gr-zin"), O = document.getElementById("gr-opts"), S = document.getElementById("gr-step");
+    O.innerHTML = ""; S.innerHTML = "";
+    let step = false, lastTap = null, revealed = false;
+    const sup = ctx.support(item.stone);
+    if (item.kind === "gsoort" || (item.want === "NWG" && ctx.form === "B")){
+      // welk soort gezegde? Het gezegde licht op; de bouw (kleuren) komt pas na het antwoord, anders verraadt hij het
+      ctx.setAsk("Wat voor gezegde is", `'${gTekst(item.toks, item.idxs)}'?`);
+      if (sup === "vol") ctx.fb.note("Staat er bij 'is' of 'wordt' nog een werkwoord? Of zegt het stuk hoe of wat het onderwerp is?");
+      Z.innerHTML = sent(item.toks, item.idxs, false);
+      O.innerHTML = [["wwg", "werkwoordelijk gezegde"], ["nwg", "naamwoordelijk gezegde"]].map(([v, t]) => `<button type="button" class="pl-btn quiet gr-opt" data-v="${v}">${t}</button>`).join("");
+      const want = item.g.type, pv = item.toks.find(x => x.d === "PV").w;
+      let v = await waitOpt(O);
+      while (v !== want){
+        if (step){ revealed = true; O.querySelector(`[data-v="${v}"]`).disabled = true; }
+        step = true; ctx.fb.tried(v === "wwg" ? "werkwoordelijk" : "naamwoordelijk");
+        ctx.fb.step(want === "wwg" ? `Kijk wat er bij '${pv}' staat. Is dat nog een werkwoord? Dan is '${pv}' een hulpwerkwoord.` : `Staat er bij '${pv}' nog een werkwoord? Of zegt '${item.g.nd}' hoe of wat ${lc(item.g.ow)} ${pv}?`);
+        v = await waitOpt(O);
+      }
+      O.querySelectorAll(".gr-opt").forEach(b => { b.disabled = b.dataset.v !== want; });
+      toonBouw(Z, item);
+      ctx.fb.ok(waaromG(item));
+      return {first: !step, step, support: sup, revealed};
+    }
+    if (item.kind === "deel" && item.g && ctx.form === "A"){
+      // het hele gezegde aantikken: woorden aan en uit, dan Klaar (v0.7)
+      ctx.setAsk("Tik aan:", "het hele gezegde");
+      if (sup === "vol") ctx.fb.note(VRAAG[item.want]);
+      Z.innerHTML = sent(item.toks, [], true);
+      O.innerHTML = `<button type="button" class="pl-btn gr-klaar" id="gr-klaar">Klaar</button>`;
+      const sel = new Set(), target = new Set(item.idxs), pv = item.toks.find(x => x.d === "PV").w;
+      Z.querySelectorAll(".gr-w").forEach(b => b.addEventListener("click", () => { const i = +b.dataset.i; if (sel.has(i)) sel.delete(i); else sel.add(i); b.classList.toggle("on", sel.has(i)); }));
+      let miss = 0;
+      for (;;){
+        await new Promise(res => { document.getElementById("gr-klaar").onclick = res; });
+        if (!sel.size){ ctx.fb.note("Tik eerst de woorden aan die bij het gezegde horen."); continue; }
+        const wrong = [...sel].filter(i => !target.has(i)), missing = [...target].filter(i => !sel.has(i));
+        if (!wrong.length && !missing.length) break;
+        step = true; miss++;
+        ctx.fb.tried([...sel].sort((a, b) => a - b).map(i => item.toks[i].w).join(" "));
+        if (miss >= 3){
+          revealed = true; target.forEach(i => sel.add(i)); wrong.forEach(i => sel.delete(i));
+          Z.querySelectorAll(".gr-w").forEach(b => b.classList.toggle("on", sel.has(+b.dataset.i)));
+          ctx.fb.step(`Het gezegde is: ${gTekst(item.toks, item.idxs)}. Tik op Klaar; zo'n zin komt straks nog een keer.`); continue;
+        }
+        if (wrong.length){
+          const w = item.toks[wrong[0]];
+          wrong.forEach(i => { sel.delete(i); const b = Z.querySelector(`[data-i="${i}"]`); b.classList.remove("on"); b.disabled = true; });
+          ctx.fb.step(item.want === "NWG" ? `'${w.w}' hoort niet bij het gezegde. Het gezegde is hier '${pv}' en het stuk dat zegt hoe of wat ${lc(item.g.ow)} ${pv}.` : `'${w.w}' is geen werkwoord. Bij het gezegde horen alleen de werkwoorden${item.g.sub === "aanhet" ? " (en 'aan het')" : ""}.`);
+        } else {
+          const m = item.toks[missing[0]];
+          ctx.fb.step(item.want === "NWG" ? (m.d === "ND" ? `'${pv}' is hier een koppelwerkwoord. Welk woord zegt hoe of wat ${lc(item.g.ow)} ${pv}? Dat hoort er ook bij.` : `Het werkwoord hoort er ook bij. Zoek de persoonsvorm.`)
+            : missing.some(i => item.toks[i].w === "aan" && item.toks[i].d === "WG") ? "Bij 'is … aan het …' hoort 'aan het' ook bij het gezegde."
+            : m.d === "PV" ? "Zoek eerst de persoonsvorm: zet de zin in een andere tijd. Dat woord hoort er ook bij." : "Staat er nog een werkwoord in de zin? Alle werkwoorden horen bij het gezegde.");
+        }
+      }
+      document.getElementById("gr-klaar").remove();
+      toonBouw(Z, item);
+      ctx.fb.ok(waaromG(item));
+      return {first: !step, step, support: sup, revealed};
+    }
+    if (item.kind === "soort" || item.kind === "deel"){
+      const target = item.kind === "soort" ? [item.idx] : item.idxs;
+      const name = item.kind === "soort" ? SOORT[item.want] : DEEL[item.want];
+      // soort: elk woord van die soort telt (meerdere lidwoorden of zelfstandige naamwoorden in één zin); twijfelgevallen (t.x) tellen niet
+      const same = item.kind === "soort" ? item.toks.map((t, j) => [t, j]).filter(([t]) => t.s === item.want && !t.x).map(([, j]) => j) : item.idxs;
+      const okIdx = i => same.includes(i);
+      if (ctx.form === "A"){
+        // "het" belooft er één; staan er meer in de zin, dan "een" (C4)
+        ctx.setAsk("Tik aan:", `${item.kind === "soort" && same.length > 1 ? "een" : "het"} ${name}`);   // er is maar één onderwerp, één lijdend voorwerp
+        if (sup === "vol") ctx.fb.note(VRAAG[item.want]);
+        Z.innerHTML = sent(item.toks, [], true);
+        let i = await waitWord(Z);
+        while (!okIdx(i)){
+          step = true; Z.querySelector(`[data-i="${i}"]`).disabled = true;
+          const t = item.toks[i];
+          const hint = item.kind === "deel" && item.want !== "PV" ? (() => { const pv = item.toks.findIndex(x => x.d === "PV"); Z.innerHTML = sent(item.toks, [pv], true); return `De persoonsvorm is '${item.toks[pv].w}'. ${VRAAG[item.want]}`; })() : `'${t.w}' is ${t.s && !t.x ? "een " + SOORT[t.s] : "iets anders"}. ${VRAAG[item.want]}`;
+          ctx.fb.step(hint);
+          i = await waitWord(Z);
+        }
+        Z.innerHTML = sent(item.toks, same, false);
+        lastTap = i;
+      } else {
+        ctx.setAsk("Wat is", item.kind === "soort" ? `'${item.toks[item.idx].w}'?` : `'${target.map(i => item.toks[i].w).join(" ")}'?`);
+        Z.innerHTML = sent(item.toks, target, false);
+        const pool = item.kind === "soort" ? Object.keys(SOORT) : ["O", "PV", "WG", "LV", "MV", "BWB"];
+        const opts = shuffle([item.want].concat(other(item.want, pool, 3)));
+        const nameOf = v => item.kind === "soort" ? SOORT[v] : DEEL[v];
+        O.innerHTML = opts.map(v => `<button type="button" class="pl-btn quiet gr-opt" data-v="${v}">${PL.esc(nameOf(v))}</button>`).join("");
+        let v = await waitOpt(O);
+        while (v !== item.want){ step = true; O.querySelector(`[data-v="${v}"]`).disabled = true; ctx.fb.step(VRAAG[item.want]); v = await waitOpt(O); }
+        O.querySelectorAll(".gr-opt").forEach(b => { b.disabled = b.dataset.v !== item.want; });
+        if (item.g){ toonBouw(Z, item); ctx.fb.ok(waaromG(item)); return {first: !step, step, support: sup, revealed}; }
+      }
+      const shown = item.kind === "soort" && lastTap != null ? [lastTap] : target;
+      ctx.fb.ok(`${cap(shown.map(i => item.toks[i].w).join(" "))}: ${name}. ${waarom(item.kind === "soort" && lastTap != null ? Object.assign({}, item, {idx: lastTap}) : item)}`.trim());
+    } else if (item.kind === "bijzin"){
+      ctx.setAsk("Tik aan:", "de bijzin (één woord erin is genoeg)");
+      if (sup === "vol") ctx.fb.note("In de bijzin staan de werkwoorden achteraan, na het voegwoord.");
+      Z.innerHTML = sent(item.toks, [], true);
+      const bz = item.toks.map((t, i) => t.z === "bz" ? i : -1).filter(i => i >= 0);
+      let i = await waitWord(Z);
+      while (!bz.includes(i)){ step = true; Z.querySelector(`[data-i="${i}"]`).disabled = true; const vw = item.toks.findIndex(t => t.s === "vw"); Z.innerHTML = sent(item.toks, [vw], true); ctx.fb.step(`'${item.toks[vw].w}' is het voegwoord. Daarna begint de bijzin, en die eindigt op het werkwoord.`); i = await waitWord(Z); }
+      Z.innerHTML = sent(item.toks, bz, false);
+      ctx.fb.ok(`De bijzin: ${bz.map(i => item.toks[i].w).join(" ")}. Het werkwoord staat achteraan.`);
+    } else if (item.kind === "vorm"){
+      ctx.setAsk("Is deze zin", "bedrijvend of lijdend?");
+      Z.innerHTML = `<p class="gr-zin">${PL.esc(item.zin)}</p>`;
+      O.innerHTML = ["bedrijvend", "lijdend"].map(v => `<button type="button" class="pl-btn quiet gr-opt" data-v="${v}">${v}</button>`).join("");
+      let v = await waitOpt(O);
+      while (v !== item.ans){ if (step){ revealed = true; O.querySelector(`[data-v="${v}"]`).disabled = true; } step = true; ctx.fb.tried(v); ctx.fb.step("Lijdend: het onderwerp ondergaat het, en je ziet 'wordt' of 'werd' plus 'door'. Bedrijvend: het onderwerp doet het zelf."); v = await waitOpt(O); }
+      O.querySelectorAll(".gr-opt").forEach(b => { b.disabled = b.dataset.v !== item.ans; });
+      ctx.fb.ok(`${cap(item.ans)}. ${item.ans === "lijdend" ? "Je ziet 'wordt' of 'werd' en 'door'." : "Het onderwerp doet het zelf."}`);
+    } else {
+      ctx.setAsk("Maak lijdend:", "");
+      Z.innerHTML = `<p class="gr-zin">${PL.esc(item.bedr)}</p>`;
+      const opts = shuffle([item.lijd, item.fout]);
+      O.innerHTML = opts.map(v => `<button type="button" class="pl-btn quiet gr-opt gr-long" data-v="${PL.esc(v)}">${PL.esc(v)}</button>`).join("");
+      let v = await waitOpt(O);
+      while (v !== item.lijd){ if (step){ revealed = true; O.querySelector(`[data-v="${PL.esc(v).replace(/"/g, '\\"')}"]`).disabled = true; } step = true; ctx.fb.step("Het lijdend voorwerp wordt het onderwerp, dan 'wordt' of 'werd', dan 'door' plus wie het doet, en het voltooid deelwoord achteraan."); v = await waitOpt(O); }
+      O.querySelectorAll(".gr-opt").forEach(b => { b.disabled = b.dataset.v !== item.lijd; });
+      ctx.fb.ok(item.lijd);
+    }
+    return {first: !step, step, support: sup, revealed};
+  }
+};
+PL.register(T);
+})();
+
+  })(PL);
+
+  let run=0,el={},cur=null,open=false,tried=null,stapT='',noot='';const terug=[];
+  const leeft=n=>n===run&&tab==='taal'&&el.bord&&el.bord.isConnected;
+  function tek(){ if(!el.fb)return;el.fb.textContent='';
+   if(tried==null&&!stapT&&!noot){el.fb.hidden=true;el.groep.classList.add('leeg');return} el.fb.hidden=false;el.groep.classList.remove('leeg');
+   if(tried!=null||stapT){const k=h('p','ptk');if(tried!=null){const j=h('span','pjouw','Jouw antwoord: ');j.append(h('b','',String(tried)));k.append(j)}k.append(h('span','plabel','Tussenstap'));el.fb.append(k)}
+   if(stapT||noot)el.fb.append(h('p','phint',stapT||noot)) }
+  const fb={tried(v){tried=v;tek()},step(t){stapT=t;noot='';tek()},note(t){noot=t;tek()},ok(){},clear(){stapT='';noot='';tek()},clearSheet(){}};
+  const ctx={work:null,form:'A',stage:1,data:{items:{},sessions:[],stones:{}},rec:()=>({st:0,last:''}),due:()=>false,known:()=>false,sessScore:null,canSay:false,say(){},esc:PL.esc,shuffle:PL.shuffle,support:()=>'opvraag',log(){},fb,
+   setAsk(a,b){if(!el.vraag)return;el.vraag.textContent='';el.vraag.append(a+(b?' ':''));if(b)el.vraag.append(h('b','',b))}};
+  function zetRegel(aan){ const R=cur?cur.T.rules(cur.item):null;open=aan&&!!R;el.knop.hidden=!R;
+   el.knop.textContent=open?'Terug':'Laat de regel zien';el.knop.setAttribute('aria-expanded',String(open));el.werk.hidden=open;el.uit.hidden=!open;el.L.classList.toggle('uit',open);
+   if(open)vulUitleg(el.uit,R,'gr-uitleg') }
+  function volgende(){ terug.forEach(t=>t.over--);const i=terug.findIndex(t=>t.over<=0);let q=null;
+   if(i>=0){const t=terug.splice(i,1)[0];let item=null;try{item=t.T.fromKey(t.key,ctx)}catch(e){}q={T:t.T,stone:t.stone,item:item||t.stone.gen(ctx)}}
+   for(let k=0;k<8&&!(q&&q.item);k++){const T=PL.pick(lijst),stone=PL.pick(T.stones);q={T,stone,item:stone.gen(ctx)}}
+   q.item.stone=q.stone.id;return q }
+  async function loop(n){ while(leeft(n)){ const q=volgende();cur=q;tried=null;stapT='';noot='';el.groep.textContent='';el.groep.append(el.fb);el.werk.append(el.groep);tek();zetRegel(false);
+    el.bord.textContent='';el.bord.classList.remove('klaar');el.vraag.textContent='';ctx.work=el.bord;ctx.form=q.T.id.indexOf('spelling')===0&&Math.random()<.5?'B':'A';
+    q.T.setup(ctx);{const stap=el.bord.querySelector('#sp-step,#ww-step'),kaart=el.bord.querySelector('.pl-card')||el.bord;kaart.append(el.groep);if(stap)el.groep.append(stap)}vloei(el.bord);
+    let res;try{res=await q.T.ask(q.item,ctx)}catch(e){if(leeft(n))console.warn('taal',e);return}
+    if(!leeft(n))return;tried=null;stapT='';noot='';tek();el.bord.classList.add('klaar');
+    if(res&&res.first===false)terug.push({T:q.T,stone:q.stone,key:q.item.key,over:3});
+    await PL.sleep(1500) } }
+  function start(){ run++;open=false;
+   const L=h('div','plinks ptl');el.knop=h('button','phulp','Laat de regel zien');el.knop.setAttribute('aria-expanded','false');el.knop.onclick=()=>zetRegel(!open);
+   el.L=L;el.werk=h('div','pwerk');el.vraag=h('p','pkop2');el.fb=h('div','ptus');el.fb.hidden=true;el.groep=h('div','pgroep leeg');el.groep.append(el.fb);el.bord=h('div','ptaalbord');el.werk.append(el.vraag,el.bord,el.groep);
+   el.uit=h('div','puit');el.uit.hidden=true;L.append(el.knop,el.werk,el.uit);vlak.append(L);loop(run) }
+  return {start,stop(){run++}};
+ })();
+
+ function teken(){reken.stop();taal.stop();vlak.textContent='';vlak.dataset.tab=tab;tabs.forEach(t=>t.setAttribute('aria-selected',t.dataset.t===tab));tab==='rekenen'?reken.start():taal.start()}
+ tabs.forEach(t=>t.onclick=()=>{tab=t.dataset.t;teken()});
+ vlak.addEventListener('keydown',e=>{if(tab!=='rekenen')return;if(/^[0-9]$/.test(e.key))reken.press(e.key);else if(e.key===','||e.key==='.')reken.press(',');else if(e.key==='Backspace')reken.press('wis');else if(e.key==='Enter'&&!e.target.matches('button')){e.preventDefault();reken.press('klaar')}});
+ const kn=document.querySelector('#zs .zglas .knop2');if(kn){const ga=()=>document.getElementById('proef').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});kn.addEventListener('click',ga);kn.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();ga()}})}
+ teken()}}
+try{const {maakBos}=await import('./bos.js');const bos=maakBos(document.getElementById('bos'));
+ }catch(e){document.getElementById('bos').classList.add('geen3d');console.warn('bos',e)}
 </script>
 </body>
 </html>
