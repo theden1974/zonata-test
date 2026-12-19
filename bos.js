@@ -1,11 +1,74 @@
 // Het bos van het voorstel: grijs bij het begin, kleur komt waar je tikt en blijft.
 // Eigen vormen in code (three.js, MIT). Geen beelden van buiten.
+// M0.25 (proef): na vijf seconden komt de kleur vanzelf, in kleine stippen; en in de kleur bloeien de geschilderde bloemen van de tuin van de app op.
+// M0.26 (proef): geschilderde bomen van de app groeien waar kleur komt (struik, boompje, boom); het roodborstje vliegt rond; de mist van de app trekt op; een strook licht.
 import * as THREE from './lib/three.min.js';
 
 const hex = h => [((h >> 16) & 255) / 255, ((h >> 8) & 255) / 255, (h & 255) / 255];
 const FOG_G = hex(0x8f969a), FOG_C = hex(0xdfe7cf);
 const MAXP = 16;
 
+const KLEUR = `
+uniform vec4 uP[${MAXP}]; uniform int uN; uniform float uT, uAll, uCover, uAuto, uDot;
+float hsh(vec3 p){ p = fract(p * 0.3183099 + 0.1); p *= 17.0; return fract(p.x * p.y * p.z * (p.x + p.y + p.z)); }
+float stippen(vec3 w, float ver){
+  float trap = pow(2.0, floor(log2(max(ver, 5.0) / 5.0)));
+  vec3 g = w * uDot / trap; float h = hsh(floor(g) + trap);
+  float k = clamp((uAuto - h * 0.86) / 0.14, 0.0, 1.0);
+  float r = k * 0.92;
+  return k <= 0.0 ? 0.0 : 1.0 - smoothstep(r - 0.1, r, length(fract(g) - 0.5));
+}
+float kleur(vec3 w, float ver, out float rand){
+  float s = uAll; rand = 0.0;
+  for (int i = 0; i < ${MAXP}; i++) {
+    if (i >= uN) break;
+    float age = max(0.0, uT - uP[i].w);
+    float r = 11.0 * (1.0 - exp(-age * 0.5)) + age * 0.45;
+    float d = distance(w.xz, uP[i].xz) + w.y * 0.8;
+    float e = 1.0 - smoothstep(r - 3.0, r, d);
+    rand = max(rand, (1.0 - smoothstep(0.0, 1.2, abs(d - r + 0.6))) * exp(-age * 0.25));
+    s = max(s, e);
+  }
+  return max(s, stippen(w, ver));
+}`;
+// een geschilderd beeld (blad met frames) in dezelfde mist en dezelfde kleur
+const BV = `
+varying vec2 vUv; varying vec3 vW; varying float vD;
+void main(){ vUv = uv; vec4 w = modelMatrix * vec4(position, 1.0); vW = w.xyz; vec4 mv = viewMatrix * w; vD = -mv.z; gl_Position = projectionMatrix * mv; }`;
+const BF = `
+precision highp float;
+${KLEUR}
+uniform sampler2D uMap; uniform vec4 uCel; uniform float uEigen;
+uniform vec3 uFogG, uFogC; uniform float uNear, uFar;
+varying vec2 vUv; varying vec3 vW; varying float vD;
+void main(){
+  vec4 t = texture2D(uMap, uCel.xy + vUv * uCel.zw); if (t.a < 0.5) discard;
+  float rand; float s = max(uEigen, kleur(vW, vD, rand));
+  vec3 c = t.rgb; float g = dot(c, vec3(0.299, 0.587, 0.114));
+  c = mix(vec3(g) * vec3(0.94, 0.98, 1.03) * 0.92 + 0.03, c, s);
+  float f = smoothstep(uNear, uFar, vD);
+  gl_FragColor = vec4(mix(c, mix(uFogG, uFogC, uCover), f * 0.96), 1.0);
+}`;
+const MV = `
+varying vec3 vW; varying vec2 vUv;
+void main(){ vUv = uv; vec4 w = modelMatrix * vec4(position, 1.0); vW = w.xyz; gl_Position = projectionMatrix * viewMatrix * w; }`;
+const MF = `
+precision highp float;
+uniform float uT, uCover, uDik; uniform vec3 uFogG, uFogC;
+varying vec3 vW; varying vec2 vUv;
+float hs2(vec2 p){ return fract(sin(dot(p, vec2(127.1,311.7)))*43758.5453); }
+float ruis(vec2 p){ vec2 i=floor(p), f=fract(p); f=f*f*(3.-2.*f); return mix(mix(hs2(i),hs2(i+vec2(1.,0.)),f.x), mix(hs2(i+vec2(0.,1.)),hs2(i+vec2(1.,1.)),f.x), f.y); }
+float fbm(vec2 p){ float a = .5, s = 0.; for (int i = 0; i < 4; i++){ s += a*ruis(p); p = p*2.03 + vec2(1.7, 9.2); a *= .5; } return s; }
+void main(){
+  vec2 w = vec2(vW.x, vW.y * 2.2 + vW.z * 0.6); vec2 wind = vec2(1.0, 0.25);
+  float n = fbm(w * 0.09 + uT * 0.05 * wind) + 0.35 * fbm(w * 0.26 - uT * 0.08 * wind.yx);
+  float d = 0.18 + 1.9 * n * n;
+  float rand = smoothstep(0.0, 0.16, vUv.x) * smoothstep(1.0, 0.84, vUv.x) * smoothstep(0.0, 0.3, vUv.y) * smoothstep(1.0, 0.45, vUv.y);
+  float op = 1.0 - smoothstep(0.05, 0.95, uCover + (vUv.y - 0.5) * 0.5);
+  float a = clamp(d * uDik * rand * (0.1 + 0.9 * op), 0.0, 0.92);
+  vec3 k = mix(uFogG, uFogC, uCover) * (0.9 + 0.22 * fbm(w * 0.07 + uT * 0.04 + 5.3)) + 0.05;
+  gl_FragColor = vec4(k, a);
+}`;
 const VERT = `
 attribute vec3 aCol; attribute float aPh;
 uniform float uT, uAmp, uAmpH;
@@ -30,20 +93,11 @@ void main(){
 }`;
 const FRAG = `
 precision highp float;
-uniform vec4 uP[${MAXP}]; uniform int uN; uniform float uT, uAll, uCover;
+${KLEUR}
 uniform vec3 uFogG, uFogC; uniform float uNear, uFar;
 varying vec3 vCol; varying vec3 vW; varying float vL; varying float vD;
 void main(){
-  float s = uAll; float rand = 0.0;
-  for (int i = 0; i < ${MAXP}; i++) {
-    if (i >= uN) break;
-    float age = max(0.0, uT - uP[i].w);
-    float r = 11.0 * (1.0 - exp(-age * 0.5)) + age * 0.45;
-    float d = distance(vW.xz, uP[i].xz) + vW.y * 0.8;
-    float e = 1.0 - smoothstep(r - 3.0, r, d);
-    rand = max(rand, (1.0 - smoothstep(0.0, 1.2, abs(d - r + 0.6))) * exp(-age * 0.25));
-    s = max(s, e);
-  }
+  float rand; float s = kleur(vW, vD, rand);
   vec3 c = vCol * vL;
   c *= mix(0.78, 1.12, smoothstep(0.0, 9.0, vW.y));
   float g = dot(c, vec3(0.299, 0.587, 0.114));
@@ -69,7 +123,7 @@ export function maakBos(host) {
 
   const scene = new THREE.Scene();
   const cam = new THREE.PerspectiveCamera(52, 1, 0.1, 160);
-  const U = { uT: { value: 0 }, uAll: { value: 0 }, uCover: { value: 0 }, uN: { value: 0 },
+  const U = { uT: { value: 0 }, uAll: { value: 0 }, uCover: { value: 0 }, uN: { value: 0 }, uAuto: { value: 0 }, uDot: { value: 5.5 },
     uP: { value: Array.from({ length: MAXP }, () => new THREE.Vector4(0, 0, 0, -99)) },
     uFogG: { value: new THREE.Vector3(...FOG_G) }, uFogC: { value: new THREE.Vector3(...FOG_C) },
     uNear: { value: 7 }, uFar: { value: 62 } };
@@ -195,6 +249,38 @@ export function maakBos(host) {
   const wenk = new THREE.Sprite(new THREE.SpriteMaterial({ map: stip, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false }));
   scene.add(wenk);
 
+  // geschilderde beelden uit de tuin van de app: bloemen die opengaan (16 frames), bomen die groeien en het roodborstje
+  const laad = new THREE.TextureLoader(), BL = [], MAXB = 54;
+  const bloemTex = laad.load(new URL('./img/wereld-bloem.webp', import.meta.url).href, () => start());
+  const boomTex = laad.load(new URL('./img/wereld-bomen.webp', import.meta.url).href, () => start());
+  const vogelTex = laad.load(new URL('./img/wereld-vogel.webp', import.meta.url).href, () => start());
+  const beeldMat = (map, eigen) => new THREE.ShaderMaterial({ vertexShader: BV, fragmentShader: BF, side: THREE.DoubleSide,
+    uniforms: { ...U, uMap: { value: map }, uCel: { value: new THREE.Vector4(0, 0, 1, 1) }, uEigen: { value: eigen } } });
+  // bomen die groeien: vier soorten (kolommen), drie stadia (rijen: struik, boompje, boom)
+  const BM = [], MAXBM = 10, boomGeo = new THREE.PlaneGeometry(0.88, 1).translate(0, 0.5, 0);
+  function groei(x, z, wacht) {
+    z = Math.min(-5.5, Math.max(-30, z)); if (BM.length >= MAXBM || BM.some(b => (b.x - x) ** 2 + (b.z - z) ** 2 < 20)) return false;
+    const m = new THREE.Mesh(boomGeo, beeldMat(boomTex, 1)); m.position.set(x, hoogte(x, z) - 0.25, z); m.rotation.y = Math.atan2(cam.position.x - x, cam.position.z - z); m.scale.setScalar(0.0001); scene.add(m);
+    BM.push({ m, x, z, t: U.uT.value + wacht, h: 4.6 + Math.random() * 3.2, soort: Math.floor(Math.random() * 4) }); return true;
+  }
+  // roodborstjes: dertig beelden van één vleugelslag, op een rustige baan door het bos
+  const VG = [0, 1].map(i => { const m = new THREE.Mesh(new THREE.PlaneGeometry(1.1, 1), beeldMat(vogelTex, 1)); m.visible = false; scene.add(m); return { m, f: i * 2.4, r: 0.8 + i * 0.25 }; });
+  // de mist van de app: drie banken die drijven en optrekken als de kleur komt
+  const mistMat = dik => new THREE.ShaderMaterial({ vertexShader: MV, fragmentShader: MF, transparent: true, depthWrite: false, side: THREE.DoubleSide,
+    uniforms: { uT: U.uT, uCover: U.uCover, uFogG: U.uFogG, uFogC: U.uFogC, uDik: { value: dik } } });
+  const MB = [[-3, 0.9, 62, 11], [-11, 0.75, 76, 13], [-21, 0.6, 90, 16]].map(([z, dik, b, h]) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(b, h), mistMat(dik)); m.position.set(1, h * 0.42, z); m.renderOrder = 5; scene.add(m); return m; });
+  // de strook licht: één brede baan die doorkomt als de mist optrekt
+  const strookMat = new THREE.MeshBasicMaterial({ map: tex, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide, color: 0xfff0c2 });
+  const strook = new THREE.Mesh(new THREE.PlaneGeometry(7.5, 34), strookMat); strook.position.set(5.5, 12, -13); strook.rotation.set(0, 0.2, -0.5); strook.renderOrder = 6; scene.add(strook);
+  const bloemGeo = new THREE.PlaneGeometry(0.79, 1).translate(0, 0.5, 0);
+  function bloei(x, z, wacht) {
+    let b = BL.length < MAXB ? null : BL.shift();
+    if (!b) { b = { m: new THREE.Mesh(bloemGeo, beeldMat(bloemTex, 1)) }; scene.add(b.m); }
+    b.t = U.uT.value + wacht; b.s = rr2(0.75, 1.45); b.m.position.set(x, hoogte(x, z) - 0.03, z); b.m.rotation.y = Math.atan2(cam.position.x - x, cam.position.z - z); b.m.scale.setScalar(0.0001); BL.push(b);
+  }
+  const rr2 = (a, b) => a + (b - a) * Math.random();
+  function tros(x, z, k) { for (let i = 0; i < k; i++) { const a = Math.random() * 6.283, r = 0.4 + Math.random() * 1.7; bloei(x + Math.cos(a) * r, Math.min(3.5, z + Math.sin(a) * r), 0.5 + i * 0.35 + Math.random() * 0.3); } }
+
   // kijker
   const kijk = { x: 0, y: 0, tx: 0, ty: 0 };
   let breed = false;
@@ -205,13 +291,14 @@ export function maakBos(host) {
     wenk.position.set(breed ? 4.2 : 0.6, 1.0, breed ? -7 : -9);
     teken();
   }
-  let n = 0, doel = 0, t0 = performance.now(), zicht = true, bezig = 0;
+  let n = 0, doel = 0, t0 = performance.now(), zicht = true, bezig = 0, volgende = 0, boomNa = 7;
+  const WACHT = 5, DUUR = 34;
   function tik(cx, cy) {
     const r = cv.getBoundingClientRect(); const v = new THREE.Vector3((cx - r.left) / r.width * 2 - 1, -((cy - r.top) / r.height) * 2 + 1, 0.5).unproject(cam);
     const d = v.sub(cam.position).normalize(); let t = d.y < -0.03 ? (0.3 - cam.position.y) / d.y : 18; t = Math.min(t, 34);
     const p = cam.position.clone().addScaledVector(d, t);
     U.uP.value[n % MAXP].set(p.x, 0, p.z, U.uT.value); n++; U.uN.value = Math.min(n, MAXP);
-    doel = Math.min(1, n / 5); wenk.visible = false; host.classList.add('getikt');
+    doel = Math.max(doel, Math.min(1, n / 5)); wenk.visible = false; host.classList.add('getikt'); tros(p.x, p.z, 4); groei(p.x + (Math.random() - 0.5) * 3, p.z - 2 - Math.random() * 3, 0.8);
     host.dispatchEvent(new CustomEvent('kleur', { detail: { n } }));
     start();
   }
@@ -222,6 +309,26 @@ export function maakBos(host) {
 
   function teken() {
     const t = (performance.now() - t0) / 1000; U.uT.value = t;
+    // vanzelf: na vijf seconden komt de kleur in stippen, in ruim een halve minuut overal
+    const au = Math.min(1, Math.max(0, (t - WACHT) / DUUR)); U.uAuto.value = au * au * (3 - 2 * au);
+    if (au > 0) { doel = Math.max(doel, U.uAuto.value); if (wenk.visible && au > 0.15) wenk.visible = false;
+      if (t > boomNa && BM.length < 7) { boomNa = t + 6.5; for (let k = 0; k < 6; k++) { const z = -7 - Math.random() * 20, x = (breed ? 2 : 0) + (Math.random() - 0.5) * (14 + -z * 0.8); if (groei(x, z, 0)) break; } }
+      if (au < 1 && t > volgende) { volgende = t + 2.6; const z = -1 - Math.random() * 17, x = (breed ? 1.5 : 0) + (Math.random() - 0.5) * (10 + -z * 0.9); tros(x, z, 2); }
+      if (au >= 1) U.uAll.value = Math.min(1, U.uAll.value + 0.004); }
+    for (const b of BL) { const a = (t - b.t) / 2.6; if (a <= 0) continue; const k = Math.min(1, a), fr = Math.min(15, Math.floor(k * 16));
+      const u = b.m.material.uniforms.uCel.value; u.set((fr % 8) / 8, 1 - (Math.floor(fr / 8) + 1) / 2, 1 / 8, 1 / 2);
+      const e = 1 - Math.pow(1 - Math.min(1, a * 1.6), 3); b.m.scale.setScalar(b.s * (0.25 + 0.75 * e) * (rustig ? 1 : 1 + Math.sin(t * 1.3 + b.t) * 0.012)); }
+    for (const b of BM) { const a = t - b.t; if (a <= 0) continue; const st = a < 4.5 ? 0 : a < 10 ? 1 : 2;
+      b.m.material.uniforms.uCel.value.set(b.soort / 4, 1 - (st + 1) / 3, 1 / 4, 1 / 3);
+      const k = Math.min(1, a / 14), e = 1 - Math.pow(1 - k, 2.2), pop = 1 - Math.pow(1 - Math.min(1, a / 1.2), 3);
+      b.m.scale.setScalar(b.h * (0.12 + 0.88 * e) * pop * (rustig ? 1 : 1 + Math.sin(t * 0.8 + b.x) * 0.006)); }
+    { const kv = U.uCover.value, zien = kv > 0.22 && !rustig;
+      VG.forEach((v, i) => { v.m.visible = zien; if (!zien) return; const a = t * 0.23 * v.r + v.f, ox = breed ? 2.5 : 0;
+        const x = ox + Math.sin(a) * 9.5, y = 4.6 + Math.sin(a * 2.3 + i) * 1.3, z = -11 + Math.cos(a * 0.8 + i) * 5.5, dx = Math.cos(a);
+        v.m.position.set(x, y, z); v.m.rotation.y = Math.atan2(cam.position.x - x, cam.position.z - z); const s = 1.25 * Math.min(1, (kv - 0.22) * 4); v.m.scale.set(dx >= 0 ? s : -s, s, s);
+        const fr = Math.floor(t * 22 + i * 7) % 30; v.m.material.uniforms.uCel.value.set((fr % 6) / 6, 1 - (Math.floor(fr / 6) + 1) / 5, 1 / 6, 1 / 5); });
+      MB.forEach((m, i) => { m.position.y = m.geometry.parameters.height * 0.42 + kv * (2.5 + i * 1.5); });
+      strookMat.opacity = 0.42 * Math.max(0, Math.min(1, (kv - 0.3) / 0.55)); strook.rotation.z = -0.5 + (rustig ? 0 : Math.sin(t * 0.07) * 0.03); }
     U.uCover.value += (doel - U.uCover.value) * 0.02;
     if (n >= 9) U.uAll.value = Math.min(1, U.uAll.value + 0.0025);
     kijk.x += (kijk.tx - kijk.x) * 0.04; kijk.y += (kijk.ty - kijk.y) * 0.04;
@@ -242,5 +349,6 @@ export function maakBos(host) {
   new IntersectionObserver(es => { zicht = es[0].isIntersecting; start(); }).observe(host);
   document.addEventListener('visibilitychange', start);
   maat(); start();
-  return { tik, opnieuw() { n = 0; doel = 0; U.uN.value = 0; U.uAll.value = 0; U.uCover.value = 0; wenk.visible = true; host.classList.remove('getikt'); start(); }, get aantal() { return n; }, teken };
+  return { tik, opnieuw() { n = 0; doel = 0; t0 = performance.now(); volgende = 0; U.uN.value = 0; U.uAll.value = 0; U.uCover.value = 0; U.uAuto.value = 0; for (const b of BL) scene.remove(b.m); BL.length = 0; for (const b of BM) scene.remove(b.m); BM.length = 0; boomNa = 7; wenk.visible = true; host.classList.remove('getikt'); start(); },
+    vooruit(s) { t0 -= s * 1000; start(); }, get aantal() { return n; }, teken };
 }

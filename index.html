@@ -485,6 +485,22 @@ html,body{margin:0;background:#f1f0ec}
 @container (max-width:720px){.zs .zproef .pvlak .pgroep{padding:var(--a1)}}
 @media (prefers-reduced-motion:reduce){.zs .pvlak *,.zs .pvlak{animation:none!important;transition:none!important}}
 
+/* M0.24: de invoer staat waar de vraag staat */
+.zs .pgroep>.pl-row{margin:0;gap:var(--a1) var(--a2);align-items:flex-end}
+.zs .pgroep>.pl-row .sp-in{background:transparent}
+
+/* M0.25 (proef): de wereld van de app breekt door het raster. Een rand uit de tuin op de grens onder de drie gebieden; grijs, en na vijf seconden in stippen naar kleur */
+@property --zr{syntax:'<length>';inherits:false;initial-value:0px}
+.zs .zrand{position:relative;height:0;z-index:2;pointer-events:none}
+.zs .zrand>div{position:absolute;left:0;right:0;bottom:calc(-1 * clamp(13px,1.9cqi,26px));height:clamp(70px,9.4cqi,128px);overflow:hidden}
+.zs .zrand i{position:absolute;inset:0;background:url(img/wereld-rand.webp) left bottom/auto 100% repeat-x}
+.zs .zrand i:first-child{filter:grayscale(1) brightness(1.08) contrast(.86)}
+.zs .zrand i:last-child{--zr:0px;-webkit-mask:radial-gradient(circle,#000 var(--zr),transparent calc(var(--zr) + 1px)) 0 0/9px 9px;mask:radial-gradient(circle,#000 var(--zr),transparent calc(var(--zr) + 1px)) 0 0/9px 9px;transition:--zr 7s cubic-bezier(.3,.1,.3,1)}
+.zs .zrand.kleur i:last-child{--zr:7px}
+.zs .cel.c3>*{padding-bottom:calc(clamp(70px,9.4cqi,128px) + 4px)}
+@container (max-width:720px){.zs .cel.c3>*{padding-bottom:clamp(18px,2cqi,28px)}.zs .cel.c3>*:last-child{padding-bottom:calc(clamp(70px,9.4cqi,128px) + 4px)}}
+@media (prefers-reduced-motion:reduce){.zs .zrand i:last-child{transition:none}}
+
 .zs .zheld{height:clamp(560px,100svh,900px)}
 @container (max-width:720px){.zs .zheld{height:auto}.zs .knop2{margin-top:22px}.zs .knop2.donker{margin-top:0}.zs .zwat{grid-template-columns:1fr;gap:22px}.zs .zheld canvas{aspect-ratio:auto;height:clamp(260px,calc(100svh - 430px),520px)}}
 </style>
@@ -519,6 +535,7 @@ html,body{margin:0;background:#f1f0ec}
    <div><span class="lb">Taal</span><strong>Opschrijven wat je bedenkt.</strong></div>
    <div><span class="lb">Rekenen</span><strong>Je hoofd vrij houden om te denken.</strong></div>
   </div>
+  <div class="zrand" id="zrand" aria-hidden="true"><div><i></i><i></i></div></div>
 
   <div class="zwat"><p>Rekenen, taal en de wereld. Gewoon trainen.</p><div class="winkels"><a role="button" tabindex="0" class="knop2 donker">App Store<i>→</i></a><a role="button" tabindex="0" class="knop2 donker">Google Play<i>→</i></a></div></div>
 
@@ -1769,9 +1786,17 @@ PL.register(T);
   let run=0,el={},cur=null,open=false,tried=null,stapT='',noot='';const terug=[];
   const leeft=n=>n===run&&tab==='taal'&&el.bord&&el.bord.isConnected;
   function tek(){ if(!el.fb)return;el.fb.textContent='';
-   if(tried==null&&!stapT&&!noot){el.fb.hidden=true;el.groep.classList.add('leeg');return} el.fb.hidden=false;el.groep.classList.remove('leeg');
+   if(tried==null&&!stapT&&!noot){el.fb.hidden=true;el.groep.classList.add('leeg');plaats();return} el.fb.hidden=false;el.groep.classList.remove('leeg');queueMicrotask(plaats);
    if(tried!=null||stapT){const k=h('p','ptk');if(tried!=null){const j=h('span','pjouw','Jouw antwoord: ');j.append(h('b','',String(tried)));k.append(j)}k.append(h('span','plabel','Tussenstap'));el.fb.append(k)}
    if(stapT||noot)el.fb.append(h('p','phint',stapT||noot)) }
+  /* één open vraag, en je antwoordt waar die vraag staat: wordt de invoer gevraagd terwijl er een tussenstap staat, dan hoort ze in het vlak van de hulp */
+  let rij=null,thuis=null,kijk=null;
+  const gevraagd=r=>{const i=r.querySelector('input');return i?!i.disabled:!!r.querySelector('button:not([disabled])')};
+  function plaats(){ if(!rij||!thuis||!thuis.isConnected)return;const stap=!!stapT&&!el.groep.classList.contains('leeg');
+   if(stap&&gevraagd(rij)&&rij.parentNode!==el.groep){el.fb.after(rij);vloei(rij);const i=rij.querySelector('input:not([disabled])');if(i)i.focus({preventScroll:true})}
+   else if(!stap&&rij.parentNode===el.groep)thuis.after(rij) }
+  function volg(){ if(kijk)kijk.disconnect();rij=el.bord.querySelector('.pl-row');thuis=null;if(!rij)return;thuis=document.createComment('invoer');rij.before(thuis);
+   kijk=new MutationObserver(plaats);kijk.observe(rij,{subtree:true,childList:true,attributes:true,attributeFilter:['disabled']}) }
   const fb={tried(v){tried=v;tek()},step(t){stapT=t;noot='';tek()},note(t){noot=t;tek()},ok(){},clear(){stapT='';noot='';tek()},clearSheet(){}};
   const ctx={work:null,form:'A',stage:1,data:{items:{},sessions:[],stones:{}},rec:()=>({st:0,last:''}),due:()=>false,known:()=>false,sessScore:null,canSay:false,say(){},esc:PL.esc,shuffle:PL.shuffle,support:()=>'opvraag',log(){},fb,
    setAsk(a,b){if(!el.vraag)return;el.vraag.textContent='';el.vraag.append(a+(b?' ':''));if(b)el.vraag.append(h('b','',b))}};
@@ -1784,7 +1809,7 @@ PL.register(T);
    q.item.stone=q.stone.id;return q }
   async function loop(n){ while(leeft(n)){ const q=volgende();cur=q;tried=null;stapT='';noot='';el.groep.textContent='';el.groep.append(el.fb);el.werk.append(el.groep);tek();zetRegel(false);
     el.bord.textContent='';el.bord.classList.remove('klaar');el.vraag.textContent='';ctx.work=el.bord;ctx.form=q.T.id.indexOf('spelling')===0&&Math.random()<.5?'B':'A';
-    q.T.setup(ctx);{const stap=el.bord.querySelector('#sp-step,#ww-step'),kaart=el.bord.querySelector('.pl-card')||el.bord;kaart.append(el.groep);if(stap)el.groep.append(stap)}vloei(el.bord);
+    q.T.setup(ctx);{const stap=el.bord.querySelector('#sp-step,#ww-step'),kaart=el.bord.querySelector('.pl-card')||el.bord;kaart.append(el.groep);if(stap)el.groep.append(stap)}volg();vloei(el.bord);
     let res;try{res=await q.T.ask(q.item,ctx)}catch(e){if(leeft(n))console.warn('taal',e);return}
     if(!leeft(n))return;tried=null;stapT='';noot='';tek();el.bord.classList.add('klaar');
     if(res&&res.first===false)terug.push({T:q.T,stone:q.stone,key:q.item.key,over:3});
@@ -1801,6 +1826,9 @@ PL.register(T);
  vlak.addEventListener('keydown',e=>{if(tab!=='rekenen')return;if(/^[0-9]$/.test(e.key))reken.press(e.key);else if(e.key===','||e.key==='.')reken.press(',');else if(e.key==='Backspace')reken.press('wis');else if(e.key==='Enter'&&!e.target.matches('button')){e.preventDefault();reken.press('klaar')}});
  const kn=document.querySelector('#zs .zglas .knop2');if(kn){const ga=()=>document.getElementById('proef').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});kn.addEventListener('click',ga);kn.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();ga()}})}
  teken()}}
+{const zr=document.getElementById('zrand');if(zr){let tm=0;const aan=()=>{clearTimeout(tm);zr.classList.add('kleur')};
+ new IntersectionObserver(es=>{if(es[0].isIntersecting){if(!tm&&!zr.classList.contains('kleur'))tm=setTimeout(aan,5000)}else{clearTimeout(tm);tm=0}},{threshold:.4}).observe(zr.firstElementChild);
+ const c3=zr.previousElementSibling;if(c3){c3.addEventListener('pointerenter',aan);c3.addEventListener('click',aan)}}}
 try{const {maakBos}=await import('./bos.js');const bos=maakBos(document.getElementById('bos'));
  }catch(e){document.getElementById('bos').classList.add('geen3d');console.warn('bos',e)}
 </script>
