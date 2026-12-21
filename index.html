@@ -114,6 +114,10 @@ html,body{margin:0;background:#f1f0ec}
 .zs .zvoet{display:flex;justify-content:space-between;padding:20px clamp(20px,2.4cqi,34px);font-size:12.5px;color:#5c5b57;border-top:1px solid var(--lijn)}
 
 .zs .kl{padding:18px clamp(20px,2.4cqi,34px);font-size:13px;color:#5c5b57}
+.zs .kl .voetnav{display:flex;gap:6px 28px;flex-wrap:wrap;margin:14px 0 0;padding-top:14px;border-top:1px solid var(--lijn)}
+.zs .kl .voetnav a{color:inherit;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px;cursor:pointer;transition:opacity .25s}
+.zs .kl .voetnav a:hover{opacity:.6}
+.zs .kl .voetnav a:focus-visible{outline:2px solid currentColor;outline-offset:3px}
 
 
 .zs .zplek{border-top:1px solid var(--lijn);border-bottom:1px solid var(--lijn);background:#fff;min-height:clamp(240px,30cqi,420px);display:flex;align-items:center;justify-content:center}
@@ -451,26 +455,8 @@ html,body{margin:0;background:#f1f0ec}
 
 
 
-@property --zr{syntax:'<length>';inherits:false;initial-value:0px}
 
-.zs .zrand{position:relative;height:0;z-index:2;pointer-events:none}
-
-.zs .zrand>div{position:absolute;left:0;right:0;bottom:calc(-1 * clamp(13px,1.9cqi,26px));height:clamp(70px,9.4cqi,128px);overflow:hidden}
-
-.zs .zrand i{position:absolute;inset:0;background:url(img/wereld-rand.webp) left bottom/auto 100% repeat-x}
-
-.zs .zrand i:first-child{filter:grayscale(1) brightness(1.08) contrast(.86)}
-
-.zs .zrand i:last-child{--zr:0px;-webkit-mask:radial-gradient(circle,#000 var(--zr),transparent calc(var(--zr) + 1px)) 0 0/9px 9px;mask:radial-gradient(circle,#000 var(--zr),transparent calc(var(--zr) + 1px)) 0 0/9px 9px;transition:--zr 7s cubic-bezier(.3,.1,.3,1)}
-
-.zs .zrand.kleur i:last-child{--zr:7px}
-
-.zs .cel.c3>*{padding-bottom:calc(clamp(70px,9.4cqi,128px) + 4px)}
-
-@container (max-width:720px){.zs .cel.c3>*{padding-bottom:clamp(18px,2cqi,28px)}
-.zs .cel.c3>*:last-child{padding-bottom:calc(clamp(70px,9.4cqi,128px) + 4px)}}
-
-@media (prefers-reduced-motion:reduce){.zs .zrand i:last-child{transition:none}}
+.zs .zrand{height:clamp(89px,11.9cqi,144px)}
 /* ===== De proef "Zo voelt trainen" (M0.28): één blok. Twee principes: maat volgt rol, afstand volgt verwantschap.
    Rollen: --r1 oefening (som, zin, invoer) · --r2 bediening (cijfers, keuzes, eerste zin van de uitleg) · --r3 hulp (vraagregel, jouw antwoord, aanwijzing, Klaar, knoppen) · --r4 label.
    Afstand: --s1 hoort bij elkaar · --s2 binnen een vlak · --s3 nieuwe groep · --rand de rand opzij · --randv de ruimte boven en onder (een stap ruimer). Onderdelen gebruiken alleen deze waarden. ===== */
@@ -674,7 +660,7 @@ html,body{margin:0;background:#f1f0ec}
 <main class="zs" id="zs">
   <div class="zheld" id="bos">
    <div class="zglas">
-    <div class="rij"><span class="lb zmerk">Zonata</span><span>Een app om te trainen</span></div>
+    <div class="rij"><span class="lb zmerk">Zonata</span><span>Taal · Rekenen · De wereld</span></div>
     <div class="zkern">
      <div class="wissel" id="wissel">
       <div class="wl on"><span class="lb">Rekenen</span><h1><span class="a">Nog één keer zeven keer acht.</span><span class="b">Tot het vanzelf gaat.</span></h1></div>
@@ -695,16 +681,11 @@ html,body{margin:0;background:#f1f0ec}
    <div class="pvlak" id="pvlak" tabindex="-1" aria-live="polite"></div>
   </div>
 
-  <div class="cel c3">
-   <div><span class="lb">De wereld</span><strong>Weten waar alles ligt.</strong></div>
-   <div><span class="lb">Taal</span><strong>Opschrijven wat je bedenkt.</strong></div>
-   <div><span class="lb">Rekenen</span><strong>Je hoofd vrij houden om te denken.</strong></div>
-  </div>
-  <div class="zrand" id="zrand" aria-hidden="true"><div><i></i><i></i></div></div>
+  <div class="zrand" aria-hidden="true"></div>
 
   <div class="zwat"><p>Rekenen, taal en de wereld. Gewoon trainen.</p><div class="winkels"><a role="button" tabindex="0" class="knop2 donker">App Store<i>→</i></a><a role="button" tabindex="0" class="knop2 donker">Google Play<i>→</i></a></div></div>
 
-  <div class="kl"><ul><li>Wat je kind traint, blijft op het eigen apparaat.</li><li>In beeld staat alleen de training.</li><li>Eigen tempo. Stoppen kan altijd.</li></ul></div>
+  <footer class="kl"><ul><li>Wat je kind traint, blijft op het eigen apparaat.</li><li>In beeld staat alleen de training.</li><li>Eigen tempo. Stoppen kan altijd.</li></ul><nav class="voetnav" aria-label="Meer over Zonata"><a role="link" tabindex="0">Over Zonata</a><a role="link" tabindex="0">Waarom het zo werkt</a></nav></footer>
  </main>
 <script type="module">
 {const wl=[...document.querySelectorAll('#wissel .wl')],st=document.getElementById('stippen');let n=0,tm=0;
@@ -2011,9 +1992,7 @@ PL.register(T);
  vlak.addEventListener('keydown',e=>{if(tab!=='rekenen')return;if(/^[0-9]$/.test(e.key))reken.press(e.key);else if(e.key===','||e.key==='.')reken.press(',');else if(e.key==='Backspace')reken.press('wis');else if(e.key==='Enter'&&!e.target.matches('button')){e.preventDefault();reken.press('klaar')}});
  const kn=document.querySelector('#zs .zglas .knop2');if(kn){const ga=()=>document.getElementById('proef').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});kn.addEventListener('click',ga);kn.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();ga()}})}
  teken()}}
-{const zr=document.getElementById('zrand');if(zr){let tm=0;const aan=()=>{clearTimeout(tm);zr.classList.add('kleur')};
- new IntersectionObserver(es=>{if(es[0].isIntersecting){if(!tm&&!zr.classList.contains('kleur'))tm=setTimeout(aan,5000)}else{clearTimeout(tm);tm=0}},{threshold:.4}).observe(zr.firstElementChild);
- const c3=zr.previousElementSibling;if(c3){c3.addEventListener('pointerenter',aan);c3.addEventListener('click',aan)}}}
+
 try{const {maakBos}=await import('./bos.js');const bos=maakBos(document.getElementById('bos'));
  }catch(e){document.getElementById('bos').classList.add('geen3d');console.warn('bos',e)}
 </script>
