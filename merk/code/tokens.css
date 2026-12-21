@@ -1,0 +1,48 @@
+/* zonata — merktokens (variant: donker raster met bloesem-asterisk) */
+/* IBM Plex Mono staat in de kit zelf (fonts/, SIL Open Font License): geen verbinding met een dienst van buiten. */
+@font-face { font-family: "IBM Plex Mono"; font-weight: 400; font-style: normal; font-display: swap; src: url("../fonts/ibm-plex-mono-400.woff2") format("woff2"); }
+@font-face { font-family: "IBM Plex Mono"; font-weight: 500; font-style: normal; font-display: swap; src: url("../fonts/ibm-plex-mono-500.woff2") format("woff2"); }
+
+:root {
+  /* Kleuren */
+  --zonata-diepgroen: #14302a; /* hoofdachtergrond */
+  --zonata-mos:       #466e52; /* rastertint */
+  --zonata-aubergine: #6e465c; /* rastertint */
+  --zonata-leisteen:  #325a6e; /* rastertint */
+  --zonata-olijf:     #786937; /* rastertint */
+  --zonata-bloesem:   #f0c4d0; /* accent, nooit voor tekst */
+  --zonata-papier:    #f1f0ec; /* lichte achtergrond en tekst op donker */
+  --zonata-inkt:      #111111; /* woordmerk en tekst op licht */
+
+  /* Letters */
+  --zonata-font-mono: "IBM Plex Mono", ui-monospace, monospace; /* voetnoot en labels */
+  --zonata-voetnoot-size: 14px;
+  --zonata-voetnoot-tracking: 0.02em;
+
+  /* Logo-opbouw, als factor van de breedte van het woordmerk (B) */
+  --zonata-asterisk-breedte: 0.09;  /* bloesem = 0,09 × B */
+  --zonata-asterisk-links:   1.01;  /* linkerkant bloesem op 1,01 × B */
+  --zonata-woordmerk-ratio:  4.447; /* breedte : hoogte van het woordmerk */
+}
+
+/* Lockup: <span class="zonata-logo"><img class="zonata-logo__woord" …><img class="zonata-logo__bloesem" …></span> */
+.zonata-logo { position: relative; display: inline-block; width: var(--zonata-logo-b, 400px); }
+.zonata-logo__woord { display: block; width: 100%; height: auto; }
+.zonata-logo__bloesem {
+  position: absolute;
+  left: calc(var(--zonata-logo-b, 400px) * 1.01);
+  top: calc(var(--zonata-logo-b, 400px) * -0.005);
+  width: calc(var(--zonata-logo-b, 400px) * 0.09);
+  height: auto;
+}
+
+.zonata-raster {
+  background: var(--zonata-diepgroen) url("../beeld/raster-donker.jpg") center / cover;
+}
+
+.zonata-voetnoot {
+  font-family: var(--zonata-font-mono);
+  font-size: var(--zonata-voetnoot-size);
+  letter-spacing: var(--zonata-voetnoot-tracking);
+  color: #e7e5df;
+}

@@ -2,13 +2,14 @@
 
 De testsite van Zonata: https://test.zonata.nl
 
-Hier staat het voorstel voor de pagina van zonata.nl (Merkatelier M0.36), om te bekijken op echte toestellen.
+Hier staat het voorstel voor de pagina van zonata.nl (Merkatelier M0.43), om te bekijken op echte toestellen.
 De pagina is niet vindbaar voor zoekmachines (`noindex`, `robots.txt`). "Probeer een training" gaat naar het blok "Zo voelt trainen": rekenen en taal om zelf te doen. De knoppen van de winkels hebben nog geen bestemming.
 
 - `index.html`: de pagina, met daarin de oefeningen voor rekenen en taal (eigen code uit de app)
 - `bos.js`: de wereld in de opening (eigen code)
 - `img/wereld-*.webp`: geschilderde beelden uit de tuin van de app (eigen beelden); `wereld-delen.webp` zijn de losse delen van de hybride bomen en bloemen
 - `lib/three.min.js`: three.js, MIT-licentie (`lib/LICENSE-three.txt`)
+- `merk/`: het logo uit de brand kit (woordmerk als SVG, app-icoon, `tokens.css`) en IBM Plex Mono voor de voetnoot, SIL Open Font License (`merk/fonts/LICENSE-ibm-plex-mono.txt`)
 - `fonts/geist.woff2`: Geist, SIL Open Font License (`fonts/LICENSE-geist.txt`). Alleen voor de test; het lettertype van de site is nog niet gekozen.
 
 De bron staat in de deelmap, onder `10-marketing/website/test/`.

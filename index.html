@@ -6,7 +6,9 @@
 <title>Zonata</title>
 <meta name="description" content="Zonata. Een app om te trainen: sommen, zinnen en de landen van de wereld.">
 <meta name="robots" content="noindex, nofollow">
-<link rel="icon" href="data:,">
+<link rel="icon" type="image/png" href="merk/app-icoon/zonata-icoon-32.png">
+<link rel="apple-touch-icon" href="merk/app-icoon/zonata-icoon-180.png">
+<link rel="stylesheet" href="merk/code/tokens.css">
 <link rel="preload" href="fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face{font-family:"LP Geist";src:url(fonts/geist.woff2) format("woff2");font-weight:100 900;font-display:swap}
@@ -113,6 +115,9 @@ html,body{margin:0;background:#f1f0ec}
 
 .zs .zvoet{display:flex;justify-content:space-between;padding:20px clamp(20px,2.4cqi,34px);font-size:12.5px;color:#5c5b57;border-top:1px solid var(--lijn)}
 
+.zs .zvoetmerk{display:flex;align-items:baseline;flex-wrap:wrap;gap:8px 21px;margin:0 0 21px}
+.zs .zvoetmerk .zonata-voetnoot{color:#5c5b57;font-size:12px}
+.zs .zmerk{display:block}
 .zs .kl{padding:18px clamp(20px,2.4cqi,34px);font-size:13px;color:#5c5b57}
 .zs .kl .voetnav{display:flex;gap:6px 28px;flex-wrap:wrap;margin:14px 0 0;padding-top:14px;border-top:1px solid var(--lijn)}
 .zs .kl .voetnav a{color:inherit;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px;cursor:pointer;transition:opacity .25s}
@@ -660,7 +665,7 @@ html,body{margin:0;background:#f1f0ec}
 <main class="zs" id="zs">
   <div class="zheld" id="bos">
    <div class="zglas">
-    <div class="rij"><span class="lb zmerk">Zonata</span><span>Taal · Rekenen · De wereld</span></div>
+    <div class="rij"><span class="zonata-logo zmerk" style="--zonata-logo-b:76px"><img class="zonata-logo__woord" src="merk/logo/zonata-woordmerk-licht.svg" alt="zonata"></span><span>Taal · Rekenen · De wereld</span></div>
     <div class="zkern">
      <div class="wissel" id="wissel">
       <div class="wl on"><span class="lb">Rekenen</span><h1><span class="a">Nog één keer zeven keer acht.</span><span class="b">Tot het vanzelf gaat.</span></h1></div>
@@ -685,7 +690,7 @@ html,body{margin:0;background:#f1f0ec}
 
   <div class="zwat"><p>Rekenen, taal en de wereld. Gewoon trainen.</p><div class="winkels"><a role="button" tabindex="0" class="knop2 donker">App Store<i>→</i></a><a role="button" tabindex="0" class="knop2 donker">Google Play<i>→</i></a></div></div>
 
-  <footer class="kl"><ul><li>Wat je kind traint, blijft op het eigen apparaat.</li><li>In beeld staat alleen de training.</li><li>Eigen tempo. Stoppen kan altijd.</li></ul><nav class="voetnav" aria-label="Meer over Zonata"><a role="link" tabindex="0">Over Zonata</a><a role="link" tabindex="0">Waarom het zo werkt</a></nav></footer>
+  <footer class="kl"><div class="zvoetmerk"><span class="zonata-logo" style="--zonata-logo-b:96px"><img class="zonata-logo__woord" src="merk/logo/zonata-woordmerk-zwart.svg" alt="zonata"></span><span class="zonata-voetnoot">de sonata van training en kennis</span></div><ul><li>Wat je kind traint, blijft op het eigen apparaat.</li><li>In beeld staat alleen de training.</li><li>Eigen tempo. Stoppen kan altijd.</li></ul><nav class="voetnav" aria-label="Meer over Zonata"><a role="link" tabindex="0">Over Zonata</a><a role="link" tabindex="0">Waarom het zo werkt</a></nav></footer>
  </main>
 <script type="module">
 {const wl=[...document.querySelectorAll('#wissel .wl')],st=document.getElementById('stippen');let n=0,tm=0;

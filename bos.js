@@ -2,6 +2,7 @@
 // Eigen vormen in code (three.js, MIT). Geen beelden van buiten.
 // M0.25 (proef): na vijf seconden komt de kleur vanzelf, in kleine stippen; en in de kleur bloeien de geschilderde bloemen van de tuin van de app op.
 // M0.26 (proef): het roodborstje vliegt rond; de mist van de app trekt op; een strook licht.
+// M0.37: een lucht achter het bos (laag en hoog, zon, sterren) uit dezelfde dagtabel als de tuin; de camera houdt op elk scherm dezelfde breedte in beeld, de horizon op de gulden snede.
 // M0.34: het dagritme van de tuin (ochtend, middag, avond, nacht) volgt de klok van de bezoeker, met de tabel van de app (src/wereld).
 // M0.32: de eerste drie bomen die vanzelf groeien en een op de vier bloemen zijn de hybride beelden uit Grok (stijl van de tuin en het bos samen).
 // M0.31: de bomen die groeien zijn bomen van het bos zelf (stam, takken, blad), in één beweging; hooguit vijf, drie vanzelf, geplaatst met de gulden hoek.
@@ -10,6 +11,24 @@ import * as THREE from './lib/three.min.js';
 const hex = h => [((h >> 16) & 255) / 255, ((h >> 8) & 255) / 255, (h & 255) / 255];
 const FOG_G = hex(0x8f969a), FOG_C = hex(0xdfe7cf);
 const MAXP = 16;
+
+// de lucht: een koepel achter het bos, van de horizon naar boven; de zon als zachte gloed; sterren alleen in de nacht; onderaan de mist van het bos
+const SV = `varying vec3 vD; void main(){ vD = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`;
+const SF = `
+uniform vec3 uLaag, uHoog, uZonK, uZon, uFogG, uFogC; uniform float uCover, uSter, uT, uMist;
+varying vec3 vD;
+float h2(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+void main(){
+  vec3 d = normalize(vD); float e = d.y;
+  vec3 c = mix(uLaag, uHoog, smoothstep(-0.02, 0.6, e));
+  float s = max(dot(d, uZon), 0.0);
+  c += uZonK * (pow(s, 5.0) * (0.3 - 0.16 * smoothstep(0.2, 0.7, uZon.y)) + pow(s, 48.0) * 0.45 + smoothstep(0.9985, 0.9993, s) * 0.9 * (1.0 - uSter));
+  vec2 g = vec2(atan(d.x, -d.z), asin(clamp(e, -1.0, 1.0))) * 70.0, ci = floor(g), f = fract(g) - 0.5; float hh = h2(ci);
+  float st = step(0.972, hh) * smoothstep(0.17, 0.0, length(f + (vec2(h2(ci + 3.1), h2(ci + 7.7)) - 0.5) * 0.5)) * (0.65 + 0.35 * sin(uT * (0.8 + hh * 2.5) + hh * 40.0));
+  c += vec3(0.92, 0.94, 1.0) * st * uSter * smoothstep(0.04, 0.22, e);
+  c = mix(c, mix(uFogG, uFogC, uCover), uMist * (1.0 - smoothstep(0.0, 0.45, e)));
+  float l = dot(c, vec3(0.3, 0.59, 0.11)); c = mix(vec3(l), c, 0.35 + 0.65 * uCover);
+  gl_FragColor = vec4(c, 1.0); }`;
 
 const KLEUR = `
 uniform vec4 uP[${MAXP}]; uniform int uN; uniform float uT, uAll, uCover, uAuto, uDot;
@@ -145,6 +164,12 @@ export function maakBos(host) {
   const DAG = [[0, [.34, .42, .68], [.09, .13, .25], 0, 1], [5, [.38, .44, .68], [.12, .15, .27], 0, 1], [7, [1, .84, .74], [.99, .82, .72], 1, 0],
     [12, [1.05, 1.03, .98], [.84, .92, .98], .45, 0], [17, [1.04, .95, .8], [.97, .88, .7], .8, 0], [19.5, [1, .74, .52], [1, .72, .48], 1, .05],
     [21.5, [.46, .48, .7], [.2, .2, .36], 0, .8], [24, [.34, .42, .68], [.09, .13, .25], 0, 1]];
+  // de lucht uit dezelfde tabel van de app: lucht laag, lucht hoog, zon, sterren
+  const LUCHT = [[[.10, .14, .28], [.02, .04, .12], [.75, .82, 1], 1], [[.14, .16, .30], [.03, .05, .14], [.75, .82, 1], 1], [[1, .72, .58], [.46, .58, .82], [1, .78, .6], 0],
+    [[.80, .90, 1], [.30, .56, .92], [1, .97, .88], 0], [[.96, .86, .66], [.40, .60, .88], [1, .86, .6], 0], [[1, .62, .36], [.36, .40, .68], [1, .6, .3], .05],
+    [[.24, .22, .40], [.05, .07, .18], [.8, .7, .9], .8], [[.10, .14, .28], [.02, .04, .12], [.75, .82, 1], 1]];
+  const LU = { uLaag: { value: new THREE.Vector3() }, uHoog: { value: new THREE.Vector3() }, uZonK: { value: new THREE.Vector3(1, 1, 1) }, uZon: { value: new THREE.Vector3(0, .5, -1) },
+    uSter: { value: 0 }, uMist: { value: 0.85 } };
   const MIDDAG = DAG[3][2], dagS = { uur: 12, vast: null, bundel: .45, nacht: 0, schemer: 0 };
   function dagritme() {
     const d = new Date(), uur = dagS.vast != null ? dagS.vast : d.getHours() + d.getMinutes() / 60;
@@ -152,9 +177,17 @@ export function maakBos(host) {
     const a = DAG[i], b = DAG[i + 1], k = Math.min(1, Math.max(0, (uur - a[0]) / (b[0] - a[0]))), m = (x, y) => x + (y - x) * k;
     const l = [0, 1, 2].map(j => m(a[1][j], b[1][j])), nv = [0, 1, 2].map(j => m(a[2][j], b[2][j]) / MIDDAG[j]);
     U.uLicht.value.set(...l); U.uFogG.value.set(...FOG_G.map((g, j) => g * nv[j])); U.uFogC.value.set(...FOG_C.map((g, j) => g * nv[j]));
+    const la = LUCHT[i], lb = LUCHT[i + 1];
+    LU.uLaag.value.set(...[0, 1, 2].map(j => m(la[0][j], lb[0][j]))); LU.uHoog.value.set(...[0, 1, 2].map(j => m(la[1][j], lb[1][j])));
+    LU.uZonK.value.set(...[0, 1, 2].map(j => m(la[2][j], lb[2][j]))); LU.uSter.value = m(la[3], lb[3]);
+    const dg = Math.min(1, Math.max(0, (uur - 6) / 14)), el = Math.sin(dg * Math.PI), nt = m(a[4], b[4]);
+    LU.uZon.value.set(Math.cos(dg * Math.PI) * -0.9, nt > 0.5 ? 0.55 : 0.06 + el * 0.8, -1).normalize();
     dagS.uur = uur; dagS.bundel = m(a[3], b[3]); dagS.nacht = m(a[4], b[4]); dagS.schemer = Math.min(1, Math.max(dagS.nacht, 1 - Math.abs(uur - 20) / 1.6));
   }
   dagritme();
+  const lucht = new THREE.Mesh(new THREE.SphereGeometry(140, 48, 24), new THREE.ShaderMaterial({ vertexShader: SV, fragmentShader: SF, side: THREE.BackSide, depthWrite: false,
+    uniforms: { ...LU, uT: U.uT, uCover: U.uCover, uFogG: U.uFogG, uFogC: U.uFogC } }));
+  lucht.renderOrder = -10; lucht.frustumCulled = false; scene.add(lucht);
   const mat = (amp, ampH, side) => new THREE.ShaderMaterial({ vertexShader: VERT, fragmentShader: FRAG, side: side || THREE.FrontSide,
     uniforms: { ...U, uAmp: { value: rustig ? 0 : amp }, uAmpH: { value: ampH } } });
 
@@ -385,11 +418,13 @@ export function maakBos(host) {
 
   // kijker
   const kijk = { x: 0, y: 0, tx: 0, ty: 0 };
-  let breed = false;
+  let breed = false, horY = 3.85;
   function maat() {
     const w = host.clientWidth, h = host.clientHeight; if (!w || !h) return;
     renderer.setSize(w, h, false); cam.aspect = w / h; breed = w / h > 1.25;
-    cam.fov = breed ? 50 : 58; if (breed) cam.clearViewOffset(); else cam.setViewOffset(w, h, 0, h * 0.24, w, h); cam.updateProjectionMatrix();
+    // staand houdt de camera ongeveer dezelfde breedte in beeld (54 graden, hooguit 80 in de hoogte); de horizon ligt op de gulden snede, 38% van onder
+    cam.fov = breed ? 50 : Math.min(80, 2 * Math.atan(Math.tan(27 * Math.PI / 180) / cam.aspect) * 180 / Math.PI); cam.clearViewOffset(); cam.updateProjectionMatrix();
+    horY = (1 - 2 * 0.382) * Math.tan(cam.fov * Math.PI / 360) * 22.5;
     wenk.position.set(breed ? 4.2 : 0.6, 1.0, breed ? -7 : -9);
     teken();
   }
@@ -431,15 +466,17 @@ export function maakBos(host) {
         v.m.position.set(x, y, z); v.m.rotation.y = Math.atan2(cam.position.x - x, cam.position.z - z); const s = 1.25 * Math.min(1, (kv - 0.22) * 4); v.m.scale.set(dx >= 0 ? s : -s, s, s);
         const fr = Math.floor(t * 22 + i * 7) % 30; v.m.material.uniforms.uCel.value.set((fr % 6) / 6, 1 - (Math.floor(fr / 6) + 1) / 5, 1 / 6, 1 / 5); });
       MB.forEach((m, i) => { m.position.y = m.geometry.parameters.height * 0.42 + kv * (2.5 + i * 1.5); });
-      strookMat.opacity = 0.42 * dagS.bundel * Math.max(0, Math.min(1, (kv - 0.3) / 0.55)); strook.rotation.z = -0.5 + (rustig ? 0 : Math.sin(t * 0.07) * 0.03); }
+      strookMat.opacity = 0.42 * dagS.bundel * Math.max(0, Math.min(1, (kv - 0.3) / 0.55)); strook.rotation.z = -Math.max(-0.6, Math.min(0.6, LU.uZon.value.x * 0.65)) - 0.06 + (rustig ? 0 : Math.sin(t * 0.07) * 0.03); }
     U.uCover.value += (doel - U.uCover.value) * 0.02;
     if (n >= 9) U.uAll.value = Math.min(1, U.uAll.value + 0.0025);
     kijk.x += (kijk.tx - kijk.x) * 0.04; kijk.y += (kijk.ty - kijk.y) * 0.04;
     const zw = rustig ? 0 : 1;
     const ox = breed ? -2.6 : 0;
     cam.position.set(ox + Math.sin(t * 0.11) * 0.25 * zw + kijk.x * 0.5, 1.75 + Math.sin(t * 0.17) * 0.06 * zw, 6.5);
-    cam.lookAt(ox + 1.2 + kijk.x * 1.4, (breed ? 4.6 : 5.6) - kijk.y * 1.0, -16);
-    dagritme(); const k = U.uCover.value; baanMat.opacity = (0.07 + 0.22 * k) * dagS.bundel; stof.material.opacity = 0.25 + 0.45 * k + 0.3 * dagS.schemer;
+    cam.lookAt(ox + 1.2 + kijk.x * 1.4, (breed ? 4.6 : 1.75 + horY) - kijk.y * 1.0, -16); lucht.position.copy(cam.position);
+    dagritme(); const k = U.uCover.value, zx = LU.uZon.value.x, zk = LU.uZonK.value;
+    const helling = -Math.max(-0.55, Math.min(0.55, zx * 0.6)); banen.children.forEach(b => { b.rotation.z = helling; }); baanMat.color.setRGB(zk.x, zk.y * 0.95, zk.z * 0.82); strookMat.color.setRGB(zk.x, zk.y * 0.94, zk.z * 0.76);
+    baanMat.opacity = (0.07 + 0.22 * k) * dagS.bundel; stof.material.opacity = 0.25 + 0.45 * k + 0.3 * dagS.schemer;
     stof.material.color.setRGB(1 - 0.15 * dagS.schemer, 1, 1 - 0.55 * dagS.schemer);
     stof.rotation.y = Math.sin(t * 0.05) * 0.06; stof.position.y = Math.sin(t * 0.2) * 0.15;
     if (wenk.visible) { const s = 1.0 + Math.sin(t * 2.2) * 0.25; wenk.scale.set(s, s, s); wenk.material.opacity = 0.75 + Math.sin(t * 2.2) * 0.2; }
