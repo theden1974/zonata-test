@@ -13,455 +13,72 @@
 <style>
 @font-face{font-family:"LP Geist";src:url(fonts/geist.woff2) format("woff2");font-weight:100 900;font-display:swap}
 html,body{margin:0;background:#f1f0ec}
-.zs{container-type:inline-size;overflow:clip;color-scheme:light;font-family:"LP Geist",system-ui,sans-serif;color:#111;background:#f1f0ec;--acc:#d8432b;--lijn:#d5d3cc;-webkit-font-smoothing:antialiased}
-
+/* ===== De pagina rond de proef (M0.44): één blok. Zelfde twee principes als de proef: maat volgt rol, afstand volgt verwantschap.
+   Rollen: kop 55 (telefoon 34) · slotregel 34 (21) · alinea 21 (16) · knop 16 · label 13.
+   Afstand: --s1 13 hoort bij elkaar · --s2 21 binnen een vlak · --s3 34 (21) nieuwe groep · --rand 34 (21) opzij · --randv 55 (34) boven en onder een vlak · 89 (21) de ademruimte in het glas.
+   Gelijk aan de proef, zodat de linkerkant van glas, proef, slot en voet op één lijn ligt. ===== */
+.zs{container-type:inline-size;overflow:clip;color-scheme:light;font-family:"LP Geist",system-ui,sans-serif;color:#111;background:#f1f0ec;-webkit-font-smoothing:antialiased;
+ --acc:#d8432b;--lijn:#d5d3cc;--steun:#111;--op-steun:#fff;--acc-op-steun:#ff7a5c;--lijn-op-steun:rgba(255,255,255,.28);--uitleg:#5c5b57;--op-uitleg:#fff;--hulp:#f1f0ec;--tempo:.34s;--curve:cubic-bezier(.2,.7,.2,1);
+ --a1:13px;--a2:21px;--a3:34px;--a4:55px;--s1:13px;--s2:21px;--s3:34px;--rand:34px;--randv:55px;--adem:89px;--kop:55px;--slot:34px;--alinea:21px}
+@container (max-width:720px){.zs>*{--s3:21px;--rand:21px;--randv:34px;--adem:21px;--kop:34px;--slot:21px;--alinea:16px}}
 .zs *{box-sizing:border-box}
-
 .zs h1,.zs h2,.zs h3,.zs p,.zs ol,.zs ul{margin:0;padding:0;font:inherit}
-
-.zs ol,.zs ul{list-style:none}
-
 .zs a{color:inherit;text-decoration:none;cursor:pointer}
+.zs .lb{display:block;font-size:13px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--acc)}
+.zs :focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 
-.zs .lb{display:block;font-size:11.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--acc)}
-
+/* opening: de wereld en het glas */
 .zs .zheld{position:relative;height:clamp(600px,84vh,840px);background:#8f969a;overflow:hidden}
-
-.zs .zheld canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:pointer;touch-action:manipulation}
-
 .zs .zheld.geen3d{background:linear-gradient(180deg,#9aa39f,#c9d3bf)}
-
 .zs .zheld::before{content:"";position:absolute;inset:0;background:radial-gradient(70% 60% at 72% 8%,rgba(255,255,255,.42),transparent 70%);pointer-events:none}
-
-.zs .zglas{position:absolute;z-index:2;left:0;top:0;bottom:0;width:46%;max-width:620px;display:flex;flex-direction:column;padding:clamp(20px,2.4cqi,34px);color:#fff;background:linear-gradient(180deg,rgba(17,19,21,.56),rgba(17,19,21,.74));-webkit-backdrop-filter:blur(24px) saturate(1.15);backdrop-filter:blur(24px) saturate(1.15);border-right:1px solid rgba(255,255,255,.14)}
-
-.zs .zglas .rij{display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:600}
-
-.zs .zglas .lb{color:#ff7a5c}
-
-.zs .zglas .merk{font-size:13px;letter-spacing:.12em}
-
-.zs .zglas .kern{margin-top:clamp(40px,7cqi,96px)}
-
-.zs h1{font-size:clamp(38px,5cqi,68px);line-height:1;letter-spacing:-.03em;margin-top:14px}
-
-.zs h1 span{display:block}
-.zs h1 .a{font-weight:300}
-.zs h1 .b{font-weight:700}
-
-.zs .zwhy{font-size:clamp(15px,1.35cqi,18px);line-height:1.5;color:rgba(255,255,255,.88);max-width:30em;margin-top:clamp(18px,2cqi,28px);font-weight:400}
-
-.zs .cijfers{display:grid;grid-template-columns:1fr 1fr;margin-top:clamp(22px,2.6cqi,36px);border-top:1px solid rgba(255,255,255,.16);border-bottom:1px solid rgba(255,255,255,.16)}
-
-.zs .cijfers div{padding:16px 0 14px}
-.zs .cijfers div+div{padding-left:18px;border-left:1px solid rgba(255,255,255,.16)}
-
-.zs .cijfers b{display:block;font-size:clamp(28px,2.9cqi,40px);font-weight:700;letter-spacing:-.02em;line-height:1}
-
-.zs .cijfers span{display:block;font-size:13px;margin-top:6px;color:rgba(255,255,255,.82)}
-
-.zs .vakken{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:clamp(18px,2.2cqi,30px);border-top:1px solid rgba(255,255,255,.16);border-bottom:1px solid rgba(255,255,255,.16)}
-
-.zs .vakken div{padding:14px 0 12px}
-.zs .vakken div+div{padding-left:14px;border-left:1px solid rgba(255,255,255,.16)}
-
-.zs .vakken b{display:block;font-size:clamp(17px,1.9cqi,24px);font-weight:700;letter-spacing:-.015em;line-height:1.1}
-
-.zs .vakken span{display:block;font-size:12.5px;line-height:1.35;margin-top:5px;color:rgba(255,255,255,.82)}
-
-.zs .knop2{display:flex;justify-content:space-between;align-items:center;min-height:58px;padding:0 22px;background:#fff;color:#111;font-weight:600;font-size:15px;border-radius:2px;margin-top:auto}
-
-.zs .knop2.donker{background:#111;color:#fff;margin-top:0}
-
-.zs .knop2 i{font-style:normal;font-size:20px;line-height:1}
-
-.zs .opn{position:absolute;z-index:2;right:18px;bottom:18px;width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.6);background:rgba(17,19,21,.28);color:#fff;font-size:17px;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .6s;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
-
-.zs .zheld.getikt .opn{opacity:1;pointer-events:auto}
-
-.zs .zkop{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4cqi;align-items:end;padding:clamp(40px,6cqi,88px) clamp(20px,2.4cqi,34px) clamp(24px,3cqi,44px)}
-
-.zs h2{font-size:clamp(40px,6cqi,88px);font-weight:700;letter-spacing:-.035em;line-height:.98;margin-top:10px}
-
-.zs .zkop p{font-size:clamp(15px,1.4cqi,18px);line-height:1.5;max-width:32em}
-
-.zs .cel{display:grid;border-top:1px solid var(--lijn);border-bottom:1px solid var(--lijn);background:var(--lijn);gap:1px}
-
-.zs .cel>*{background:#fff;padding:clamp(18px,2cqi,28px);display:flex;flex-direction:column;justify-content:space-between;min-height:clamp(170px,17cqi,250px)}
-
-.zs .cel.c3{grid-template-columns:repeat(3,minmax(0,1fr))}
-
-.zs .cel.c5{grid-template-columns:repeat(5,minmax(0,1fr))}
-
-.zs .cel.c2{grid-template-columns:repeat(2,minmax(0,1fr))}
-
-.zs .cel i{font-style:normal;font-size:clamp(26px,2.6cqi,36px);font-weight:300;letter-spacing:-.02em;color:#8b8a85}
-
-.zs .cel strong{font-size:clamp(18px,1.75cqi,24px);font-weight:600;line-height:1.18;letter-spacing:-.01em}
-
-.zs .cel.c3 strong{font-size:clamp(22px,2.5cqi,34px)}
-
-.zs .feit li{display:flex;justify-content:space-between;gap:16px;padding:15px 0;border-top:1px solid var(--lijn);font-size:15px}
-
-.zs .feit li b{font-weight:600}
-
-.zs .feit{margin-bottom:22px;border-bottom:1px solid var(--lijn)}
-
-.zs .open2{display:inline-block;align-self:flex-start;border:1px dashed #8b8a85;color:#5c5b57;border-radius:4px;padding:4px 9px;font-size:12.5px;margin-top:12px}
-
-.zs .zwat{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4cqi;align-items:center;padding:clamp(36px,5cqi,72px) clamp(20px,2.4cqi,34px);border-top:1px solid var(--lijn)}
-
-.zs .zwat p{font-size:clamp(22px,2.6cqi,36px);font-weight:300;line-height:1.15;letter-spacing:-.02em}
-
-.zs .zvoet{display:flex;justify-content:space-between;padding:20px clamp(20px,2.4cqi,34px);font-size:12.5px;color:#5c5b57;border-top:1px solid var(--lijn)}
-
-.zs .zvoetmerk{display:flex;align-items:baseline;flex-wrap:wrap;gap:8px 21px;margin:0 0 21px}
-.zs .zvoetmerk .zonata-voetnoot{color:#5c5b57;font-size:12px}
+.zs .zheld canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:pointer;touch-action:manipulation}
+.zs .zglas{position:absolute;z-index:2;left:0;top:0;bottom:0;width:38.2%;display:flex;flex-direction:column;padding:var(--rand);color:#fff;background:linear-gradient(180deg,rgba(17,19,21,.56),rgba(17,19,21,.74));-webkit-backdrop-filter:blur(24px) saturate(1.15);backdrop-filter:blur(24px) saturate(1.15);border-right:1px solid rgba(255,255,255,.14)}
+.zs .zglas .rij{display:flex;justify-content:space-between;align-items:center;gap:var(--s2);font-size:13px;font-weight:600}
 .zs .zmerk{display:block}
-.zs .kl{padding:18px clamp(20px,2.4cqi,34px);font-size:13px;color:#5c5b57}
-.zs .kl .voetnav{display:flex;gap:6px 28px;flex-wrap:wrap;margin:14px 0 0;padding-top:14px;border-top:1px solid var(--lijn)}
-.zs .kl .voetnav a{color:inherit;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px;cursor:pointer;transition:opacity .25s}
+.zs .zglas .lb,.zs .wl .lb{color:#ff7a5c}
+.zs .zglas :focus-visible{outline-color:#ff7a5c}
+.zs .zkern{margin-top:var(--adem)}
+.zs .wissel{display:grid}
+.zs .wl{grid-area:1/1;opacity:0;visibility:hidden;transition:opacity .9s ease,visibility .9s}
+.zs .wl.on{opacity:1;visibility:visible}
+.zs h1,.zs p.h1{font-size:var(--kop);line-height:1.02;letter-spacing:-.03em;margin-top:var(--s1)}
+.zs h1 span,.zs p.h1 span{display:block}
+.zs h1 .a,.zs p.h1 .a{font-weight:300}
+.zs h1 .b,.zs p.h1 .b{font-weight:700}
+.zs .zwhy{font-size:var(--alinea);line-height:1.45;color:rgba(255,255,255,.88);max-width:30em;margin-top:var(--s2)}
+.zs .stippen,.zs .opn{display:none!important}
+
+/* knoppen */
+.zs .knop2{display:flex;justify-content:space-between;align-items:center;min-height:55px;padding:0 var(--s2);background:#fff;color:#111;font-weight:600;font-size:16px;border-radius:2px;margin-top:auto;cursor:pointer;transition:background-color .25s,color .25s}
+.zs .knop2.donker{background:#111;color:#fff;margin-top:0}
+.zs .knop2 i{font-style:normal;font-size:20px;line-height:1}
+@media (hover:hover){.zs .knop2:hover{background:var(--steun);color:var(--op-steun)}
+ .zs .knop2.donker:hover{background:color-mix(in srgb,var(--steun) 82%,var(--op-steun))}}
+.zs .uit :focus-visible{outline-color:var(--acc-op-steun)}
+
+/* slot en voet: één vlak onder de proef */
+.zs .zwat{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--s3);align-items:center;padding:var(--randv) var(--rand) var(--s3)}
+.zs .zwat p{font-size:var(--slot);font-weight:300;line-height:1.12;letter-spacing:-.02em}
+.zs .winkels{display:grid;grid-template-columns:1fr 1fr;gap:var(--s1)}
+.zs .kl{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--s1) var(--s3);padding:0 var(--rand) var(--rand);font-size:13px;color:#5c5b57}
+.zs .zvoetmerk{display:flex;align-items:baseline;flex-wrap:wrap;gap:var(--s1) var(--s2)}
+.zs .zonata-logo:has(.zonata-logo__bloesem){margin-right:calc(var(--zonata-logo-b) * .1);margin-top:calc(var(--zonata-logo-b) * .02)}
+.zs .zvoetmerk .zonata-voetnoot{color:#5c5b57;font-size:13px}
+.zs .kl .voetnav{display:flex;gap:var(--s1) var(--s3);flex-wrap:wrap}
+.zs .kl .voetnav a{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px;transition:opacity .25s}
 .zs .kl .voetnav a:hover{opacity:.6}
 .zs .kl .voetnav a:focus-visible{outline:2px solid currentColor;outline-offset:3px}
 
-
-.zs .zplek{border-top:1px solid var(--lijn);border-bottom:1px solid var(--lijn);background:#fff;min-height:clamp(240px,30cqi,420px);display:flex;align-items:center;justify-content:center}
-
-.zs .zplek .open2{margin:0;align-self:auto}
-
-.zs .wissel{display:grid}
-
-.zs .zkern{margin-top:clamp(40px,7cqi,96px)}
-
-.zs .zkop>div:first-child:has(+div:empty){grid-column:1/-1}
-
-@container (max-width:720px){.zs .zkern{margin-top:22px}}
-
-.zs .wl{grid-area:1/1;opacity:0;visibility:hidden;transition:opacity .9s ease,visibility .9s}
-
-.zs .wl.on{opacity:1;visibility:visible}
-
-.zs .wl .lb{color:#ff7a5c}
-
-.zs p.h1{font-size:clamp(34px,4.3cqi,58px);line-height:1.02;letter-spacing:-.03em;margin-top:14px}
-
-.zs h1{font-size:clamp(34px,4.3cqi,58px);line-height:1.02}
-
-.zs p.h1 span{display:block}
-.zs p.h1 .a{font-weight:300}
-.zs p.h1 .b{font-weight:700}
-
-.zs .stippen{display:flex;gap:4px;margin-top:clamp(16px,2cqi,26px)}
-
-.zs .stippen button{width:44px;height:28px;padding:0;border:0;background:none;cursor:pointer;display:flex;align-items:center}
-
-.zs .stippen button::before{content:"";display:block;width:100%;height:2px;background:rgba(255,255,255,.3);transition:background .4s}
-
-.zs .stippen button[aria-pressed=true]::before{background:#fff}
-
-.zs .cel.c4{grid-template-columns:repeat(4,minmax(0,1fr))}
-
-.zs .cel.c4>*{padding:0 0 clamp(18px,2cqi,28px);justify-content:flex-start;gap:14px;min-height:0}
-
-.zs .cel.c4 i,.zs .cel.c4 strong{padding:0 clamp(18px,2cqi,28px)}
-
-.zs .bld{aspect-ratio:4/3;overflow:hidden;background:#e8e6e0}
-
-.zs .bld img{width:100%;height:100%;object-fit:cover;display:block}
-
-.zs .cel.c3>*{justify-content:space-between}
-
-.zs .kl ul{display:flex;gap:6px 28px;flex-wrap:wrap;margin:10px 0 0}
-
-@container (max-width:900px){.zs .cel.c4{grid-template-columns:repeat(2,minmax(0,1fr))}}
-
-@container (max-width:520px){.zs .cel.c4{grid-template-columns:1fr}}
-
-@container (max-width:900px){.zs .cel.c5{grid-template-columns:repeat(2,minmax(0,1fr))}
-.zs .cel.c5>*:last-child{grid-column:1/-1}}
-
-@container (max-width:720px){
- .zs .zheld{height:780px}
-
- .zs .zglas{left:0;right:0;top:auto;bottom:0;width:auto;max-width:none;border-right:0;border-top:1px solid rgba(255,255,255,.14);padding:22px 20px}
-
- .zs .zglas .kern{margin-top:22px}
-.zs .knop2{margin-top:22px}
-
- .zs .opn{bottom:auto;top:18px}
-
- .zs .zkop,.zs .zwat{grid-template-columns:1fr;gap:22px}
-
- .zs .cel.c3,.zs .cel.c5,.zs .cel.c2{grid-template-columns:1fr}
-.zs .cel>*{min-height:120px}}
-
-
-
-.zs .stippen,.zs .opn{display:none!important}
-
-.zs .zglas{width:38.2%;max-width:none}
-
-.zs h1,.zs p.h1{font-size:clamp(34px,4.55cqi,55px);line-height:1.02}
-
-.zs .zwhy{font-size:clamp(16px,1.75cqi,21px);line-height:1.45}
-
-.zs .zglas .rij,.zs .lb,.zs .kl,.zs .kl li{font-size:13px}
-
-.zs .knop2{font-size:16px}
-
-.zs .cel strong,.zs .cel.c3 strong,.zs .zwat p,.zs .zplek p{font-size:clamp(21px,2.8cqi,34px);line-height:1.12;letter-spacing:-.02em}
-
-.zs .cel .lb{color:#b5321d}
-
-.zs .zplek p{font-weight:300;color:#8b8a85;margin:0}
-
-.zs .zplek{min-height:clamp(200px,23.6cqi,290px)}
-
-.zs .winkels{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-
-.zs .kl{padding:22px clamp(20px,2.4cqi,34px) 30px;border-top:1px solid var(--lijn)}
-
-.zs .kl ul{margin:0}
-
+/* telefoon: het glas onder de wereld */
 @container (max-width:720px){
  .zs .zheld{height:auto;display:flex;flex-direction:column}
-
  .zs .zheld canvas{position:relative;inset:auto;height:auto;aspect-ratio:1/1.2}
-
- .zs .zglas{position:relative;width:auto}
-
- .zs .winkels{grid-template-columns:1fr}}
-
-
-
-.zs .knop2{transition:background-color .25s,color .25s;cursor:pointer}
-
-.zs .cel.c3>*{justify-content:flex-start;gap:clamp(18px,2.4cqi,34px);transition:background-color .25s,color .25s}
-
-.zs .cel.c3 .lb{transition:color .25s}
-
-@media (hover:hover){
- .zs .knop2:hover{background:#111;color:#fff}
-
- .zs .knop2.donker:hover{background:#3a3a3a}
-
- .zs .cel.c3>*:hover{background:#111;color:#fff}
-
- .zs .cel.c3>*:hover .lb{color:#ff7a5c}}
-
-.zs :focus-visible{outline:2px solid var(--acc);outline-offset:2px}
-
-.zs .zglas :focus-visible{outline-color:#ff7a5c}
-
-.zs .ztitel{padding:clamp(28px,4cqi,56px) clamp(20px,2.4cqi,34px) clamp(18px,2cqi,28px)}
-
-.zs .ztitel p{font-size:clamp(21px,2.8cqi,34px);font-weight:300;line-height:1.12;letter-spacing:-.02em;margin:0}
-
-.zs .cel.c5.zdelen>*{padding:0 0 clamp(18px,2cqi,28px);justify-content:flex-start;gap:12px;min-height:0}
-
-.zs .zdelen .leeg{aspect-ratio:4/3;background:#eceae5}
-
-.zs .zdelen i,.zs .zdelen strong{padding:0 clamp(14px,1.6cqi,22px)}
-
-.zs .zdelen i{font-size:13px;font-weight:600;letter-spacing:.1em;color:#5c5b57}
-
-.zs .zdelen strong{font-size:clamp(16px,1.75cqi,21px);font-weight:600;line-height:1.2;letter-spacing:-.01em}
-
-@container (max-width:900px){.zs .cel.c5.zdelen{grid-template-columns:1fr 1fr}
-.zs .cel.c5.zdelen>*:last-child{grid-column:1/-1}
-.zs .cel.c5.zdelen>*:last-child .leeg{aspect-ratio:8/3}}
-
-
-
-.zs .zdelen svg{display:block;width:100%;height:100%;font-family:inherit}
-
-.zs .zdelen .zsom{font-size:28px;font-weight:600;letter-spacing:-.02em;fill:#111}
-
-.zs .zdelen .zk{font-size:12px;font-weight:500;fill:#111}
-
-.zs .zdelen .st1{font-size:15px}
-
-.zs .zdelen .zopen{stroke:#111;stroke-width:2}
-.zs .zdelen .zopen.dun{stroke-width:1.5}
-
-.zs .zdelen .as{stroke:#111;stroke-width:1}
-
-.zs .zdelen .boog{fill:none;stroke:#111;stroke-width:1.25;stroke-dasharray:1;stroke-dashoffset:0}
-
-.zs .zdelen .eind{fill:#eceae5;stroke:#d8432b;stroke-width:1.5}
-
-.zs .zdelen .st.vol{fill:#111}
-.zs .zdelen .st.af{fill:none;stroke:#d8432b;stroke-width:1.25}
-.zs .zdelen .st.leeg{fill:none;stroke:#b9b7b0;stroke-width:1;stroke-dasharray:2 3}
-
-.zs .zdelen .chip rect{fill:#fff;stroke:#111;stroke-width:1}
-
-.zs .zdelen .terug{fill:#d8432b}
-.zs .zdelen .terugboog{stroke:#d8432b}
-
-.zs .zdelen .va,.zs .zdelen .vc{opacity:0}
-
-.zs .zdelen .weg{opacity:.14}
-
-@keyframes zteken{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-
-@keyframes zin{from{opacity:0}to{opacity:1}}
-
-@keyframes zreis{from{transform:translate(var(--dx),var(--dy));fill:#d8432b}to{transform:none;fill:#111}}
-
-@keyframes zva{0%,28%{opacity:1}33%,95%{opacity:0}100%{opacity:1}}
-
-@keyframes zvb{0%,28%{opacity:0}33%,61%{opacity:1}66%,100%{opacity:0}}
-
-@keyframes zvc{0%,61%{opacity:0}66%,95%{opacity:1}100%{opacity:0}}
-
-@keyframes zweg{0%,25%{opacity:1}100%{opacity:.14}}
-
-@media (prefers-reduced-motion:no-preference){
- .zs .speel .reis .l16{--dx:-150px;--dy:-106px;animation:zreis .9s cubic-bezier(.4,0,.2,1) both}
-
- .zs .speel .reis .m6{--dx:-44px;--dy:-48px;animation:zreis .9s cubic-bezier(.4,0,.2,1) .15s both}
-
- .zs .speel .reis .m2{--dx:28px;--dy:-58px;animation:zreis .9s cubic-bezier(.4,0,.2,1) .15s both}
-
- .zs .speel .reis .b1{animation:zteken .7s ease 1s both}
-
- .zs .speel .reis .b2{animation:zteken .6s ease 1.6s both}
-
- .zs .speel .reis .l10{animation:zin .4s ease 1.5s both}
-
- .zs .speel .reis .eind{animation:zin .4s ease 2.2s both}
-
- .zs .speel .c1 .terug{animation:zin .3s ease .3s both}
-
- .zs .speel .c2{animation:zin .35s ease .8s both}
-
- .zs .speel .c3{animation:zin .35s ease 1.3s both}
-
- .zs .speel .terugboog{animation:zteken .8s ease 1.7s both}
-
- .zs .speel .c4{animation:zin .4s ease 2.5s both}
-
- .zs .speel .vb{animation:zva 6s linear both}
-
- .zs .speel .vc{animation:zvb 6s linear both}
-
- .zs .speel .va{animation:zvc 6s linear both}
-
- .zs .speel .weg{animation:zweg 3s ease both}}
-
-
-
-.zs .zdelen i{white-space:nowrap}
-
-.zs .zdelen .kop{font-size:15px;font-weight:600}
-
-.zs .zdelen .land{fill:#fff;stroke:#111;stroke-width:1;stroke-linejoin:round}
-
-.zs .zdelen .tik{fill:none;stroke:#d8432b;stroke-width:2.25;stroke-linejoin:round}
-
-.zs .zdelen .buur{fill:#cfccc4;stroke:#111;stroke-width:1.75;stroke-linejoin:round}
-
-.zs .zdelen .lnk{font-size:11px;text-decoration:underline}
-.zs .zdelen .pit{fill:#d8432b;font-weight:600}
-
-.zs .zdelen .kz rect{fill:#fff;stroke:#111;stroke-width:1}
-.zs .zdelen .kl{font-size:11px}
-
-.zs .zdelen .thuis rect{fill:#fff;stroke:#d8432b;stroke-width:1.5}
-
-@media (prefers-reduced-motion:no-preference){
- .zs .speel .tik{animation:zin .35s ease .4s both}
-
- .zs .speel .buur{animation:zin .5s ease 1.5s both}
-
- .zs .speel .pit{animation:zin .3s ease .4s both}
-
- .zs .speel .k1{animation:zin .35s ease 1s both}
-
- .zs .speel .k2{animation:zin .35s ease 1.3s both}
-
- .zs .speel .k3{animation:zin .35s ease 1.6s both}
-
- .zs .speel .s1{animation:zin .3s ease .2s both}
-
- .zs .speel .s2{animation:zin .3s ease .7s both}
-
- .zs .speel .s3{animation:zin .3s ease 1.2s both}
-
- .zs .speel .thuis{animation:zin .4s ease 1.9s both}}
-.zs .pzin{margin:0;font-weight:600;letter-spacing:-.02em;line-height:1.1;display:flex;flex-wrap:wrap;align-items:baseline;gap:.28em}
-
-.zs .pzin{font-size:clamp(28px,3.6cqi,44px)}
-
-.zs .pww{font-weight:300;color:#8b8a85}
-
-.zs .pstip{display:grid;grid-template-columns:repeat(10,auto);gap:7px;justify-content:start}
-
-.zs .pstip i{width:clamp(13px,1.5cqi,18px);aspect-ratio:1;border-radius:50%;box-sizing:border-box}
-
-.zs .pstip .vol{background:#111}
-.zs .pstip .af{border:1.5px solid #d8432b}
-.zs .pstip .leeg{border:1px dashed #c9c6be}
-
-.zs .pmeld{margin:0;min-height:1.4em;font-size:clamp(16px,1.75cqi,21px);font-weight:600}
-
-.zs .pvraag{margin:0;font-size:clamp(16px,1.75cqi,21px)}
-
-.zs .ptaal{display:flex;flex-direction:column;justify-content:center;gap:10px;padding:clamp(20px,2.4cqi,34px);border-left:1px solid var(--lijn)}
-
-.zs .pvoet{grid-column:1/-1;border-top:1px solid var(--lijn);padding:12px clamp(20px,2.4cqi,34px);display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center;min-height:44px}
-
-.zs .plink{appearance:none;background:none;border:0;padding:8px 0;font:inherit;font-size:13px;color:#5c5b57;text-decoration:underline;text-underline-offset:3px;cursor:pointer;align-self:flex-start}
-
-.zs .pwat{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-left:auto}
-
-.zs .pklein{font-size:13px;color:#5c5b57}
-
-@media (hover:hover){.zs .plink:hover{color:#111}}
-
-@container (max-width:720px){.zs .ptaal{border-left:0;border-top:1px solid var(--lijn)}
-
- .zs .pwat{margin-left:0}}
-
-.zs .plijn{width:min(100%,420px);height:auto;font-family:inherit}
-
-.zs .plijn .as{stroke:#111;stroke-width:1}
-.zs .plijn .boog{fill:none;stroke:#d8432b;stroke-width:1.5}
-.zs .plijn text{font-size:11px;fill:#111}
-.zs .pzin{margin-top:auto}
-
-.zs .pmeld{margin-bottom:auto}
-
-
-
-.zs .ptaal .pvraag{font-weight:600;line-height:1.3;margin-bottom:6px}
-
-.zs .pzin .pwijs,.zs .pzin .pww.pwijs{color:#b5321d;transition:color .25s}
-
-
-
-.zs{--steun:#111;--op-steun:#fff;--acc-op-steun:#ff7a5c;--lijn-op-steun:rgba(255,255,255,.28);--a1:13px;--a2:21px;--a3:34px;--a4:55px}
-
-@media (hover:hover){.zs .knop2:hover,.zs .cel.c3>*:hover{background:var(--steun);color:var(--op-steun)}
-
- .zs .cel.c3>*:hover .lb{color:var(--acc-op-steun)}
-.zs .knop2.donker:hover{background:color-mix(in srgb,var(--steun) 82%,var(--op-steun))}}
-
-.zs .uit :focus-visible{outline-color:var(--acc-op-steun)}
-
-
-
-.zs{--uitleg:#5c5b57;--op-uitleg:#fff;--hulp:#f1f0ec;--tempo:.34s;--curve:cubic-bezier(.2,.7,.2,1)}
+ .zs .zglas{position:relative;width:auto;border-right:0;border-top:1px solid rgba(255,255,255,.14)}
+ .zs .knop2{margin-top:var(--s2)}
+ .zs .zwat,.zs .winkels{grid-template-columns:1fr}}
 
 @keyframes pin{from{opacity:0;transform:translateY(8px)}}
-
 @keyframes pop{from{opacity:0}}
-
-
-
-
-.zs .zrand{height:clamp(89px,11.9cqi,144px)}
 /* ===== De proef "Zo voelt trainen" (M0.28): één blok. Twee principes: maat volgt rol, afstand volgt verwantschap.
    Rollen: --r1 oefening (som, zin, invoer) · --r2 bediening (cijfers, keuzes, eerste zin van de uitleg) · --r3 hulp (vraagregel, jouw antwoord, aanwijzing, Klaar, knoppen) · --r4 label.
    Afstand: --s1 hoort bij elkaar · --s2 binnen een vlak · --s3 nieuwe groep · --rand de rand opzij · --randv de ruimte boven en onder (een stap ruimer). Onderdelen gebruiken alleen deze waarden. ===== */
@@ -656,19 +273,16 @@ html,body{margin:0;background:#f1f0ec}
 .zs .pvlak.wissel *{animation:none!important}
 @media (prefers-reduced-motion:reduce){.zs .pvlak,.zs .pvlak *{animation:none!important;transition:none!important}}
 
-
-.zs .zheld{height:clamp(560px,100svh,900px)}
-@container (max-width:720px){.zs .zheld{height:auto}.zs .knop2{margin-top:22px}.zs .knop2.donker{margin-top:0}.zs .zwat{grid-template-columns:1fr;gap:22px}.zs .zheld canvas{aspect-ratio:auto;height:clamp(260px,calc(100svh - 430px),520px)}}
 </style>
 </head>
 <body>
 <main class="zs" id="zs">
   <div class="zheld" id="bos">
    <div class="zglas">
-    <div class="rij"><span class="zonata-logo zmerk" style="--zonata-logo-b:76px"><img class="zonata-logo__woord" src="merk/logo/zonata-woordmerk-licht.svg" alt="zonata"></span><span>Taal · Rekenen · De wereld</span></div>
+    <div class="rij"><span class="zonata-logo zmerk" style="--zonata-logo-b:96px"><img class="zonata-logo__woord" src="merk/logo/zonata-woordmerk-licht.svg" alt="zonata"><img class="zonata-logo__bloesem" src="merk/beeld/bloesem-wit.png" alt=""></span><span>Taal · Rekenen · De wereld</span></div>
     <div class="zkern">
      <div class="wissel" id="wissel">
-      <div class="wl on"><span class="lb">Rekenen</span><h1><span class="a">Nog één keer zeven keer acht.</span><span class="b">Tot het vanzelf gaat.</span></h1></div>
+      <div class="wl on"><span class="lb">Rekenen</span><h1><span class="a">Nog één keer 7&nbsp;×&nbsp;8</span><span class="b">tot het vanzelf gaat.</span></h1></div>
       <div class="wl"><span class="lb">Taal</span><p class="h1"><span class="a">Een zin die eerst niet lukte.</span><span class="b">Nu schrijf je hem zo op.</span></p></div>
       <div class="wl"><span class="lb">De wereld</span><p class="h1"><span class="a">Eerst een naam op de kaart.</span><span class="b">Dan weet je waar je bent.</span></p></div>
       <div class="wl"><span class="lb">Trainen</span><p class="h1"><span class="a">Elke dag een stukje.</span><span class="b">Je merkt het zelf.</span></p></div>
@@ -678,7 +292,6 @@ html,body{margin:0;background:#f1f0ec}
     </div>
     <a role="button" tabindex="0" class="knop2">Probeer een training<i>→</i></a>
    </div>
-   
   </div>
 
   <div class="zproef" id="proef">
@@ -686,11 +299,9 @@ html,body{margin:0;background:#f1f0ec}
    <div class="pvlak" id="pvlak" tabindex="-1" aria-live="polite"></div>
   </div>
 
-  <div class="zrand" aria-hidden="true"></div>
-
   <div class="zwat"><p>Rekenen, taal en de wereld. Gewoon trainen.</p><div class="winkels"><a role="button" tabindex="0" class="knop2 donker">App Store<i>→</i></a><a role="button" tabindex="0" class="knop2 donker">Google Play<i>→</i></a></div></div>
 
-  <footer class="kl"><div class="zvoetmerk"><span class="zonata-logo" style="--zonata-logo-b:96px"><img class="zonata-logo__woord" src="merk/logo/zonata-woordmerk-zwart.svg" alt="zonata"></span><span class="zonata-voetnoot">de sonata van training en kennis</span></div><ul><li>Wat je kind traint, blijft op het eigen apparaat.</li><li>In beeld staat alleen de training.</li><li>Eigen tempo. Stoppen kan altijd.</li></ul><nav class="voetnav" aria-label="Meer over Zonata"><a role="link" tabindex="0">Over Zonata</a><a role="link" tabindex="0">Waarom het zo werkt</a></nav></footer>
+  <footer class="kl"><div class="zvoetmerk"><span class="zonata-logo" style="--zonata-logo-b:120px"><img class="zonata-logo__woord" src="merk/logo/zonata-woordmerk-zwart.svg" alt="zonata"><img class="zonata-logo__bloesem" src="merk/beeld/bloesem-roze.png" alt=""></span><span class="zonata-voetnoot">de sonata van training en kennis</span></div><nav class="voetnav" aria-label="Meer over Zonata"><a role="link" tabindex="0">Over Zonata</a><a role="link" tabindex="0">Waarom het zo werkt</a></nav></footer>
  </main>
 <script type="module">
 {const wl=[...document.querySelectorAll('#wissel .wl')],st=document.getElementById('stippen');let n=0,tm=0;
@@ -1398,7 +1009,7 @@ const T = {
     const sup = ctx.form === "B" ? "opvraag" : ctx.support(it.stone);
     document.getElementById("ww-zin").innerHTML = PL.esc(it.zin).replace("___", `<span class="sp-gap">___</span>`);
     const trail = document.getElementById("ww-trail"); trail.innerHTML = "";
-    ctx.setAsk("Vul in", "");
+    ctx.setAsk("Vul in, in de", it.kind === "tt" ? "tegenwoordige tijd" : it.kind === "vt" ? "verleden tijd" : it.kind === "vd" ? "voltooide tijd" : "vorm vóór het zelfstandig naamwoord");
     if (sup === "vol" && it.kind !== "tt"){ trail.innerHTML = `<span>stam: ${PL.esc(it.v.st)}</span>${it.v.sterk ? `<span>sterk werkwoord</span>` : it.v.meng && it.kind === "vd" ? `<span>gemengd: eindigt op -en</span>` : `<span>laatste letter: ${laatste(it.v.inf)} → ${isKof(it.v.inf) ? "'t kofschip, -t" : "-d"}</span>`}`; }
     else if (sup === "flits" && it.kind !== "tt"){ trail.innerHTML = `<span>stam: ${PL.esc(it.v.st)}</span>`; }
     else if (sup === "vol" && it.kind === "tt" && it.s){ const p = it.s[1]; trail.innerHTML = `<span>wie: ${PL.esc(it.s[0])}</span><span>${p === "p" ? "meervoud → hele werkwoord" : p === "1" ? "ik → stam" : "één → stam + t"}</span>`; }
