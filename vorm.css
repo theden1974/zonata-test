@@ -1,0 +1,82 @@
+/* Zonata · vorm  — versie V3 (22-12-2026)
+   Eén bron voor de vorm van de site en de app.
+   Bron: ~/leeratelier/05-vorm/vorm.css. De marketingsessie schrijft dit bestand; de site en de app lezen het.
+   V3: --v-blok, de lucht van een blok op de pagina (site M0.45); V1 en V2 niet veranderd.
+   V1 en V2 overgenomen uit de proef op de site (10-marketing/website/test/index.html, M0.43 en M0.44, blok .zs).
+
+   Gebruik
+   - Het element dat de breedte bepaalt, krijgt  data-vorm-vlak  (de site: .zs; de app: <html>).
+   - Het element waaronder de vorm geldt, krijgt  data-vorm  (de site: .zproef; de app: <html> en <body>).
+     De maten per formaat gelden alleen binnen een element met data-vorm-vlak.
+   - Daaronder gebruik je alleen deze waarden: var(--v-…). Een maat of afstand die hier niet staat, hoort niet in de vorm.
+
+   Twee principes: maat volgt rol, afstand volgt verwantschap. Elke stap is ongeveer 1,618 keer de vorige.
+   Niet in dit bestand: de basiskleur van de avatar, de wereld, de tuin, de avatars (app);
+   het accent en de kleuren van de merkkit (nog open bij de eigenaar). */
+
+@font-face{font-family:"Zonata Geist";src:url(fonts/geist.woff2) format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
+
+[data-vorm-vlak]{container-type:inline-size}
+
+/* Telefoon (tot 720 breed). */
+[data-vorm]{
+  --v-letter:"Zonata Geist",system-ui,sans-serif;
+
+  /* maat per rol */
+  --v-r1:34px;   /* de oefening: som, zin, invoer */
+  --v-r2:21px;   /* bediening: cijfers, kop van de uitleg */
+  --v-r3:16px;   /* hulp: vraagregel, tussenstap, knoppen */
+  --v-r4:13px;   /* label */
+
+  /* afstand per verwantschap */
+  --v-s1:13px;   /* hoort bij elkaar */
+  --v-s2:21px;   /* binnen een vlak */
+  --v-s3:21px;   /* nieuwe groep */
+  --v-s4:55px;
+  --v-rand:21px; /* van de rand van het scherm tot de inhoud */
+  --v-randv:34px;/* boven en onder het vlak */
+  --v-blok:55px; /* V3: boven en onder een blok op de pagina; de app gebruikt dit niet */
+  --v-werk:0px;  /* V3: het werkvlak van de proef op de site is bij beide tabs minstens zo hoog */
+
+  /* bediening */
+  --v-toets:56px;/* hoogte van een cijfertoets */
+  --v-knop:48px; /* hoogte van een knop */
+  --v-lijndikte:1px;
+  --v-ronding:0;     /* 0 = rechte hoeken; 1 = de ronding van de app */
+
+  /* vlakken en inkt */
+  --v-vlak:#fff;
+  --v-hulp:#f1f0ec;      /* tussenstap */
+  --v-uitleg:#5c5b57;    /* uitleg, in het negatief */
+  --v-op-uitleg:#fff;
+  --v-inkt:#111;
+  --v-grijs:#5c5b57;     /* vraagregel, label */
+  --v-lijn:#d5d3cc;
+
+  /* letterbeeld per rol (V2, overgenomen uit de proef op de site, M0.44): dikte, letterafstand, regelhoogte */
+  --v-r1-dikte:600; --v-r1-spatie:-.02em; --v-r1-regel:1.1;    /* de oefening */
+  --v-zin-dikte:500; --v-zin-spatie:-.01em; --v-zin-regel:1.6; /* een zin om in te tikken */
+  --v-kop-dikte:300; --v-kop-spatie:-.02em; --v-kop-regel:1.15;/* de eerste regel van de uitleg */
+  --v-toets-dikte:500;
+  --v-knop-dikte:500; --v-hulpknop-dikte:400; --v-klaar-dikte:600;
+  --v-r3-regel:1.35;                                           /* hulp */
+  --v-label-dikte:600; --v-label-spatie:.1em;
+
+  /* verdeling (V2): werk naast bediening vanaf 721 breed; hoe breed een tekst hooguit loopt */
+  --v-kolommen:1.618fr 1fr;
+  --v-lees:576px; --v-hint:34em;
+
+  /* beweging */
+  --v-tempo:.34s;
+  --v-curve:cubic-bezier(.2,.7,.2,1);
+}
+
+/* Groter dan 720 breed (iPad, desktop). */
+@container (min-width:721px){
+  [data-vorm]{
+    --v-r1:55px; --v-r2:34px; --v-r3:21px; --v-r4:13px;
+    --v-s3:34px;
+    --v-rand:34px; --v-randv:55px; --v-blok:89px; --v-werk:495px;
+    --v-toets:82px; --v-knop:55px;
+  }
+}
