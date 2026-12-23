@@ -390,6 +390,49 @@ export function maakBos(host) {
   }
   // roodborstjes: dertig beelden van één vleugelslag, op een rustige baan door het bos
   const VG = [0, 1].map(i => { const m = new THREE.Mesh(new THREE.PlaneGeometry(1.1, 1), beeldMat(vogelTex, 1)); m.visible = false; scene.add(m); return { m, f: i * 2.4, r: 0.8 + i * 0.25 }; });
+  // vlinders van de tuin van de app: twee vleugels die scharnieren aan een lijfje; ze fladderen grillig,
+  // landen op een bloem die open is en slaan daar langzaam. Ze komen als de kleur komt; 's nachts niet.
+  const vlinderTex = laad.load(new URL('./img/wereld-vlinders.webp', import.meta.url).href, () => start());
+  const lijfGeo = new THREE.CylinderGeometry(0.03, 0.02, 0.62, 6).rotateX(Math.PI / 2), lijfMat = new THREE.MeshBasicMaterial({ color: 0x2a2018 });
+  const VLI = [[0, 218], [1, 289], [2, 221], [4, 202], [3, 209]].map(([vak, b], i) => {
+    const mt = beeldMat(vlinderTex, 1); mt.uniforms.uCel.value.set(vak * 300 / 1800, 10 / 310, b / 1800, 300 / 310);
+    const geo = new THREE.PlaneGeometry(1.25 * b / 300, 1.25).translate(0.625 * b / 300, 0, 0);
+    const g = new THREE.Group(), R1 = new THREE.Mesh(geo, mt), L1 = new THREE.Mesh(geo, mt); L1.scale.x = -1; g.add(new THREE.Mesh(lijfGeo, lijfMat), R1, L1);
+    g.rotation.order = 'YXZ'; g.scale.setScalar(0.29 + (i % 3) * 0.035); g.visible = false; scene.add(g);
+    return { g, R1, L1, fase: i * 7.3, p: new THREE.Vector3(), v: new THREE.Vector3(), doel: new THREE.Vector3(), bloem: null, zit: 0, tot: 0, aan: false };
+  });
+  const vTmp = new THREE.Vector3();
+  let vorigT = 0;
+  function vlinders(t) {
+    const dt = Math.min(0.05, Math.max(0, t - vorigT)); vorigT = t;
+    const zien = U.uCover.value > 0.25 && !rustig && dagS.nacht < 0.5;
+    VLI.forEach((v, i) => {
+      if (!zien || i >= (breed ? 5 : 3)) { v.g.visible = v.aan = false; return; }
+      if (!v.aan) { v.aan = true; const kant = i % 2 ? 1 : -1; v.p.set((breed ? 2 : 0.5) + kant * (breed ? 7 : 3), 2 + Math.random() * 1.5, -5 - Math.random() * 6); v.v.set(-kant, 0, 0); v.zit = 0; v.bloem = null; v.tot = 0; v.g.visible = true; }
+      if (v.zit > 0 && v.bloem) {
+        v.zit -= dt; const s = 0.55 + 0.45 * Math.sin(t * 1.6 + v.fase); v.R1.rotation.y = -s; v.L1.rotation.y = s;
+        v.g.position.set(v.p.x, v.p.y, v.p.z); v.g.rotation.set(-1.0, Math.sin(v.fase) * 0.6, 0);
+        if (v.zit <= 0) { v.bloem = null; v.tot = t + 4 + Math.random() * 6; v.doel.set((breed ? 2 : 0.5) + (Math.random() - 0.5) * (breed ? 10 : 4), 1.4 + Math.random() * 1.6, -4 - Math.random() * 9); }
+        return;
+      }
+      if (t > v.tot) {
+        // een bloem die al open is, niet te ver en niet bezet; anders een punt in de lucht
+        const open = BL.filter(b => t - b.t > 3 && b.o.position.z > -13 && Math.abs(b.o.position.x - (breed ? 2 : 0.5)) < (breed ? 8 : 3) && !VLI.some(w => w.bloem === b));
+        v.bloem = open.length && Math.random() < 0.75 ? open[Math.floor(Math.random() * open.length)] : null;
+        if (v.bloem) v.doel.copy(v.bloem.o.position).setY(v.bloem.o.position.y + v.bloem.s * 0.92);
+        else v.doel.set((breed ? 2 : 0.5) + (Math.random() - 0.5) * (breed ? 10 : 4), 1.2 + Math.random() * 1.8, -4 - Math.random() * 9);
+        v.tot = t + 7 + Math.random() * 5;
+      }
+      vTmp.copy(v.doel).sub(v.p); const af = vTmp.length(); vTmp.normalize().multiplyScalar(Math.min(1.4, 0.25 + af));
+      const gril = Math.min(1, af);   // vlak bij het doel rustiger, zodat ze echt landen
+      vTmp.x += Math.sin(t * 5.3 + v.fase) * 1.3 * gril; vTmp.y += Math.sin(t * 7.1 + v.fase * 2) * 1.5 * gril; vTmp.z += Math.cos(t * 4.4 + v.fase) * 1.0 * gril;
+      v.v.lerp(vTmp, 1 - Math.pow(0.92, dt * 60)); v.p.addScaledVector(v.v, dt);
+      const slag = Math.sin(t * 19 + v.fase) * 1.05; v.R1.rotation.y = -(0.25 + slag); v.L1.rotation.y = 0.25 + slag;
+      v.g.position.copy(v.p); v.g.rotation.set(-0.9, Math.atan2(v.v.x, v.v.z) + Math.PI, 0);
+      if (v.bloem && af < 0.22) { v.p.copy(v.doel); v.zit = 3 + Math.random() * 4; }
+      else if (!v.bloem && af < 0.45) v.tot = 0;
+    });
+  }
   // de mist van de app: drie banken die drijven en optrekken als de kleur komt
   const mistMat = dik => new THREE.ShaderMaterial({ vertexShader: MV, fragmentShader: MF, transparent: true, depthWrite: false, side: THREE.DoubleSide,
     uniforms: { uT: U.uT, uCover: U.uCover, uFogG: U.uFogG, uFogC: U.uFogC, uDik: { value: dik } } });
@@ -467,6 +510,7 @@ export function maakBos(host) {
         const fr = Math.floor(t * 22 + i * 7) % 30; v.m.material.uniforms.uCel.value.set((fr % 6) / 6, 1 - (Math.floor(fr / 6) + 1) / 5, 1 / 6, 1 / 5); });
       MB.forEach((m, i) => { m.position.y = m.geometry.parameters.height * 0.42 + kv * (2.5 + i * 1.5); });
       strookMat.opacity = 0.42 * dagS.bundel * Math.max(0, Math.min(1, (kv - 0.3) / 0.55)); strook.rotation.z = -Math.max(-0.6, Math.min(0.6, LU.uZon.value.x * 0.65)) - 0.06 + (rustig ? 0 : Math.sin(t * 0.07) * 0.03); }
+    vlinders(t);
     U.uCover.value += (doel - U.uCover.value) * 0.02;
     if (n >= 9) U.uAll.value = Math.min(1, U.uAll.value + 0.0025);
     kijk.x += (kijk.tx - kijk.x) * 0.04; kijk.y += (kijk.ty - kijk.y) * 0.04;
@@ -491,5 +535,6 @@ export function maakBos(host) {
   document.addEventListener('visibilitychange', start);
   maat(); start();
   return { tik, opnieuw() { n = 0; doel = 0; t0 = performance.now(); volgende = 0; U.uN.value = 0; U.uAll.value = 0; U.uCover.value = 0; U.uAuto.value = 0; for (const b of BL) { scene.remove(b.m); b.hg.forEach(g => g && scene.remove(g)); } BL.length = 0; for (const b of BM) { b.t = -1; b.g.visible = false; b.g.scale.setScalar(0.0001); } klok = 0; wenk.visible = true; host.classList.remove('getikt'); start(); },
+    get vlinders() { return VLI.map(v => [v.g.visible, v.zit > 0, ...v.g.position.toArray().map(x => +x.toFixed(2))]); },
     vooruit(s) { t0 -= s * 1000; start(); }, get aantal() { return n; }, uur(h) { dagS.vast = h; dagritme(); }, get dag() { return { ...dagS }; }, get groei() { return BM.map(b => [b.t, b.g.scale.x, b.x, b.z]); }, teken };
 }
