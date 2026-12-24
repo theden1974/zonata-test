@@ -462,12 +462,18 @@ export function maakBos(host) {
   // kijker
   const kijk = { x: 0, y: 0, tx: 0, ty: 0 };
   let breed = false, horY = 3.85;
+  const glas = host.querySelector('.zglas');
   function maat() {
     const w = host.clientWidth, h = host.clientHeight; if (!w || !h) return;
     renderer.setSize(w, h, false); cam.aspect = w / h; breed = w / h > 1.25;
     // staand houdt de camera ongeveer dezelfde breedte in beeld (54 graden, hooguit 80 in de hoogte); de horizon ligt op de gulden snede, 38% van onder
     cam.fov = breed ? 50 : Math.min(80, 2 * Math.atan(Math.tan(27 * Math.PI / 180) / cam.aspect) * 180 / Math.PI); cam.clearViewOffset(); cam.updateProjectionMatrix();
     horY = (1 - 2 * 0.382) * Math.tan(cam.fov * Math.PI / 360) * 22.5;
+    // ligt er glas over de onderkant, dan schuift het beeld omhoog tot de horizon 13% boven het glas staat
+    if (glas && glas.offsetTop > 0) {
+      const horizon = breed ? 0.636 : 0.618, op = Math.max(0, horizon - (glas.offsetTop / h - 0.13));
+      cam.setViewOffset(w, h, 0, h * op, w, h); cam.updateProjectionMatrix();
+    }
     wenk.position.set(breed ? 4.2 : 0.6, 1.0, breed ? -7 : -9);
     teken();
   }
@@ -530,7 +536,7 @@ export function maakBos(host) {
   }
   function lus() { bezig = 0; if (!zicht || document.hidden) return; teken(); bezig = requestAnimationFrame(lus); }
   function start() { if (!bezig && zicht && !document.hidden) bezig = requestAnimationFrame(lus); }
-  new ResizeObserver(maat).observe(host);
+  const kijkt = new ResizeObserver(maat); kijkt.observe(host); if (glas) kijkt.observe(glas);
   new IntersectionObserver(es => { zicht = es[0].isIntersecting; start(); }).observe(host);
   document.addEventListener('visibilitychange', start);
   maat(); start();

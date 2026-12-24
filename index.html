@@ -14,7 +14,7 @@
 <style>
 @font-face{font-family:"LP Geist";src:url(fonts/geist.woff2) format("woff2");font-weight:100 900;font-display:swap}
 html,body{margin:0;background:#f1f0ec}
-/* ===== De pagina rond de proef (M0.44): één blok. Zelfde twee principes als de proef: maat volgt rol, afstand volgt verwantschap.
+/* ===== De pagina rond de proef: één blok. Zelfde twee principes als de proef: maat volgt rol, afstand volgt verwantschap.
    Rollen: kop 55 (telefoon 34) · slotregel 34 (21) · alinea 21 (16) · knop 16 · label 13.
    Afstand: --s1 13 hoort bij elkaar · --s2 21 binnen een vlak · --s3 34 (21) nieuwe groep · --rand 34 (21) opzij · --randv 55 (34) boven en onder een vlak · 89 (21) de ademruimte in het glas.
    Gelijk aan de proef, zodat de linkerkant van glas, proef, slot en voet op één lijn ligt. ===== */
@@ -33,12 +33,20 @@ html,body{margin:0;background:#f1f0ec}
 .zs .zheld.geen3d{background:linear-gradient(180deg,#9aa39f,#c9d3bf)}
 .zs .zheld::before{content:"";position:absolute;inset:0;background:radial-gradient(70% 60% at 72% 8%,rgba(255,255,255,.42),transparent 70%);pointer-events:none}
 .zs .zheld canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:pointer;touch-action:manipulation}
-.zs .zglas{position:absolute;z-index:2;left:0;top:0;bottom:0;width:38.2%;display:flex;flex-direction:column;padding:var(--v-rand);font-family:var(--v-letter);color:#fff;background:linear-gradient(180deg,rgba(17,19,21,.56),rgba(17,19,21,.74));-webkit-backdrop-filter:blur(24px) saturate(1.15);backdrop-filter:blur(24px) saturate(1.15);border-right:1px solid rgba(255,255,255,.14)}
+.zs .zglas{position:absolute;z-index:2;left:0;right:0;bottom:0;display:flex;flex-direction:column;padding:var(--v-rand);font-family:var(--v-letter);color:#fff;background:linear-gradient(180deg,rgba(17,19,21,.30),rgba(17,19,21,.60));-webkit-backdrop-filter:blur(14px) saturate(1.35);backdrop-filter:blur(14px) saturate(1.35);border-top:1px solid rgba(255,255,255,.38);box-shadow:inset 0 1px 0 rgba(255,255,255,.16)}
+/* boven: een zachte waas, met het merk en de weg rechts */
+.zs .zheld::after{content:"";position:absolute;z-index:1;left:0;right:0;top:0;height:178px;background:linear-gradient(180deg,rgba(17,19,21,.66),rgba(17,19,21,.48) 50%,transparent);pointer-events:none}
+.zs .zboven{position:absolute;z-index:3;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;gap:var(--v-s2);pointer-events:none;padding:var(--v-rand) var(--v-rand) 0;font-family:var(--v-letter);font-size:var(--v-r3);font-weight:600;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.55),0 0 13px rgba(0,0,0,.45)}
+.zs .zboven .zonata-logo{--zonata-logo-b:144px}
+.zs .zmenu{display:flex;gap:var(--v-s3);pointer-events:auto}
+.zs .zmenu a{display:flex;align-items:center;min-height:44px;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px;white-space:nowrap;transition:opacity .25s}
+.zs .zmenu a:hover{opacity:.7}
+.zs .zboven :focus-visible{outline:2px solid #ff7a5c;outline-offset:3px}
 .zs .zglas .rij{display:flex;justify-content:space-between;align-items:center;gap:var(--v-s2);font-size:var(--v-r4);font-weight:var(--v-label-dikte)}
 .zs .zmerk{display:block}
 .zs .zglas .lb,.zs .wl .lb{color:#ff7a5c}
 .zs .zglas :focus-visible{outline-color:#ff7a5c}
-.zs .zkern{margin-top:auto;padding-top:var(--v-s3)}
+.zs .zkern{margin-top:var(--v-s3)}
 .zs .zglas .lb{font-size:var(--v-r4);letter-spacing:var(--v-label-spatie)}
 .zs .zglas h1,.zs .zglas p.h1{font-size:var(--v-r1);margin-top:var(--v-s1)}
 .zs .wissel{display:grid}
@@ -52,8 +60,8 @@ html,body{margin:0;background:#f1f0ec}
 .zs .stippen,.zs .opn{display:none!important}
 
 /* knoppen */
-.zs .knop2{display:flex;justify-content:space-between;align-items:center;min-height:var(--v-knop);padding:0 var(--v-s2);background:#fff;color:#111;font-weight:600;font-size:var(--v-r3);border-radius:0;margin-top:var(--v-randv);cursor:pointer;transition:background-color .25s,color .25s}
-.zs .knop2.donker{background:#111;color:#fff;margin-top:0}
+.zs .knop2{display:flex;justify-content:space-between;align-items:center;min-height:var(--v-knop);padding:0 var(--v-s2);background:#fff;color:#111;font-weight:600;font-size:var(--v-r3);border-radius:0;margin-top:var(--v-s3);align-self:flex-start;gap:var(--v-s3);cursor:pointer;transition:background-color .25s,color .25s}
+.zs .knop2.donker{background:#111;color:#fff;margin-top:0;align-self:stretch;gap:var(--v-s1)}
 .zs .knop2 i{font-style:normal;line-height:1}
 @media (hover:hover){.zs .knop2:hover{background:var(--steun);color:var(--op-steun)}
  .zs .knop2.donker:hover{background:color-mix(in srgb,var(--steun) 82%,var(--op-steun))}}
@@ -74,21 +82,22 @@ html,body{margin:0;background:#f1f0ec}
 .zs .kl .voetnav a:hover{opacity:.6}
 .zs .kl .voetnav a:focus-visible{outline:2px solid currentColor;outline-offset:3px}
 
-/* telefoon: het glas onder de wereld */
+/* telefoon: het bos is boven het glas 1,2 keer zo hoog als breed, en loopt eronder door */
 @container (max-width:720px){
- .zs .zheld{height:auto;display:flex;flex-direction:column}
- .zs .zheld canvas{position:relative;inset:auto;height:auto;aspect-ratio:1/1.2}
- .zs .zglas{position:relative;width:auto;border-right:0;border-top:1px solid rgba(255,255,255,.14)}
- .zs .zkern{margin-top:var(--v-s3);padding-top:0}
- .zs .knop2{margin-top:var(--v-s3)}
+ .zs .zheld{height:auto;padding-top:120%}
+ .zs .zglas{position:relative}
+ .zs .zboven .zonata-logo{--zonata-logo-b:89px}
+ .zs .zmenu{flex-direction:column;align-items:flex-end;gap:0}
+ .zs .zboven{align-items:flex-start}
+ .zs .zboven .zonata-logo{flex:none;margin-top:12px}
  .zs .zwat,.zs .winkels{grid-template-columns:1fr}
  .zs .winkels{padding-left:var(--v-rand)}
  .zs .kl{grid-template-columns:1fr}
- .zs .kl .voetnav{padding-left:var(--v-rand)}}
+ .zs .kl .voetnav{padding-left:var(--v-rand)} .zs .ztaal{padding-left:var(--v-rand)}}
 
 @keyframes pin{from{opacity:0;transform:translateY(8px)}}
 @keyframes pop{from{opacity:0}}
-/* ===== De proef "Zo voelt trainen" (M0.28): één blok. Twee principes: maat volgt rol, afstand volgt verwantschap.
+/* ===== De proef "Zo voelt trainen": één blok. Twee principes: maat volgt rol, afstand volgt verwantschap.
    Rollen: --r1 oefening (som, zin, invoer) · --r2 bediening (cijfers, keuzes, eerste zin van de uitleg) · --r3 hulp (vraagregel, jouw antwoord, aanwijzing, Klaar, knoppen) · --r4 label.
    Afstand: --s1 hoort bij elkaar · --s2 binnen een vlak · --s3 nieuwe groep · --rand de rand opzij · --randv de ruimte boven en onder (een stap ruimer). Onderdelen gebruiken alleen deze waarden. ===== */
 .zs .zproef{font-family:var(--v-letter);color:var(--v-inkt);
@@ -281,44 +290,112 @@ html,body{margin:0;background:#f1f0ec}
 .zs .pvlak.wissel *{animation:none!important}
 @media (prefers-reduced-motion:reduce){.zs .pvlak,.zs .pvlak *{animation:none!important;transition:none!important}}
 
+@container (max-width:300px){.zs .zboven .zonata-logo{--zonata-logo-b:72px;margin-top:14px}}
+/* taalkeuze: rustig in de voet */
+.zs .ztaal{display:flex;gap:var(--v-s3)}
+.zs .ztaal button{appearance:none;background:none;border:0;border-bottom:2px solid transparent;padding:4px 0;font:inherit;font-size:13px;color:#5c5b57;cursor:pointer}
+.zs .ztaal button[aria-pressed=true]{color:var(--v-inkt);border-bottom-color:var(--v-inkt)}
+/* de pagina's achter de links */
+.zs,.zs #proef{scroll-margin-top:96px}
+.zs .zmenu a[aria-current=page]{text-decoration-thickness:3px}
+.zs .ztop{background:#2f302e;color:#fff;font-family:var(--v-letter)}
+.zs .ztop .zboven{position:static;pointer-events:auto}
+.zs .zintro{padding:var(--v-blok,55px) var(--v-rand)}
+.zs .zintro .lb,.zs .zblok .lb{margin-bottom:var(--v-s1)}
+.zs .zintro p{font-size:var(--v-r3);line-height:1.45;max-width:30em;margin-top:var(--v-s2);color:rgba(255,255,255,.88)}
+.zs .zh .a,.zs .zh .b{display:block}
+.zs .zh .a{font-weight:300}.zs .zh .b{font-weight:700}
+.zs h1.zh{font-size:var(--v-r1);line-height:1.06;letter-spacing:-.025em}
+.zs h2.zh{font-size:var(--v-r2);line-height:1.12;letter-spacing:-.02em}
+.zs .zblok,.zs .bsec{display:grid;grid-template-columns:var(--v-kolommen);align-items:start;padding:55px 0;border-top:1px solid #dcdbd5;font-family:var(--v-letter)}
+.zs .zblok>div,.zs .bsec>div{padding:0 var(--v-rand);min-width:0}
+.zs .zblok p{font-size:var(--v-r3);line-height:1.5;max-width:30em}
+.zs .bkop h3{font-size:var(--v-r2);font-weight:300;letter-spacing:-.02em;line-height:1.12;margin-top:8px}
+.zs .bkop p{font-size:16px;line-height:1.5;margin-top:13px;color:#5c5b57;max-width:28em}
+.zs .bw{padding:21px 0;border-bottom:1px solid #dcdbd5}
+.zs .bw:first-child{padding-top:0}
+.zs .bt{font-size:var(--v-r3);font-weight:600;line-height:1.25;margin-top:6px}
+.zs .bw dl{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:8px 16px;margin-top:13px;font-size:16px;line-height:1.5}
+.zs .bw dt{color:#6f6e69;font-size:13px;padding-top:3px}
+.zs .bw dd{margin:0;min-width:0;overflow-wrap:anywhere}
+.zs .bw a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+.zs .bw code{font-family:ui-monospace,Menlo,monospace;font-size:.86em;background:#e7e6e1;padding:1px 4px}
+.zs .bsec{grid-template-columns:1fr 1.618fr}
+.zs .zintro .lb{color:#ff7a5c}
+@container (max-width:999px){.zs .bsec{grid-template-columns:1fr;gap:21px}}
+@container (max-width:720px){
+ .zs .zblok,.zs .bsec{grid-template-columns:1fr;gap:21px;padding:34px 0}
+ .zs .bw dl{grid-template-columns:1fr;gap:2px}.zs .bw dd{margin-bottom:8px}}
 </style>
 </head>
 <body>
 <main class="zs" data-vorm-vlak id="zs">
+ <div data-pagina="home">
   <div class="zheld" id="bos">
+   <header class="zboven" data-vorm><span class="zonata-logo zmerk" data-ga="home"><img class="zonata-logo__woord" src="merk/logo/zonata-woordmerk-licht.svg" alt="zonata"><img class="zonata-logo__bloesem" src="merk/beeld/bloesem-wit.png" alt=""></span><nav class="zmenu" aria-label="Meer over Zonata"><a role="link" tabindex="0" data-ga="over" data-z="over">over zonata</a><a role="link" tabindex="0" data-ga="studies" data-z="waarom">de studies erachter</a></nav></header>
    <div class="zglas" data-vorm>
-    <div class="rij"><span class="zonata-logo zmerk" style="--zonata-logo-b:96px"><img class="zonata-logo__woord" src="merk/logo/zonata-woordmerk-licht.svg" alt="zonata"><img class="zonata-logo__bloesem" src="merk/beeld/bloesem-wit.png" alt=""></span><span>Taal · Rekenen · De wereld</span></div>
+    <div class="rij"><span data-z="band">Taal · Rekenen · De wereld</span></div>
     <div class="zkern">
      <div class="wissel" id="wissel">
       <div class="wl on"><span class="lb">Rekenen</span><h1><span class="a">Nog één keer 7&nbsp;×&nbsp;8</span><span class="b">tot het vanzelf gaat.</span></h1></div>
-      <div class="wl"><span class="lb">Taal</span><p class="h1"><span class="a">Een zin die eerst niet lukte.</span><span class="b">Nu schrijf je hem zo op.</span></p></div>
-      <div class="wl"><span class="lb">De wereld</span><p class="h1"><span class="a">Eerst een naam op de kaart.</span><span class="b">Dan weet je waar je bent.</span></p></div>
-      <div class="wl"><span class="lb">Trainen</span><p class="h1"><span class="a">Elke dag een stukje.</span><span class="b">Je merkt het zelf.</span></p></div>
      </div>
-     <div class="stippen" id="stippen" hidden></div>
-     <p class="zwhy">Sommen, zinnen en de landen van de wereld. Wat nog niet lukt, komt later nog eens terug. Zo vertrouwt een kind op wat het kan.</p>
+     <p class="zwhy">Een som komt terug op het moment dat het past. Wat vanzelf gaat, maakt ruimte voor de volgende.</p>
     </div>
-    <a role="button" tabindex="0" class="knop2">Probeer een training<i>→</i></a>
+    <a role="button" tabindex="0" class="knop2"><span data-z="knop">Probeer een training</span><i>→</i></a>
    </div>
   </div>
 
   <div class="zproef" data-vorm id="proef">
-   <div class="pkop"><p>Zo voelt trainen.</p><div class="ptabs" role="tablist" aria-label="Kies een training"><button role="tab" data-t="rekenen">Rekenen</button><button role="tab" data-t="taal">Taal</button></div></div>
-   <div class="pvlak" id="pvlak" tabindex="-1" aria-live="polite"></div>
+   <div class="pkop"><p data-z="proefKop">Zo voelt trainen.</p><div class="ptabs" role="tablist" aria-label="Kies een training"><button role="tab" data-t="rekenen" data-z="rekenen">Rekenen</button><button role="tab" data-t="taal" data-z="taal">Taal</button></div></div>
+   <div class="pvlak" lang="nl" id="pvlak" tabindex="-1" aria-live="polite"></div>
   </div>
 
-  <div class="zwat" data-vorm><p>Rekenen, taal en de wereld. Gewoon trainen.</p><div class="winkels"><a role="button" tabindex="0" class="knop2 donker">App Store<i>→</i></a><a role="button" tabindex="0" class="knop2 donker">Google Play<i>→</i></a></div></div>
+  <div class="zwat" data-vorm><p data-z="slot">Rekenen, taal en de wereld. Gewoon trainen.</p><div class="winkels"><a role="button" tabindex="0" class="knop2 donker">App Store<i>→</i></a><a role="button" tabindex="0" class="knop2 donker">Google Play<i>→</i></a></div></div>
 
-  <footer class="kl" data-vorm><div class="zvoetmerk"><span class="zonata-logo" style="--zonata-logo-b:120px"><img class="zonata-logo__woord" src="merk/logo/zonata-woordmerk-zwart.svg" alt="zonata"><img class="zonata-logo__bloesem" src="merk/beeld/bloesem-roze.png" alt=""></span><span class="zonata-voetnoot">de sonata van training en kennis</span></div><nav class="voetnav" aria-label="Meer over Zonata"><a role="link" tabindex="0">Over Zonata</a><a role="link" tabindex="0">Waarom het zo werkt</a></nav></footer>
+ </div>
+ <div data-pagina="over" hidden>
+  <div class="ztop" data-vorm>
+   <header class="zboven" data-vorm><span class="zonata-logo zmerk" data-ga="home"><img class="zonata-logo__woord" src="merk/logo/zonata-woordmerk-licht.svg" alt="zonata"><img class="zonata-logo__bloesem" src="merk/beeld/bloesem-wit.png" alt=""></span><nav class="zmenu" aria-label="Meer over Zonata"><a role="link" tabindex="0" data-ga="over" data-z="over">over zonata</a><a role="link" tabindex="0" data-ga="studies" data-z="waarom">de studies erachter</a></nav></header>
+   <div class="zintro"><span class="lb" data-z="o1_lb">Vertrouwen</span><h1 class="zh"><span class="a" data-z="o1_a">Een kind kan al zoveel.</span><span class="b" data-z="o1_b">Het hoeft alleen opgeroepen te worden.</span></h1><p data-z="o1_p">Thuis aan tafel of in de klas. Een kind dat nieuwsgierig is, iets wil maken, iets wil snappen. Dat vermogen is er altijd. Het komt naar boven als de omstandigheden kloppen.</p></div>
+  </div>
+  <div class="zblok" data-vorm><div><span class="lb" data-z="o2_lb">Breder</span><h2 class="zh"><span class="a" data-z="o2_a">Een kind is meer dan taal en rekenen.</span><span class="b" data-z="o2_b">Taal en rekenen helpen het verder.</span></h2></div><div><p data-z="o2_p">Een groot systeem volgt wat het bij elk kind kan volgen: taal en rekenen. Wat een kind verder kan, nieuwsgierigheid, creativiteit, zich aanpassen, vraagt om iets kleiners. Ook leraren zien dat; hun tijd gaat alleen vaak naar het bijhouden.</p></div></div>
+  <div class="zblok" data-vorm><div><span class="lb" data-z="o3_lb">Klein</span><h2 class="zh"><span class="a" data-z="o3_a">Een kleine app</span><span class="b" data-z="o3_b">beweegt mee met elk kind.</span></h2></div><div><p data-z="o3_p">Zonata houdt bij wat al vanzelf gaat en wat nog niet. Wat nog niet lukt, komt later terug. Wat al gaat, komt minder vaak langs. Zo past de training bij wat een kind al kan, en blijft de aandacht bij de som.</p></div></div>
+  <div class="zblok" data-vorm><div><span class="lb" data-z="o4_lb">Onderbouwd</span><h2 class="zh"><span class="a" data-z="o4_a">Gebouwd op onderzoek naar leren.</span><span class="b" data-z="o4_b">Ontworpen vanuit UX en UI.</span></h2></div><div><p data-z="o4_p">Herhalen met tussenpozen, zelf ophalen in plaats van teruglezen, een tussenstap als iets nog niet lukt: de app gebruikt wat uit onderzoek naar leren bekend is. De vorm is net zo bewust gekozen. Wat een kind merkt, is de terugkoppeling. Daarom doet elk scherm één ding en legt het niets uit wat je kunt voelen. Waar elke keuze op rust, staat op een eigen pagina.</p></div></div>
+  <div class="zblok" data-vorm><div><span class="lb" data-z="pr_lb">Probeer</span><h2 class="zh"><span class="a" data-z="pr_a">Train een paar minuten mee.</span><span class="b" data-z="pr_b">Kijk hoe het voelt.</span></h2></div><div><a role="button" tabindex="0" class="knop2 donker" data-ga="proef"><span data-z="knop">Probeer een training</span><i>→</i></a></div></div>
+ </div>
+ <div data-pagina="studies" hidden>
+  <div class="ztop" data-vorm>
+   <header class="zboven" data-vorm><span class="zonata-logo zmerk" data-ga="home"><img class="zonata-logo__woord" src="merk/logo/zonata-woordmerk-licht.svg" alt="zonata"><img class="zonata-logo__bloesem" src="merk/beeld/bloesem-wit.png" alt=""></span><nav class="zmenu" aria-label="Meer over Zonata"><a role="link" tabindex="0" data-ga="over" data-z="over">over zonata</a><a role="link" tabindex="0" data-ga="studies" data-z="waarom">de studies erachter</a></nav></header>
+   <div class="zintro"><span class="lb" data-z="b_lb">De studies erachter</span><h1 class="zh"><span class="a" data-z="b_a">Hoe je leert, is al lang onderzocht.</span><span class="b" data-z="b_b">Hier zie je wat Zonata ervan maakt.</span></h1></div>
+  </div>
+  <div data-studies><section class="bsec" data-vorm><div class="bkop"><h3>Uit de studies</h3></div><div class="blijst"><article class="bw"><p class="bt">Spreiden</p><dl><dt>De studie laat zien</dt><dd>Verspreid over dagen herhalen blijft langer hangen dan alles in één keer.</dd><dt>In Zonata</dt><dd>Een som die vlot ging, komt na een paar dagen terug, en daarna steeds later.</dd><dt>Waarom</dt><dd>Kort trainen is dan genoeg.</dd><dt>Bron</dt><dd><a href="https://doi.org/10.1037/0033-2909.132.3.354" target="_blank" rel="noopener">Cepeda e.a., 2006</a></dd></dl></article><article class="bw"><p class="bt">Ophalen</p><dl><dt>De studie laat zien</dt><dd>Iets zelf uit je hoofd halen werkt beter dan het nog eens lezen.</dd><dt>In Zonata</dt><dd>Elke training begint met een vraag.</dd><dt>Waarom</dt><dd>Je leert door te doen.</dd><dt>Bron</dt><dd><a href="https://doi.org/10.1111/j.1467-9280.2006.01693.x" target="_blank" rel="noopener">Roediger en Karpicke, 2006</a></dd></dl></article><article class="bw"><p class="bt">Vanzelf</p><dl><dt>De studie laat zien</dt><dd>Je hoofd kan maar een paar dingen tegelijk vasthouden.</dd><dt>In Zonata</dt><dd>Wat vanzelf gaat, maakt plaats voor de volgende stap.</dd><dt>Waarom</dt><dd>Zo komt er ruimte voor iets nieuws.</dd><dt>Bron</dt><dd><a href="https://doi.org/10.1207/s15516709cog1202_4" target="_blank" rel="noopener">Sweller, 1988</a></dd></dl></article><article class="bw"><p class="bt">Meebewegen</p><dl><dt>De studie laat zien</dt><dd>Hulp werkt als ze meebeweegt met wat een kind al kan.</dd><dt>In Zonata</dt><dd>De training gaat een stapje verder, of een stapje terug.</dd><dt>Waarom</dt><dd>Elk kind heeft een eigen tempo.</dd><dt>Bron</dt><dd><a href="https://doi.org/10.1111/j.1469-7610.1976.tb00381.x" target="_blank" rel="noopener">Wood, Bruner en Ross, 1976</a></dd></dl></article><article class="bw"><p class="bt">Tussenstap</p><dl><dt>De studie laat zien</dt><dd>Terugkoppeling helpt als je weet hoe je verder kunt.</dd><dt>In Zonata</dt><dd>Eerst een kleinere stap, dan dezelfde vraag opnieuw.</dd><dt>Waarom</dt><dd>Je vindt de weg zelf.</dd><dt>Bron</dt><dd><a href="https://doi.org/10.3102/003465430298487" target="_blank" rel="noopener">Hattie en Timperley, 2007</a></dd></dl></article><article class="bw"><p class="bt">Nog een keer</p><dl><dt>De studie laat zien</dt><dd>Van een vergissing leer je, als je haar daarna verbetert.</dd><dt>In Zonata</dt><dd>Wat nog niet lukt, komt drie vragen later terug.</dd><dt>Waarom</dt><dd>Dan is het nog vers.</dd><dt>Bron</dt><dd><a href="https://doi.org/10.1146/annurev-psych-010416-044022" target="_blank" rel="noopener">Metcalfe, 2017</a></dd></dl></article><article class="bw"><p class="bt">Uitleg</p><dl><dt>De studie laat zien</dt><dd>Een uitgewerkt voorbeeld helpt het meest naast je eigen opgave.</dd><dt>In Zonata</dt><dd>Bij rekenen gebruikt de uitleg de getallen van jouw som.</dd><dt>Waarom</dt><dd>Je ziet meteen waar het over gaat.</dd><dt>Bron</dt><dd><a href="https://doi.org/10.3102/00346543070002181" target="_blank" rel="noopener">Atkinson e.a., 2000</a></dd></dl></article><article class="bw"><p class="bt">Meer manieren</p><dl><dt>De studie laat zien</dt><dd>Hetzelfde op verschillende manieren zien, kan het begrip verdiepen.</dd><dt>In Zonata</dt><dd>De tafels zie je als rooster, in sprongen of in stukjes.</dd><dt>Waarom</dt><dd>Niet elk kind ziet het op dezelfde manier.</dd><dt>Bron</dt><dd><a href="https://doi.org/10.1016/j.learninstruc.2006.03.001" target="_blank" rel="noopener">Ainsworth, 2006</a></dd></dl></article><article class="bw"><p class="bt">Taal over de som</p><dl><dt>De studie laat zien</dt><dd>Terugkoppeling over de taak helpt meer dan over de persoon.</dd><dt>In Zonata</dt><dd>De app praat over de som.</dd><dt>Waarom</dt><dd>De aandacht blijft bij het trainen.</dd><dt>Bron</dt><dd><a href="https://doi.org/10.1037/0033-2909.119.2.254" target="_blank" rel="noopener">Kluger en DeNisi, 1996</a></dd></dl></article><article class="bw"><p class="bt">Wat je deed</p><dl><dt>De studie laat zien</dt><dd>Lof voor hoe slim je bent, maakt voorzichtig als het tegenzit.</dd><dt>In Zonata</dt><dd>De app noemt wat je deed.</dd><dt>Waarom</dt><dd>Dat kun je morgen weer doen.</dd><dt>Bron</dt><dd><a href="https://doi.org/10.1037/0022-3514.75.1.33" target="_blank" rel="noopener">Mueller en Dweck, 1998</a></dd></dl></article><article class="bw"><p class="bt">Eigen zin</p><dl><dt>De studie laat zien</dt><dd>Beloningen voor prestaties kunnen de zin om iets te doen verkleinen.</dd><dt>In Zonata</dt><dd>Wat je ziet, is de training zelf.</dd><dt>Waarom</dt><dd>De zin komt uit het kunnen.</dd><dt>Bron</dt><dd><a href="https://doi.org/10.1037/0033-2909.125.6.627" target="_blank" rel="noopener">Deci, Koestner en Ryan, 1999</a></dd></dl></article><article class="bw"><p class="bt">Kiezen</p><dl><dt>De studie laat zien</dt><dd>Wie ruimte krijgt om zelf te kiezen, doet meer mee.</dd><dt>In Zonata</dt><dd>Je kiest zelf: iets anders, nog een keer, of klaar.</dd><dt>Waarom</dt><dd>Het is jouw training.</dd><dt>Bron</dt><dd><a href="https://doi.org/10.1037/0022-0663.98.1.209" target="_blank" rel="noopener">Reeve en Jang, 2006</a></dd></dl></article><article class="bw"><p class="bt">Het einde</p><dl><dt>De studie laat zien</dt><dd>Hoe iets eindigt, kleurt hoe je het je herinnert.</dd><dt>In Zonata</dt><dd>Een training eindigt rustig, in de tuin.</dd><dt>Waarom</dt><dd>Dan kom je graag terug.</dd><dt>Bron</dt><dd><a href="https://doi.org/10.1111/j.1467-9280.1993.tb00589.x" target="_blank" rel="noopener">Kahneman e.a., 1993</a></dd></dl></article></div></section>
+<section class="bsec" data-vorm><div class="bkop"><h3>Uit het ontwerp</h3></div><div class="blijst"><article class="bw"><p class="bt">Eén ding tegelijk</p><dl><dt>Op het scherm</dt><dd>Eén vraag, één knop die ertoe doet.</dd><dt>Waarom</dt><dd>Minder kiezen, meer trainen.</dd><dt>Bron</dt><dd><a href="https://doi.org/10.1080/17470215208416600" target="_blank" rel="noopener">Hick, 1952</a></dd></dl></article><article class="bw"><p class="bt">Dichtbij en groot</p><dl><dt>Op het scherm</dt><dd>De knoppen zijn groot en staan waar je al kijkt.</dd><dt>Waarom</dt><dd>Je tikt raak zonder erbij na te denken.</dd><dt>Bron</dt><dd><a href="https://doi.org/10.1037/h0055392" target="_blank" rel="noopener">Fitts, 1954</a></dd></dl></article><article class="bw"><p class="bt">De tuin</p><dl><dt>Op het scherm</dt><dd>De tuin groeit als je traint.</dd><dt>Waarom</dt><dd>Je ziet je inzet terug.</dd></dl></article><article class="bw"><p class="bt">Eigen tijd</p><dl><dt>Op het scherm</dt><dd>Je traint zo lang je wilt. Na een kwartier zegt de app dat stoppen mag.</dd><dt>Waarom</dt><dd>Een training past in jouw dag.</dd></dl></article></div></section></div>
+ </div>
+  <footer class="kl" data-vorm><div class="zvoetmerk"><span class="zonata-logo" style="--zonata-logo-b:120px"><img class="zonata-logo__woord" src="merk/logo/zonata-woordmerk-zwart.svg" alt="zonata"><img class="zonata-logo__bloesem" src="merk/beeld/bloesem-roze.png" alt=""></span><span class="zonata-voetnoot" data-z="voetnoot">de sonata van training en kennis</span></div><div class="ztaal" role="group" aria-label="Taal van de pagina"><button type="button" data-taal="nl" lang="nl" aria-pressed="true">Nederlands</button><button type="button" data-taal="en" lang="en" aria-pressed="false">English</button></div></footer>
  </main>
+<script src="taal/nl.js"></script>
+<script src="taal/en.js"></script>
 <script type="module">
-{const wl=[...document.querySelectorAll('#wissel .wl')],st=document.getElementById('stippen');let n=0,tm=0;
- const rust=matchMedia('(prefers-reduced-motion: reduce)').matches;
- const toon=k=>{n=(k+wl.length)%wl.length;wl.forEach((e,i)=>e.classList.toggle('on',i===n));[...st.children].forEach((b,i)=>b.setAttribute('aria-pressed',i===n))};
- const loop=()=>{clearInterval(tm);if(!rust)tm=setInterval(()=>toon(n+1),7000)};
- wl.forEach((e,i)=>{const b=document.createElement('button');b.setAttribute('aria-label','Regel '+(i+1)+': '+e.querySelector('.lb').textContent);b.onclick=()=>{toon(i);loop()};st.append(b)});
- const gl=document.querySelector('.zs .zglas');gl.addEventListener('pointerenter',()=>clearInterval(tm));gl.addEventListener('pointerleave',loop);
- toon(0);loop()}
+/* per bezoek één kop met zijn subtekst; teksten per taal uit taal/*.js */
+{const T=window.ZTEKST,zs=document.getElementById('zs'),nr=Math.floor(Math.random()*T.nl.koppen.length);
+ const zet=code=>{const t=T[code]||T.nl,q=s=>zs.querySelector(s),k=t.koppen[nr];
+  zs.lang=T[code]?code:'nl';
+  const kies=(e,k)=>{const eigen=k in t;e.lang=eigen?zs.lang:'nl';return eigen?t[k]:T.nl[k]};
+  zs.querySelectorAll('[data-z]').forEach(e=>e.textContent=kies(e,e.dataset.z));{const s=zs.querySelector('[data-studies]');s.innerHTML=kies(s,'studies')}
+  q('#wissel .lb').textContent=k[0];q('#wissel .a').textContent=k[1];q('#wissel .b').textContent=k[2];q('.zwhy').textContent=t.subs[nr];
+  zs.querySelectorAll('.zmenu').forEach(m=>m.setAttribute('aria-label',t.menu));q('.ptabs').setAttribute('aria-label',t.proefKies);q('.ztaal').setAttribute('aria-label',t.taalkeuze);
+  zs.querySelectorAll('[data-taal]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.taal===zs.lang))};
+ let code='nl';try{code=localStorage.getItem('ma-taal')||code}catch(e){}
+ zs.querySelectorAll('[data-taal]').forEach(b=>b.onclick=()=>{try{localStorage.setItem('ma-taal',b.dataset.taal)}catch(e){}zet(b.dataset.taal)});
+ zet(code);
+ /* de pagina's achter de links; het logo gaat terug naar het begin */
+ const ga=naar=>{const p=naar==='proef'?'home':naar;
+  zs.querySelectorAll('[data-pagina]').forEach(e=>e.hidden=e.dataset.pagina!==p);
+  zs.querySelectorAll('.zmenu a').forEach(a=>a.dataset.ga===p?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+  (naar==='proef'?document.getElementById('proef'):zs).scrollIntoView({block:'start'})};
+ zs.querySelectorAll('[data-ga]').forEach(e=>{e.style.cursor='pointer';e.style.pointerEvents='auto';e.onclick=()=>ga(e.dataset.ga);e.onkeydown=k=>{if(k.key==='Enter'||k.key===' '){k.preventDefault();ga(e.dataset.ga)}}});
+ zs.querySelectorAll('.zmerk').forEach(m=>{m.tabIndex=0;m.setAttribute('role','link')});
+ const start=zs.querySelector('.zglas .knop2');start.dataset.ga='proef';start.onclick=()=>ga('proef');start.onkeydown=k=>{if(k.key==='Enter')ga('proef')}}
 
 {const vlak=document.getElementById('pvlak');if(vlak){
  const tabs=[...document.querySelectorAll('#proef [role=tab]')];
@@ -1616,9 +1693,7 @@ PL.register(T);
  vlak.addEventListener('keydown',e=>{if(tab!=='rekenen')return;if(/^[0-9]$/.test(e.key))reken.press(e.key);else if(e.key===','||e.key==='.')reken.press(',');else if(e.key==='Backspace')reken.press('wis');else if(e.key==='Enter'&&!e.target.matches('button')){e.preventDefault();reken.press('klaar')}});
  const kn=document.querySelector('#zs .zglas .knop2');if(kn){const ga=()=>document.getElementById('proef').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});kn.addEventListener('click',ga);kn.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();ga()}})}
  teken()}}
-
-try{const {maakBos}=await import('./bos.js');const bos=maakBos(document.getElementById('bos'));
- }catch(e){document.getElementById('bos').classList.add('geen3d');console.warn('bos',e)}
+try{const {maakBos}=await import('./bos.js');const bos=maakBos(document.getElementById('bos'));}catch(e){document.getElementById('bos').classList.add('geen3d');console.warn('bos',e)}
 </script>
 </body>
 </html>
