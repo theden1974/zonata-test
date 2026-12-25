@@ -1,6 +1,8 @@
-/* Zonata · vorm  — versie V7 (25-12-2026)
+/* Zonata · vorm  — versie V9 (25-12-2026)
    Eén bron voor de vorm van de site en de app.
    Bron: ~/leeratelier/05-vorm/vorm.css. De marketingsessie schrijft dit bestand; de site en de app lezen het.
+   V9: ruimte rond de knop in de opening, --v-glas-knop-boven en -onder (site M0.71).
+   V8: --v-paginakop op de telefoon 34 (was 21), gelijk aan breed (site M0.70).
    V7: de keuzelijst is doorzichtig; dimmen in de waas in plaats van een donkere laag (site M0.67).
    V6: de keuzelijst werkt als de knop, zonder lijn (site M0.66); --v-glas-keus, -keus-waas en -keus-lijn zijn vervallen.
    V5: het glas op beeld, --v-glas-… (site M0.64); de rest is niet veranderd.
@@ -33,7 +35,7 @@
   --v-r4:13px;   /* label */
 
   /* V4: de pagina's van de site, elke kop en de tekst eronder; de app gebruikt dit niet */
-  --v-paginakop:21px; --v-paginakop-regel:1.15;
+  --v-paginakop:34px; --v-paginakop-regel:1.15;  /* V8: ook staand zo groot als liggend */
   --v-subtekst:16px;
 
   /* afstand per verwantschap */
@@ -42,6 +44,7 @@
   --v-s3:21px;   /* nieuwe groep */
   --v-s4:55px;
   --v-rand:21px; /* van de rand van het scherm tot de inhoud */
+  --v-glas-knop-boven:34px; --v-glas-knop-onder:55px;  /* V9: ruimte boven en onder de knop in de opening */
   --v-randv:34px;/* boven en onder het vlak */
   --v-blok:55px; /* V3: boven en onder een blok op de pagina; de app gebruikt dit niet */
   --v-werk:0px;  /* V3: het werkvlak van de proef op de site is bij beide tabs minstens zo hoog */
@@ -107,6 +110,7 @@
     --v-paginakop:34px;
     --v-s3:34px;
     --v-rand:34px; --v-randv:55px; --v-blok:89px; --v-werk:495px;
+    --v-glas-knop-boven:55px; --v-glas-knop-onder:89px;  /* V9: ruimte boven en onder de knop in de opening */
     --v-toets:82px; --v-knop:55px;
   }
 }

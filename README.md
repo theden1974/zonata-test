@@ -2,7 +2,7 @@
 
 De testsite van Zonata: https://test.zonata.nl
 
-Hier staat het voorstel voor de pagina van zonata.nl (Merkatelier M0.67, met de vorm in `vorm.css`), om te bekijken op echte toestellen.
+Hier staat het voorstel voor de pagina van zonata.nl (Merkatelier M0.71, met de vorm in `vorm.css`), om te bekijken op echte toestellen.
 De pagina is niet vindbaar voor zoekmachines (`noindex`, `robots.txt`). "Probeer een training" gaat naar het blok "Zo voelt trainen": rekenen en taal om zelf te doen. Onderaan staat dat de app binnenkort in de winkels komt.
 
 - `index.html`: de pagina, met daarin de oefeningen voor rekenen en taal (eigen code uit de app)
