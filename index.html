@@ -46,9 +46,10 @@ html,body{margin:0;background:#f1f0ec}
 .zs .zmerk{display:block}
 .zs .zglas .lb,.zs .wl .lb{color:#ff7a5c}
 .zs .zglas :focus-visible{outline-color:#ff7a5c}
-.zs .zkern{margin-top:var(--v-s3)}
+.zs .zkern{margin-top:0}
+.zs .zglas .zwhy{font-size:var(--v-subtekst)}
 .zs .zglas .lb{font-size:var(--v-r4);letter-spacing:var(--v-label-spatie)}
-.zs .zglas h1,.zs .zglas p.h1{font-size:var(--v-r1);margin-top:var(--v-s1)}
+.zs .zglas h1,.zs .zglas p.h1{font-size:var(--v-paginakop);line-height:var(--v-paginakop-regel);margin-top:var(--v-s1)}
 .zs .wissel{display:grid}
 .zs .wl{grid-area:1/1;opacity:0;visibility:hidden;transition:opacity .9s ease,visibility .9s}
 .zs .wl.on{opacity:1;visibility:visible}
@@ -302,16 +303,16 @@ html,body{margin:0;background:#f1f0ec}
 .zs .ztop .zboven{position:static;pointer-events:auto}
 .zs .zintro{padding:var(--v-blok,55px) var(--v-rand)}
 .zs .zintro .lb,.zs .zblok .lb{margin-bottom:var(--v-s1)}
-.zs .zintro p{font-size:var(--v-r3);line-height:1.45;max-width:30em;margin-top:var(--v-s2);color:rgba(255,255,255,.88)}
+.zs .zintro p{font-size:var(--v-subtekst);line-height:1.45;max-width:30em;margin-top:var(--v-s2);color:rgba(255,255,255,.88)}
 .zs .zh .a,.zs .zh .b{display:block}
 .zs .zh .a{font-weight:300}.zs .zh .b{font-weight:700}
-.zs h1.zh{font-size:var(--v-r1);line-height:1.06;letter-spacing:-.025em}
-.zs h2.zh{font-size:var(--v-r2);line-height:1.12;letter-spacing:-.02em}
+.zs h1.zh{font-size:var(--v-paginakop);line-height:var(--v-paginakop-regel);letter-spacing:-.025em}
+.zs h2.zh{font-size:var(--v-paginakop);line-height:var(--v-paginakop-regel);letter-spacing:-.02em}
 .zs .zblok,.zs .bsec{display:grid;grid-template-columns:var(--v-kolommen);align-items:start;padding:55px 0;border-top:1px solid #dcdbd5;font-family:var(--v-letter)}
 .zs .zblok>div,.zs .bsec>div{padding:0 var(--v-rand);min-width:0}
-.zs .zblok p{font-size:var(--v-r3);line-height:1.5;max-width:30em}
-.zs .bkop h3{font-size:var(--v-r2);font-weight:300;letter-spacing:-.02em;line-height:1.12;margin-top:8px}
-.zs .bkop p{font-size:16px;line-height:1.5;margin-top:13px;color:#5c5b57;max-width:28em}
+.zs .zblok p{font-size:var(--v-subtekst);line-height:1.5;max-width:30em}
+.zs .bkop h3{font-size:var(--v-paginakop);line-height:var(--v-paginakop-regel);font-weight:300;letter-spacing:-.02em;margin-top:8px}
+.zs .bkop p{font-size:var(--v-subtekst);line-height:1.5;margin-top:13px;color:#5c5b57;max-width:28em}
 .zs .bw{padding:21px 0;border-bottom:1px solid #dcdbd5}
 .zs .bw:first-child{padding-top:0}
 .zs .bt{font-size:var(--v-r3);font-weight:600;line-height:1.25;margin-top:6px}
@@ -334,7 +335,6 @@ html,body{margin:0;background:#f1f0ec}
   <div class="zheld" id="bos">
    <header class="zboven" data-vorm><span class="zonata-logo zmerk" data-ga="home"><img class="zonata-logo__woord" src="merk/logo/zonata-woordmerk-licht.svg" alt="zonata"><img class="zonata-logo__bloesem" src="merk/beeld/bloesem-wit.png" alt=""></span><nav class="zmenu" aria-label="Meer over Zonata"><a role="link" tabindex="0" data-ga="over" data-z="over">over zonata</a><a role="link" tabindex="0" data-ga="studies" data-z="waarom">de studies erachter</a></nav></header>
    <div class="zglas" data-vorm>
-    <div class="rij"><span data-z="band">Taal · Rekenen · De wereld</span></div>
     <div class="zkern">
      <div class="wissel" id="wissel">
       <div class="wl on"><span class="lb">Rekenen</span><h1><span class="a">Nog één keer 7&nbsp;×&nbsp;8</span><span class="b">tot het vanzelf gaat.</span></h1></div>
@@ -885,14 +885,14 @@ const T = {
     let revealed = false;
     if (ctx.form === "B"){
       box.innerHTML = `<label class="pl-note" for="sp-in">Typ het meervoud</label><input id="sp-in" class="sp-in" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done"><button type="button" class="pl-btn" id="sp-ok">Klaar</button>`;
-      const inp = document.getElementById("sp-in"); inp.focus();
+      const inp = document.getElementById("sp-in"); inp.focus({preventScroll:true});
       let t0 = 0; inp.addEventListener("input", () => { if (!t0) t0 = performance.now(); }, {once: true});
       const get = () => new Promise(res => { const go = () => { const v = inp.value.trim().toLowerCase(); if (v) res(v); }; document.getElementById("sp-ok").onclick = go; inp.onkeydown = e => { if (e.key === "Enter") go(); }; });
       let v = await get(); typingMs = t0 ? performance.now() - t0 : 0;
       let rounds = 0;
       while (v !== w.mv){ step = true; rounds++; ctx.fb.tried(v); inp.disabled = true;
         if (rounds >= 3){ revealed = true; ctx.fb.step(`Het is "${w.mv}". Typ het maar; het komt straks nog een keer.`); } else await tussenstap(ctx, w);
-        inp.disabled = false; inp.value = ""; inp.focus(); v = await get(); }
+        inp.disabled = false; inp.value = ""; inp.focus({preventScroll:true}); v = await get(); }
       inp.disabled = true;
     } else {
       const opts = ctx.shuffle([w.mv, fout(w)]);
@@ -1064,7 +1064,7 @@ async function stapKof(ctx, v){
   ctx.fb.step(`${want === "ja" ? "Ja, dus de uitgang is -t" : "Nee, dus de uitgang is -d"}. Nu het hele woord.`); await PL.sleep(900);
 }
 let readFn = null, t0 = 0;
-function lees(){ const inp = document.getElementById("ww-in"); inp.value = ""; inp.disabled = false; inp.focus(); return new Promise(res => { readFn = res; }); }
+function lees(){ const inp = document.getElementById("ww-in"); inp.value = ""; inp.disabled = false; inp.focus({preventScroll:true}); return new Promise(res => { readFn = res; }); }
 const box = () => document.getElementById("ww-step");
 const waitOpt = () => new Promise(res => box().querySelectorAll(".ww-opt").forEach(b => { b.onclick = () => res(b.dataset.v); }));
 

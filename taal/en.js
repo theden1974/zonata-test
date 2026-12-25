@@ -1,6 +1,5 @@
 (window.ZTEKST=window.ZTEKST||{}).en={
  "naam": "English",
- "band": "Language · Maths · The world",
  "over": "about zonata",
  "waarom": "the studies behind it",
  "menu": "More about Zonata",

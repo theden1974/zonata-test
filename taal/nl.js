@@ -1,6 +1,5 @@
 (window.ZTEKST=window.ZTEKST||{}).nl={
  "naam": "Nederlands",
- "band": "Taal · Rekenen · De wereld",
  "over": "over zonata",
  "waarom": "de studies erachter",
  "menu": "Meer over Zonata",
