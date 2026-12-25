@@ -1,3 +1,6 @@
+/* Teksten van de site, English. Zelfde sleutels in elk taalbestand (M-39).
+   koppen: [label, regel 1, regel 2]; subs: in dezelfde volgorde. Bron: teksten T0.5, stand Voorzet. */
+/* De studiespagina heeft nog geen Engels: de pagina toont dan de Nederlandse tekst. */
 (window.ZTEKST=window.ZTEKST||{}).en={
  "naam": "English",
  "over": "about zonata",
@@ -42,6 +45,7 @@
  "proefKies": "Choose a session",
  "rekenen": "Maths",
  "taal": "Language",
+ "binnenkort": "Coming soon to Google Play\nand the App Store.",
  "slot": "Maths, language and the world. Just training.",
  "voetnoot": "the sonata of training and knowledge",
  "taalkeuze": "Page language",

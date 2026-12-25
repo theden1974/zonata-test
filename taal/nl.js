@@ -1,3 +1,5 @@
+/* Teksten van de site, Nederlands. Zelfde sleutels in elk taalbestand (M-39).
+   koppen: [label, regel 1, regel 2]; subs: in dezelfde volgorde. Bron: teksten T0.5 (studiespagina: T0.7), stand Voorzet. */
 (window.ZTEKST=window.ZTEKST||{}).nl={
  "naam": "Nederlands",
  "over": "over zonata",
@@ -42,6 +44,7 @@
  "proefKies": "Kies een training",
  "rekenen": "Rekenen",
  "taal": "Taal",
+ "binnenkort": "Binnenkort in Google Play\nen de App Store.",
  "slot": "Rekenen, taal en de wereld. Gewoon trainen.",
  "voetnoot": "de sonata van training en kennis",
  "taalkeuze": "Taal van de pagina",

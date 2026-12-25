@@ -1,45 +1,106 @@
-/* Zonata · vorm */
+/* Zonata · vorm  — versie V7 (25-12-2026)
+   Eén bron voor de vorm van de site en de app.
+   Bron: ~/leeratelier/05-vorm/vorm.css. De marketingsessie schrijft dit bestand; de site en de app lezen het.
+   V7: de keuzelijst is doorzichtig; dimmen in de waas in plaats van een donkere laag (site M0.67).
+   V6: de keuzelijst werkt als de knop, zonder lijn (site M0.66); --v-glas-keus, -keus-waas en -keus-lijn zijn vervallen.
+   V5: het glas op beeld, --v-glas-… (site M0.64); de rest is niet veranderd.
+   V4: rollen voor de pagina's van de site: --v-paginakop en --v-subtekst (site M0.54); de rollen van de oefening zijn niet veranderd.
+   V3: --v-blok, de lucht van een blok op de pagina (site M0.45); V1 en V2 niet veranderd.
+   V1 en V2 overgenomen uit de proef op de site (10-marketing/website/test/index.html, M0.43 en M0.44, blok .zs).
+
+   Gebruik
+   - Het element dat de breedte bepaalt, krijgt  data-vorm-vlak  (de site: .zs; de app: <html>).
+   - Het element waaronder de vorm geldt, krijgt  data-vorm  (de site: .zproef; de app: <html> en <body>).
+     De maten per formaat gelden alleen binnen een element met data-vorm-vlak.
+   - Daaronder gebruik je alleen deze waarden: var(--v-…). Een maat of afstand die hier niet staat, hoort niet in de vorm.
+
+   Twee principes: maat volgt rol, afstand volgt verwantschap. Elke stap is ongeveer 1,618 keer de vorige.
+   Niet in dit bestand: de basiskleur van de avatar, de wereld, de tuin, de avatars (app);
+   het accent en de kleuren van de merkkit (nog open bij de eigenaar). */
+
 @font-face{font-family:"Zonata Geist";src:url(fonts/geist.woff2) format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
+
 [data-vorm-vlak]{container-type:inline-size}
+
+/* Telefoon (tot 720 breed). */
 [data-vorm]{
   --v-letter:"Zonata Geist",system-ui,sans-serif;
-  --v-r1:34px;
-  --v-r2:21px;
-  --v-r3:16px;
-  --v-r4:13px;
+
+  /* maat per rol */
+  --v-r1:34px;   /* de oefening: som, zin, invoer */
+  --v-r2:21px;   /* bediening: cijfers, kop van de uitleg */
+  --v-r3:16px;   /* hulp: vraagregel, tussenstap, knoppen */
+  --v-r4:13px;   /* label */
+
+  /* V4: de pagina's van de site, elke kop en de tekst eronder; de app gebruikt dit niet */
   --v-paginakop:21px; --v-paginakop-regel:1.15;
   --v-subtekst:16px;
-  --v-s1:13px;
-  --v-s2:21px;
-  --v-s3:21px;
+
+  /* afstand per verwantschap */
+  --v-s1:13px;   /* hoort bij elkaar */
+  --v-s2:21px;   /* binnen een vlak */
+  --v-s3:21px;   /* nieuwe groep */
   --v-s4:55px;
-  --v-rand:21px;
-  --v-randv:34px;
-  --v-blok:55px;
-  --v-werk:0px;
-  --v-toets:56px;
-  --v-knop:48px;
+  --v-rand:21px; /* van de rand van het scherm tot de inhoud */
+  --v-randv:34px;/* boven en onder het vlak */
+  --v-blok:55px; /* V3: boven en onder een blok op de pagina; de app gebruikt dit niet */
+  --v-werk:0px;  /* V3: het werkvlak van de proef op de site is bij beide tabs minstens zo hoog */
+
+  /* bediening */
+  --v-toets:56px;/* hoogte van een cijfertoets */
+  --v-knop:48px; /* hoogte van een knop */
   --v-lijndikte:1px;
-  --v-ronding:0;
+  --v-ronding:0;     /* 0 = rechte hoeken; 1 = de ronding van de app */
+
+  /* V5: glas op beeld (M0.64). Drie dingen, elk met een eigen werking op wat erachter ligt.
+     Vlak: dempt en vervaagt, en begint als verloop, niet met een lijn.
+     Knop: haalt juist op wat erachter ligt, geen rand; het licht volgt de aanwijzer.
+     Keuzelijst: hetzelfde glas als de knop, met dezelfde werking. De app gebruikt dit nog niet. */
+  --v-glas-tint:rgba(17,19,21,.27);
+  --v-glas-tint-onder:rgba(17,19,21,.2);
+  --v-glas-waas:blur(6px) saturate(1.35) brightness(.94);
+  --v-glas-aanloop:110px;  /* zo ver boven het vlak begint het verloop */
+  --v-glas-inkt:#fff;
+  --v-glas-label:#ffd3c6;
+  --v-glas-tekstschaduw:0 1px 2px rgba(0,0,0,.55),0 0 13px rgba(0,0,0,.35);
+  --v-glas-knop:rgba(255,255,255,.14);
+  --v-glas-knop-zweef:rgba(255,255,255,.18);
+  --v-glas-knop-waas:blur(1px) saturate(1.9) brightness(1.14);
+  --v-glas-knop-schaduw:0 8px 22px rgba(0,0,0,.28);
+  --v-glas-knop-tekstschaduw:0 1px 2px rgba(0,0,0,.75),0 0 10px rgba(0,0,0,.45);
+  --v-glas-licht:rgba(255,236,205,.62);
+  --v-glas-grond:rgba(255,255,255,.05);  /* onder de keuzelijst: zij ligt op open beeld, de knop op het vlak */
+  --v-glas-grond-waas:blur(5px) saturate(1.8) brightness(.72);  /* dimt wat erachter ligt, zonder het te bedekken */
+  --v-glas-gekozen:rgba(255,255,255,.16);
+
+  /* vlakken en inkt */
   --v-vlak:#fff;
-  --v-hulp:#f1f0ec;
-  --v-uitleg:#5c5b57;
+  --v-hulp:#f1f0ec;      /* tussenstap */
+  --v-uitleg:#5c5b57;    /* uitleg, in het negatief */
   --v-op-uitleg:#fff;
   --v-inkt:#111;
-  --v-grijs:#5c5b57;
+  --v-grijs:#5c5b57;     /* vraagregel, label */
   --v-lijn:#d5d3cc;
-  --v-r1-dikte:600; --v-r1-spatie:-.02em; --v-r1-regel:1.1;
-  --v-zin-dikte:500; --v-zin-spatie:-.01em; --v-zin-regel:1.6;
-  --v-kop-dikte:300; --v-kop-spatie:-.02em; --v-kop-regel:1.15;
+
+  /* letterbeeld per rol (V2, overgenomen uit de proef op de site, M0.44): dikte, letterafstand, regelhoogte */
+  --v-r1-dikte:600; --v-r1-spatie:-.02em; --v-r1-regel:1.1;    /* de oefening */
+  --v-zin-dikte:500; --v-zin-spatie:-.01em; --v-zin-regel:1.6; /* een zin om in te tikken */
+  --v-kop-dikte:300; --v-kop-spatie:-.02em; --v-kop-regel:1.15;/* de eerste regel van de uitleg */
   --v-toets-dikte:500;
   --v-knop-dikte:500; --v-hulpknop-dikte:400; --v-klaar-dikte:600;
-  --v-r3-regel:1.35;
+  --v-r3-regel:1.35;                                           /* hulp */
   --v-label-dikte:600; --v-label-spatie:.1em;
+
+  /* verdeling (V2): werk naast bediening vanaf 721 breed; hoe breed een tekst hooguit loopt */
   --v-kolommen:1.618fr 1fr;
   --v-lees:576px; --v-hint:34em;
+
+  /* beweging */
   --v-tempo:.34s;
   --v-curve:cubic-bezier(.2,.7,.2,1);
 }
+
+/* Groter dan 720 breed (iPad, desktop). */
 @container (min-width:721px){
   [data-vorm]{
     --v-r1:55px; --v-r2:34px; --v-r3:21px; --v-r4:13px;
