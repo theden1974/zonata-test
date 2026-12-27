@@ -1,6 +1,6 @@
 # zonata-test
 
-De testsite van Zonata: https://test.zonata.nl
+De acceptatieomgeving van Zonata: https://test.zonata.nl. Wat hier is goedgekeurd, gaat naar https://zonata.nl (`theden1974/zonata-site`).
 
 Hier staat het voorstel voor de pagina van zonata.nl (Merkatelier M0.74, met de vorm in `vorm.css`), om te bekijken op echte toestellen.
 De pagina is niet vindbaar voor zoekmachines (`noindex`, `robots.txt`). "Probeer een training" gaat naar het blok "Zo voelt trainen": rekenen en taal om zelf te doen. Onderaan staat dat de app binnenkort in de winkels komt.
