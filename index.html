@@ -564,12 +564,12 @@ const STONES = [
   }
 }
 async function helpMaak10(ctx, a){
-  frames([{n: a, cls: "v"}]); ctx.fb.step(`Kijk naar de tienstrook: ${a} vakjes zijn vol. Hoeveel zijn er leeg?`);
+  frames([{n: a, cls: "v"}]); ctx.fb.step(`Kijk naar de tienstrook: ${a === 1 ? "1 vakje is" : a + " vakjes zijn"} vol. Hoeveel zijn er leeg?`);
   while ((await read("? lege vakjes")) !== 10 - a) ctx.fb.step("Tel de lege vakjes één voor één.");
   ctx.fb.step(`Ja, ${10 - a} leeg. Dus ${a} + ${10 - a} = 10. Nu de som zelf.`);
 }
 async function helpSplits(ctx, n, a){
-  frames([{n: a, cls: "v"}, {n: n - a, cls: "l"}]); ctx.fb.step(`Er zijn ${n} stippen. ${a} zijn zwart. Hoeveel hebben een rode rand?`);
+  frames([{n: a, cls: "v"}, {n: n - a, cls: "l"}]); ctx.fb.step(`Er zijn ${n} stippen. ${a} ${a === 1 ? "is" : "zijn"} zwart. Hoeveel hebben een rode rand?`);
   while ((await read("? stippen met een rode rand")) !== n - a) ctx.fb.step("Tel alleen de stippen met een rode rand.");
   ctx.fb.step(`Ja. ${n} is ${a} en ${n - a}. Nu de som zelf.`);
 }
@@ -615,7 +615,7 @@ async function stepsTafel(ctx, it){
     await solve(ctx, `${cur} + ${t} = ?`, cur + t, async () => ctx.fb.step(`Nog één sprong van ${t} erbij.`));
     cur += t; ctx.fb.clear();
   }
-  if (it.type === "d") ctx.fb.step(`${n} sprongen van ${t} is ${it.a}. Dus ${it.a} : ${t} = ${n}.`);
+  if (it.type === "d") ctx.fb.step(`${n} ${n === 1 ? "sprong" : "sprongen"} van ${t} is ${it.a}. Dus ${it.a} : ${t} = ${n}.`);
   clearModel(); trail([]);
 }
 
@@ -859,11 +859,12 @@ async function tussenstap(ctx, w){
   }
   if (w.k === "uitz"){
     await deelvraag(ctx, box, `Zeg hardop: "één ${w.ev}, twee ...". Klinkt de klinker in het meervoud lang of kort?`, [["lang", "Lang"], ["kort", "Kort"]], "lang", `Zeg het nog eens: "twee ..." met een lange klank.`);
-    ctx.fb.step(`"${w.ev}" is een rare: in het meervoud wordt de klank lang. Lang aan het eind van een stukje: één letter. Schrijf het nu zelf.`); return;
+    const van = w.ev.match(/[aeiou]/)[0], naar = w.mv.match(/[aeiou]/)[0];
+    ctx.fb.step(`"${w.ev}" is een rare: in het meervoud wordt de klank lang. ${van === naar ? "" : `Het is ook een andere klank: de ${van} wordt een ${naar}. `}Lang aan het eind van een stukje: één letter. Schrijf het nu zelf.`); return;
   }
   // lang of kort: luisteren, dan de regel
   if (ctx.canSay) ctx.say(w.ev, "woord-" + PL.slug(w.ev));
-  await deelvraag(ctx, box, `Luister naar "${w.ev}". Hoor je een lange of een korte ${w.l}?`, [["lang", "Lang"], ["kort", "Kort"]], w.k, `Luister nog eens naar "${w.ev}". Tik op Lees voor als je het wilt horen.`);
+  await deelvraag(ctx, box, ctx.canSay ? `Luister naar "${w.ev}". Hoor je een lange of een korte ${w.l}?` : `Zeg "${w.ev}" hardop. Hoor je een lange of een korte ${w.l}?`, [["lang", "Lang"], ["kort", "Kort"]], w.k, ctx.canSay ? `Luister nog eens naar "${w.ev}". Tik op Lees voor als je het wilt horen.` : `Zeg het nog eens hardop: "${w.ev}".`);
   ctx.fb.step(w.k === "lang" ? `Een lange ${w.l}. In het meervoud eindigt het eerste stukje op de ${w.l}; dan blijft hij lang met één ${w.l}. Schrijf het nu zelf.` : `Een korte ${w.l}. Om hem kort te houden schrijf je de medeklinker erna twee keer. Schrijf het nu zelf.`);
 }
 
@@ -971,7 +972,7 @@ function stam(inf){
   if (/z$/.test(s)) s = s.slice(0, -1) + "s";                                              // reizen → reis
   return pre + s;
 }
-const laatste = inf => inf.slice(0, -2).slice(-1);                      // letter vóór -en: bepaalt 't kofschip (leven → v → d)
+const laatste = inf => inf.slice(0, -2).endsWith("ch") ? "ch" : inf.slice(0, -2).slice(-1);                      // letter vóór -en: bepaalt 't kofschip (leven → v → d)
 const isKof = inf => KOFSCHIP.includes(laatste(inf));
 const prefix = inf => PREFIXED.has(inf);
 function vormen(inf){
@@ -987,7 +988,7 @@ function bijv(v){ // bijvoeglijk gebruikt: de gekookte aardappel, het gebakken b
   if (/[^aeiou][aeiou][dt]$/.test(vd) && !/(aa|ee|oo|uu|ie|oe|eu|ui|ij|ei|au|ou)[dt]$/.test(vd)) return vd + vd.slice(-1) + "e";   // gered → geredde, gezet → gezette
   return vd + "e";                                                                                           // gekookt → gekookte, geleefd → geleefde
 }
-const SUBJ = [["ik","1"],["jij","2"],["hij","3"],["zij","3"],["het kind","3"],["de juf","3"],["mijn opa","3"],["wij","p"],["jullie","p"],["de kinderen","p"]];
+const SUBJ = [["ik","1"],["jij","2"],["hij","3"],["het kind","3"],["de juf","3"],["mijn opa","3"],["wij","p"],["jullie","p"],["de kinderen","p"]];
 /* per werkwoord: het stukje zin en het hulpwerkwoord (h = hebben, z = zijn) dat bij precies dát stukje hoort.
    Met een richting of eindpunt (naar school, naar huis) gaat een beweging met "zijn": ik ben naar school gefietst.
    Elke regel is met de hand nagekeken; tests/generatoren.js houdt de hele lijst tegen een waarheidstabel. */
@@ -1199,7 +1200,7 @@ const HOE = ["snel","rustig","voorzichtig","blij"];
 const PVNW = [["ik","1"],["jij","2"],["hij","3"],["zij","3"],["wij","p"],["jullie","p"]];      // persoonlijk voornaamwoord
 const BVNW = ["mijn","jouw","zijn","haar","onze"];                                         // bezittelijk
 const AVNW = ["deze","die","dit","dat"];                                                   // aanwijzend
-const VGW_BIJ = ["omdat","terwijl","als","nadat","hoewel"];                                 // onderschikkend: bijzin
+const VGW_BIJ = ["omdat","terwijl","als","hoewel"];                                 // onderschikkend: bijzin
 const VGW_NEV = ["want","maar","en"];                                                      // nevenschikkend
 const TW = [["twee","b"],["drie","b"],["vier","b"],["tien","b"],["veel","o"],["weinig","o"],["enkele","o"],["alle","o"]];
 
@@ -1237,6 +1238,7 @@ function sentence(opts){
   const S = np("O", DIER_OK.includes(v[0]) ? PERS : MENS, {subject: true, pron: opts.pron, kind: opts.skind});
   const parts = [];
   const bw = opts.bwb === false ? [] : bwb(opts.bwbKind, tense);
+  if (["wachten", "slapen"].includes(v[0])) bw.forEach(t => { if (t.w === "snel") t.w = "rustig"; });
   const front = opts.front != null ? opts.front : (bw.length && bw[0].d === "BWB" && bw[0].s !== "bn" && Math.random() < .35);
   // jij achter de persoonsvorm: geen t (vandaag pak jij)
   const pv = front && bw.length && S.pers === "2" && tense === "tt" ? v[7] : pvForm(v, S.num, tense, S.pers);
@@ -1259,7 +1261,7 @@ function sentence(opts){
 function render(toks){ return toks.map((t, i) => i === 0 ? cap(t.w) : t.w).join(" ") + "."; }
 function withBijzin(){
   const hz = sentence({vsoort: "i", bwb: false, front: false, pron: false});
-  const bz = sentence({bwb: false, front: false, pron: false});
+  const bz = sentence({bwb: false, front: false, pron: false, tense: hz.tense});
   // bijzin: voegwoord + onderwerp + (voorwerpen) + werkwoord(en) achteraan
   const vw = tok(pick(VGW_BIJ), "vw", null);
   const bzToks = [vw, ...bz.S.toks];
@@ -1309,11 +1311,11 @@ function gezegde(sub){
   const tense = pick(["tt", "tt", "vt"]);
   const lw = (n, role) => tokx(n, "zn", role);
   if (sub === "nwg"){
-    const ding = Math.random() < .3, beroep = !ding && Math.random() < .2;
+    const ding = Math.random() < .3, beroep = false;
     const S = ding ? np("O", DING, {subject: true, kind: pick(["lw", "lw", "bez", "aanw"])}) : np("O", beroep ? MENS : PERS, {subject: true, pron: true, kind: beroep ? pick(["lw", "bez"]) : undefined});
     if (beroep && S.num === "pl") return gezegde(sub);   // wij worden bakker: liever niet
     const kw = beroep ? pick(["worden", "zijn"]) : pick(KOPPEL);
-    const head = S.head; const nd = beroep ? pick(ND_BEROEP) : ding ? pick(ND_DING.concat(ETEN.includes(head) ? ND_ETEN : [])) : pick(ND_PERS);
+    const head = S.head; const nd = beroep ? pick(ND_BEROEP) : ding ? pick(ETEN.includes(head) ? ND_DING.filter(x => x !== "nieuw").concat(ND_ETEN) : ND_DING) : pick(ND_PERS);
     const toks = [...S.toks, tok(vorm(kw, S, tense), "ww", "PV"), tokx(nd, beroep ? "zn" : "bn", "ND")];
     return {toks, sub, type: "nwg", kw, nd, ow: S.toks.map(t => t.w).join(" "), beroep, tense};
   }
@@ -1501,7 +1503,7 @@ function waarom(item){
     if (item.want === "lw"){ const n = toks.slice(item.idx + 1).find(x => x.s === "zn"); const nw = n ? lc(n.w) : ""; const pl = ZN.some(z => z[2] === nw);
       return w === "een" ? `'Een' hoort bij '${nw}': het maakt niet uit welke ${nw}.` : `'${cap(w)}' hoort bij '${nw}'${pl ? ": dat is meervoud, en een meervoud krijgt altijd 'de'" : `: ${w} ${nw}`}.`; }
     if (item.want === "bn"){ const n = toks.slice(item.idx + 1).find(x => x.s === "zn"); const nw = n ? lc(n.w) : "";
-      const zonderE = !/e$/.test(w); return `'${w}' zegt hoe ${nw ? "de " + nw : "het"} is.${zonderE ? ` Bij een het-woord met 'een' komt er geen e achter: een ${w} ${nw}.` : nw ? ` Het staat vóór '${nw}', daarom staat er een e achter.` : ""}`; }
+      const zonderE = !/e$/.test(w); return `'${w}' zegt hoe ${nw ? (ZN.find(z => z[1] === nw) || ["de"])[0] + " " + nw : "het"} ${ZN.some(z => z[2] === nw) ? "zijn" : "is"}.${zonderE ? ` Bij een het-woord met 'een' komt er geen e achter: een ${w} ${nw}.` : nw ? ` Het staat vóór '${nw}', daarom staat er een e achter.` : ""}`; }
     if (item.want === "ww"){ const at = andereTijd(w); return `'${w}' zegt wat er gebeurt.${at ? ` In een andere tijd wordt het '${at}'.` : ""}`; }
     if (item.want === "vz"){ const rest = toks.slice(item.idx + 1, item.idx + 3).map(x => x.w).join(" "); return `'${w}' zegt waar: ${w} ${rest}.`; }
     if (item.want === "vw") return VGW_BIJ.includes(w) ? `'${w}' plakt twee stukken zin aan elkaar. Daarna komt een bijzin, met het werkwoord achteraan.` : `'${w}' plakt twee hele zinnen aan elkaar.`;
