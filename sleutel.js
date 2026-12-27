@@ -793,7 +793,10 @@ void main(){
   }
 
   const kijk = { x: 0, y: 0, tx: 0, ty: 0 };
-  host.addEventListener('pointermove', e => { const r = host.getBoundingClientRect(); kijk.tx = (e.clientX - r.left) / r.width - 0.5; kijk.ty = (e.clientY - r.top) / r.height - 0.5; });
+  const volg = e => { const r = host.getBoundingClientRect(); kijk.tx = (e.clientX - r.left) / r.width - 0.5; kijk.ty = (e.clientY - r.top) / r.height - 0.5; };
+  host.addEventListener('pointermove', volg);
+  // tweede hoek: van rechts van het pad, iets hoger, schuin terug de laan in
+  let hoek = 0;
 
   function teken(vast) {
     maat(); if (!T) return;
@@ -826,11 +829,11 @@ void main(){
     } else cam.clearViewOffset();
     cam.updateProjectionMatrix();
     kijk.x += (kijk.tx - kijk.x) * 0.04; kijk.y += (kijk.ty - kijk.y) * 0.04;
-    const zw = rustig ? 0 : 1, ox = breed ? -2.6 : 0;
+    const zw = rustig ? 0 : 1, H1 = hoek === 1, ox = H1 ? (breed ? 5.4 : 3.2) : breed ? -2.6 : 0;
     // een heel trage rit: een paar stappen het pad op en terug
     const rit = zw * (0.5 - 0.5 * Math.cos(t * 0.085)) * 1.5;
-    cam.position.set(ox + Math.sin(t * 0.11) * 0.25 * zw + kijk.x * 0.6, 1.75 + Math.sin(t * 0.17) * 0.06 * zw, 6.5 - rit);
-    cam.lookAt(ox + 1.2 + kijk.x * 1.4, (breed ? 4.6 : 1.75 + horY) - kijk.y * 1.0, -16); cam.updateMatrixWorld(); lucht.position.copy(cam.position);
+    cam.position.set(ox + Math.sin(t * 0.11) * 0.25 * zw + kijk.x * 0.6, (H1 ? 2.9 : 1.75) + Math.sin(t * 0.17) * 0.06 * zw, 6.5 - rit);
+    cam.lookAt((H1 ? -5.5 : ox + 1.2) + kijk.x * 1.4, (breed ? 4.6 : 1.75 + horY) - kijk.y * 1.0, -16); cam.updateMatrixWorld(); lucht.position.copy(cam.position);
 
     renderer.setRenderTarget(T.beeld); renderer.render(scene, cam);
     const su = straalM.uniforms; su.uBeeld.value = T.beeld.texture; su.uInvP.value.copy(cam.projectionMatrixInverse); su.uCamW.value.copy(cam.matrixWorld); su.uOog.value.copy(cam.position);
@@ -845,7 +848,7 @@ void main(){
 
   let t0 = performance.now(), aan = false, zicht = true, bezig = 0;
   let doel = 0, klok = 0, spring = false, volgKlok = !opties.moment, klokNu = 0;
-  const glas = host.querySelector('.zglas');
+  let glas = host.querySelector('.zglas');
   const vanUur = h => { const d = new Date(); d.setHours(Math.floor(h), Math.round(h % 1 * 60), 0, 0); return momentVan(d); };
   function tik(cx, cy) {
     const r = cv.getBoundingClientRect(), v = V3((cx - r.left) / r.width * 2 - 1, -((cy - r.top) / r.height) * 2 + 1, 0.5).unproject(cam);
@@ -868,12 +871,19 @@ void main(){
   }
   function lus() { bezig = 0; if (!aan || !zicht || document.hidden) return; teken(); bezig = requestAnimationFrame(lus); }
   function ga() { if (!bezig && aan && zicht && !document.hidden) bezig = requestAnimationFrame(lus); }
-  new ResizeObserver(() => { if (aan) { teken(); ga(); } }).observe(host);
-  new IntersectionObserver(es => { zicht = es[0].isIntersecting; ga(); }).observe(host);
+  const maatKijk = new ResizeObserver(() => { if (aan) { teken(); ga(); } }), zichtKijk = new IntersectionObserver(es => { zicht = es[es.length - 1].isIntersecting; ga(); });
+  maatKijk.observe(host); zichtKijk.observe(host);
+  // dezelfde wereld in een ander vlak, desgewenst vanuit een andere hoek
+  function naar(vlak, h = 0) {
+    hoek = h; if (vlak === host) return;
+    maatKijk.unobserve(host); zichtKijk.unobserve(host); host.removeEventListener('pointermove', volg);
+    host = vlak; host.prepend(cv); glas = host.querySelector('.zglas'); zicht = true;
+    host.addEventListener('pointermove', volg); maatKijk.observe(host); zichtKijk.observe(host); ga();
+  }
   document.addEventListener('visibilitychange', ga);
   moment(opties.moment || momentVan());
   return {
-    moment(n) { volgKlok = false; moment(n); if (aan) { teken(); ga(); } },
+    naar, moment(n) { volgKlok = false; moment(n); if (aan) { teken(); ga(); } },
     uur(h) { volgKlok = false; moment(vanUur(h)); }, tik, opnieuw, plant(n = VANZELF) { for (let i = 0; i < n; i++) plant(i, -GROEI - 1); },
     vooruit(sec) { t0 -= sec * 1000; if (sec > 30) spring = true; ga(); }, get dag() { return { moment: naam, uur: M.uur, nacht: naam === 'nacht' ? 1 : 0 }; },
     get groei() { return groeiers.map(b => [b.t, b.g.scale.x, b.x, b.z]); }, get aantal() { return U.uN.value; }, get kleur() { return U.uCover.value; },
