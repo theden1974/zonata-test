@@ -31,11 +31,13 @@ html,body{margin:0;background:#f1f0ec}
 /* opening: de wereld en het glas */
 .zs .zheld{position:relative;height:clamp(600px,84vh,840px);background:#8f969a;overflow:hidden}
 .zs .zheld.geen3d{background:linear-gradient(180deg,#9aa39f,#c9d3bf)}
-.zs .zheld::before{content:"";position:absolute;inset:0;background:radial-gradient(70% 60% at 72% 8%,rgba(255,255,255,.42),transparent 70%);pointer-events:none}
+.zs .zheld.geen3d::before{content:"";position:absolute;inset:0;background:radial-gradient(70% 60% at 72% 8%,rgba(255,255,255,.42),transparent 70%);pointer-events:none}
 .zs .zheld canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:pointer;touch-action:manipulation}
-.zs .zglas{position:absolute;z-index:2;left:0;right:0;bottom:0;display:flex;flex-direction:column;padding:var(--v-rand);font-family:var(--v-letter);color:var(--v-glas-inkt);text-shadow:var(--v-glas-tekstschaduw);}
+.zs .zglas{position:absolute;z-index:2;left:0;right:0;bottom:0;display:flex;flex-direction:column;padding:var(--v-rand) var(--v-rand) var(--v-glas-knop-onder);font-family:var(--v-letter);color:var(--v-glas-inkt);text-shadow:var(--v-glas-tekstschaduw);}
 /* het glas begint niet bij een lijn: tint en waas lopen van niets naar vol */
 .zs .zglas::before{content:"";position:absolute;z-index:-1;left:0;right:0;top:calc(-1 * var(--v-glas-aanloop));bottom:0;pointer-events:none;background:linear-gradient(180deg,transparent,var(--v-glas-tint) 150px,var(--v-glas-tint-onder));-webkit-backdrop-filter:var(--v-glas-waas);backdrop-filter:var(--v-glas-waas);-webkit-mask-image:linear-gradient(180deg,transparent,rgba(0,0,0,.5) 80px,#000 160px);mask-image:linear-gradient(180deg,transparent,rgba(0,0,0,.5) 80px,#000 160px)}
+/* breed: het glas ligt alleen achter de tekst en loopt opzij uit; rechts blijft het bos scherp (M-68) */
+@container (min-width:721px){.zs .zglas::before{right:auto;width:min(100%,calc(var(--v-glas-breed) + var(--v-glas-uitloop)));-webkit-mask-image:linear-gradient(90deg,#000 var(--v-glas-breed),transparent),linear-gradient(180deg,transparent,rgba(0,0,0,.5) 80px,#000 160px);mask-image:linear-gradient(90deg,#000 var(--v-glas-breed),transparent),linear-gradient(180deg,transparent,rgba(0,0,0,.5) 80px,#000 160px);-webkit-mask-composite:source-in;mask-composite:intersect}}
 /* boven: een zachte waas, met het merk en de weg rechts */
 .zs .zheld::after{content:"";position:absolute;z-index:1;left:0;right:0;top:0;height:178px;background:linear-gradient(180deg,rgba(17,19,21,.66),rgba(17,19,21,.48) 50%,transparent);pointer-events:none}
 .zs .zboven{position:absolute;z-index:3;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;gap:var(--v-s2);pointer-events:none;padding:var(--v-rand) var(--v-rand) 0;font-family:var(--v-letter);font-size:var(--v-r3);font-weight:600;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.55),0 0 13px rgba(0,0,0,.45)}
@@ -45,7 +47,6 @@ html,body{margin:0;background:#f1f0ec}
 .zs .zmenu a{display:flex;align-items:center;min-height:44px;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px;white-space:nowrap;transition:opacity .25s}
 .zs .zmenu a:hover{opacity:.7}
 .zs .zboven :focus-visible{outline:2px solid #ff7a5c;outline-offset:3px}
-.zs .zglas .rij{display:flex;justify-content:space-between;align-items:center;gap:var(--v-s2);font-size:var(--v-r4);font-weight:var(--v-label-dikte)}
 .zs .zmerk{display:block}
 .zs .zglas .lb,.zs .wl .lb{color:var(--v-glas-label)}
 .zs .zglas :focus-visible{outline-color:#ff7a5c}
@@ -61,7 +62,6 @@ html,body{margin:0;background:#f1f0ec}
 .zs h1 .a,.zs p.h1 .a{font-weight:300}
 .zs h1 .b,.zs p.h1 .b{font-weight:700}
 .zs .zwhy{font-size:var(--v-r3);line-height:1.45;color:rgba(255,255,255,.88);max-width:30em;margin-top:var(--v-s2)}
-.zs .stippen,.zs .opn{display:none!important}
 
 /* knoppen */
 .zs .knop2{text-shadow:none;display:flex;justify-content:space-between;align-items:center;min-height:var(--v-knop);padding:0 var(--v-s2);background:#fff;color:#111;font-weight:600;font-size:var(--v-r3);border-radius:0;margin-top:var(--v-s3);align-self:flex-start;gap:var(--v-s3);cursor:pointer;transition:background-color .25s,color .25s}
@@ -70,11 +70,9 @@ html,body{margin:0;background:#f1f0ec}
 @media (hover:hover){.zs .knop2:hover{background:var(--steun);color:var(--op-steun)}
  .zs .knop2.donker:hover{background:color-mix(in srgb,var(--steun) 82%,var(--op-steun))}}
 /* de knop in de opening is een lens: het vlak dempt wat erachter ligt, de knop haalt het juist op, en het licht volgt de aanwijzer */
-.zs .zglas .knop2{position:relative;isolation:isolate;overflow:hidden;color:var(--v-glas-inkt);background:var(--v-glas-knop);-webkit-backdrop-filter:var(--v-glas-knop-waas);backdrop-filter:var(--v-glas-knop-waas);border:0;box-shadow:var(--v-glas-knop-schaduw);text-shadow:var(--v-glas-knop-tekstschaduw);transition:background-color .3s}
+.zs .zglas .knop2{position:relative;isolation:isolate;margin-top:var(--v-glas-knop-boven);overflow:hidden;color:var(--v-glas-inkt);background:var(--v-glas-knop);-webkit-backdrop-filter:var(--v-glas-knop-waas);backdrop-filter:var(--v-glas-knop-waas);border:0;box-shadow:var(--v-glas-knop-schaduw);text-shadow:var(--v-glas-knop-tekstschaduw);transition:background-color .3s}
 .zs .zglas .knop2::after{content:"";position:absolute;z-index:-1;inset:0;pointer-events:none;background:radial-gradient(90px circle at var(--mx,30%) var(--my,0%),var(--v-glas-licht),transparent 70%);opacity:.35;transition:opacity .3s}
 .zs .zglas .knop2:hover{background:var(--v-glas-knop-zweef);color:var(--v-glas-inkt)}
-.zs .zglas{padding-bottom:var(--v-glas-knop-onder)}
-.zs .zglas .knop2{margin-top:var(--v-glas-knop-boven)}
 .zs .zglas .knop2:hover::after,.zs .zglas .knop2:focus-visible::after,.zs .zglas .knop2:active::after{opacity:1}
 .zs .uit :focus-visible{outline-color:var(--acc-op-steun)}
 
@@ -98,12 +96,11 @@ html,body{margin:0;background:#f1f0ec}
  .zs .zheld{display:flex;flex-direction:column;justify-content:flex-end;height:auto;aspect-ratio:9/16;min-height:min-content}
  .zs .zglas{position:relative;margin-top:89px}
  .zs .zglas .knop2{align-self:stretch}
- .zs .zboven .zonata-logo{--zonata-logo-b:89px}
+ .zs .zboven .zonata-logo{--zonata-logo-b:89px;flex:none}
  .zs .zmenu{gap:var(--v-s2);margin-left:auto}
  .zs .zmenu .lang{display:none}
  .zs .zmenu .kort{display:inline}
  .zs .zboven{gap:var(--v-s1)}
- .zs .zboven .zonata-logo{flex:none}
  .zs .zwat{grid-template-columns:1fr}
  .zs .kl{grid-template-columns:1fr}
  .zs .kl .voetnav{padding-left:var(--v-rand)}}

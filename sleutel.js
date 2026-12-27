@@ -3,21 +3,22 @@
 // lucht (wolken, verte), film (scherptediepte, gloed, kleur per dagdeel, korrel) en beweging (windvlagen, stofjes, trage camera).
 // Alles is eigen code op three.js (MIT). Geen beelden of code van buiten.
 import * as THREE from './lib/three.min.js';
+import { momentVan } from './zon.js';
 
 export const MOMENTEN = {
   // zon: richting (naar de zon toe), kleur x sterkte; hemel: licht van boven; kaats: licht van de grond; kleuren lineair
   ochtend: { uur: 8, zon: [-0.62, 0.36, -0.70], zonK: [3.5, 2.5, 1.55], hemel: [0.22, 0.32, 0.50], kaats: [0.13, 0.10, 0.05],
     laag: [0.93, 0.62, 0.45], hoog: [0.20, 0.33, 0.62], wolk: [1.25, 0.86, 0.66], nevel: [0.42, 0.39, 0.38], dicht: 0.017, straal: 1.7, ster: 0,
-    belicht: 1.02, lift: [0.010, 0.008, 0.016], maal: [1.04, 0.99, 0.96], vol: 1.02, gloed: 0.55 },
+    belicht: 1.02, lift: [0.010, 0.008, 0.016], maal: [1.04, 0.99, 0.96], vol: 1.02, gloed: 0.55, mist: 1.0 },
   middag: { uur: 13, zon: [-0.30, 0.82, -0.49], zonK: [3.7, 3.35, 2.75], hemel: [0.42, 0.60, 0.95], kaats: [0.22, 0.19, 0.10],
     laag: [0.62, 0.76, 0.90], hoog: [0.10, 0.26, 0.68], wolk: [1.20, 1.18, 1.14], nevel: [0.30, 0.42, 0.50], dicht: 0.011, straal: 0.8, ster: 0,
-    belicht: 0.98, lift: [0.004, 0.006, 0.012], maal: [1.0, 1.0, 1.02], vol: 1.05, gloed: 0.35 },
+    belicht: 0.98, lift: [0.004, 0.006, 0.012], maal: [1.0, 1.0, 1.02], vol: 1.05, gloed: 0.35, mist: 0.75 },
   avond: { uur: 19.5, zon: [0.46, 0.20, -0.86], zonK: [4.6, 2.2, 0.80], hemel: [0.30, 0.30, 0.56], kaats: [0.17, 0.09, 0.05],
     laag: [1.05, 0.42, 0.16], hoog: [0.13, 0.14, 0.38], wolk: [1.35, 0.55, 0.32], nevel: [0.46, 0.22, 0.13], dicht: 0.017, straal: 1.8, ster: 0.05,
-    belicht: 1.05, lift: [0.016, 0.006, 0.022], maal: [1.07, 0.98, 0.90], vol: 1.08, gloed: 0.8 },
+    belicht: 1.05, lift: [0.016, 0.006, 0.022], maal: [1.07, 0.98, 0.90], vol: 1.08, gloed: 0.8, mist: 0.95 },
   nacht: { uur: 23, zon: [-0.24, 0.55, -0.80], zonK: [0.34, 0.48, 0.90], hemel: [0.045, 0.070, 0.160], kaats: [0.012, 0.016, 0.024],
     laag: [0.045, 0.075, 0.160], hoog: [0.006, 0.010, 0.034], wolk: [0.11, 0.15, 0.27], nevel: [0.035, 0.058, 0.120], dicht: 0.022, straal: 0.75, ster: 1,
-    belicht: 1.35, lift: [0.004, 0.008, 0.022], maal: [0.92, 0.98, 1.10], vol: 0.85, gloed: 0.9 }
+    belicht: 1.35, lift: [0.004, 0.008, 0.022], maal: [0.92, 0.98, 1.10], vol: 0.85, gloed: 0.9, mist: 0.85 }
 };
 
 const RUIS = `
@@ -37,21 +38,36 @@ vec2 wind(vec3 w){
 const LICHT = `
 uniform sampler2D uSchaduw; uniform mat4 uSM; uniform float uTexel;
 uniform vec3 uZon, uZonK, uHemel, uKaats, uNevel; uniform float uDicht;
+// levende mist: banken die langzaam met de wind door het bos trekken, en slierten laag over de grond. uMist: verschuiving (xy), tijd (z), hoeveel (w)
+uniform vec4 uMist;
+uniform sampler2D uRuis; // 64 x 64 willekeurige waarden: ruis voor één blik in een plaatje in plaats van vier berekeningen
+float mn(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return texture2D(uRuis, (i + f + 0.5) / 64.0).r; }
+// schaduw van drijvende wolken: grote zachte vlekken die over grond, bomen, stof en stralen trekken
+float wolkS(vec3 w){
+  vec2 q = (w.xz - uZon.xz / max(uZon.y, 0.30) * w.y) * 0.050 + vec2(uMist.z * 0.034, uMist.z * 0.012);
+  float n = mn(q) * 0.66 + mn(q * 2.3 + vec2(uMist.z * 0.02, 5.0)) * 0.34;
+  return mix(0.40, 1.0, smoothstep(0.32, 0.60, n));
+}
 float zonOp(vec3 w){
+  float wolk = wolkS(w);
   vec4 q = uSM * vec4(w, 1.0); vec3 p = q.xyz / q.w * 0.5 + 0.5;
-  if (p.x < 0.001 || p.x > 0.999 || p.y < 0.001 || p.y > 0.999 || p.z > 1.0) return 1.0;
+  if (p.x < 0.001 || p.x > 0.999 || p.y < 0.001 || p.y > 0.999 || p.z > 1.0) return wolk;
   float s = 0.0, d = p.z - 0.0016;
   s += step(d, texture2D(uSchaduw, p.xy).r);
   s += step(d, texture2D(uSchaduw, p.xy + vec2( 1.3, 0.6) * uTexel).r);
   s += step(d, texture2D(uSchaduw, p.xy + vec2(-0.6, 1.3) * uTexel).r);
   s += step(d, texture2D(uSchaduw, p.xy + vec2(-1.3,-0.6) * uTexel).r);
   s += step(d, texture2D(uSchaduw, p.xy + vec2( 0.6,-1.3) * uTexel).r);
-  return s * 0.2;
+  return wolk * s * 0.2;
 }
 // de verte verdwijnt in de nevel, dichter bij de grond, en warmer in de richting van de zon
 vec3 nevel(vec3 c, vec3 w){
   vec3 v = w - cameraPosition; float d = length(v);
-  float f = 1.0 - exp(-max(d - 9.0, 0.0) * uDicht * (1.0 + 0.9 * exp(-max(w.y, 0.0) * 0.45)));
+  vec2 q = w.xz * 0.085 + uMist.xy; float n1 = mn(q + vec2(w.y * 0.10, 0.0)), n2 = mn(q * 2.6 - uMist.yx * 1.9 + n1);
+  float bank = smoothstep(0.28, 0.78, n1 * 0.64 + n2 * 0.36);
+  float f = 1.0 - exp(-max(d - 9.0, 0.0) * uDicht * (1.0 + 0.9 * exp(-max(w.y, 0.0) * 0.45)) * mix(1.0, 0.30 + 1.65 * bank, uMist.w));
+  float sliert = exp(-max(w.y, 0.0) * 1.3) * smoothstep(5.0, 15.0, d) * smoothstep(0.46, 0.86, n2 * 0.6 + n1 * 0.4) * 0.62 * uMist.w;
+  f = 1.0 - (1.0 - f) * (1.0 - sliert);
   float g = pow(max(dot(v / d, uZon), 0.0), 6.0);
   return mix(c, uNevel + uZonK * g * 0.11, f * 0.94);
 }
@@ -201,12 +217,17 @@ void main(){
   vec2 g = vec2(atan(d.x, -d.z), asin(clamp(e, -1.0, 1.0))) * 90.0, ci = floor(g), f = fract(g) - 0.5; float hh = h21(ci);
   c += vec3(0.8, 0.85, 1.0) * uSter * step(0.965, hh) * smoothstep(0.2, 0.0, length(f + (vec2(h21(ci+3.1), h21(ci+7.7)) - 0.5) * 0.5)) * (0.7 + 0.5 * sin(uT * (0.8 + hh * 2.5) + hh * 40.0)) * smoothstep(0.03, 0.2, e);
   if (e > 0.0) {
-    vec2 p = d.xz / (e + 0.16) * 1.15 + vec2(uT * 0.006, 0.0);
-    float q = fbm(p * 1.3 + fbm(p * 2.1) * 1.4);
-    float dek = smoothstep(0.50, 0.80, q) * smoothstep(0.02, 0.14, e);
-    float q2 = fbm((p + uZon.xz * 0.13) * 1.3 + fbm((p + uZon.xz * 0.13) * 2.1) * 1.4);
+    // twee lagen: dikke wolken die drijven en onderweg van vorm veranderen, en hoog daarboven dunne slierten die sneller gaan
+    vec2 dr = vec2(uT * 0.017, uT * 0.004), om = vec2(-uT * 0.011, uT * 0.014);
+    vec2 p = d.xz / (e + 0.16) * 1.15 + dr, z2 = uZon.xz * 0.13;
+    float q = fbm(p * 1.3 + fbm(p * 2.1 + om) * 1.4);
+    float dek = smoothstep(0.49 + 0.04 * sin(uT * 0.05), 0.78, q) * smoothstep(0.02, 0.14, e);
+    float q2 = fbm((p + z2) * 1.3 + fbm((p + z2) * 2.1 + om) * 1.4);
     float rand = clamp((q - q2) * 4.0 + 0.45, 0.0, 1.0);
-    vec3 w = mix(uHoog * 0.55 + uLaag * 0.45, uWolk, rand) + uZonK * pow(s, 14.0) * (1.0 - dek) * 0.5;
+    float sl = smoothstep(0.52, 0.86, fbm(vec2(p.x * 0.8 + uT * 0.021, p.y * 3.4 + p.x * 0.7))) * smoothstep(0.08, 0.30, e);
+    c = mix(c, mix(uHoog, uWolk, 0.62), sl * 0.38);
+    vec3 w = mix(uHoog * 0.55 + uLaag * 0.45, uWolk, rand) + uZonK * pow(s, 14.0) * (1.0 - dek) * 0.5
+           + uZonK * pow(s, 3.0) * rand * dek * (1.0 - dek) * 0.55; // de rand naar de zon licht op
     c = mix(c, w, dek * 0.92);
   }
   float a = atan(d.x, -d.z);
@@ -227,24 +248,37 @@ ${LICHT}
 uniform float uPx, uVlieg;
 varying float vA; varying vec3 vW;
 void main(){
-  vec3 p = position;
-  p += uRust * vec3(sin(uT * 0.21 + aFase) * 0.6, sin(uT * 0.33 + aFase * 2.1) * 0.35, cos(uT * 0.17 + aFase) * 0.5);
-  p.xz += wind(p) * 1.6;
-  vW = p; vec4 mv = viewMatrix * vec4(p, 1.0);
-  float vl = step(0.91, fract(aFase * 3.7));
-  float puls = pow(0.5 + 0.5 * sin(uT * 1.4 + aFase * 9.0), 3.0);
-  vA = mix(zonOp(p) * (0.35 + 0.35 * sin(uT * 0.9 + aFase * 5.0)), vl * puls * 2.4 * step(p.y, 3.2), uVlieg);
+  vec3 p = position; float eigen = fract(aFase * 5.3), nacht = uVlieg;
+  // overdag: stof drijft met de wind mee, stijgt en daalt traag. 's nachts: elk vliegje zwerft zijn eigen bochtige weg
+  vec3 stofweg = vec3(sin(uT * 0.21 + aFase) * 0.6, sin(uT * 0.33 + aFase * 2.1) * 0.35, cos(uT * 0.17 + aFase) * 0.5);
+  vec3 vliegweg = vec3(sin(uT * 0.34 + aFase * 3.0) + 0.6 * sin(uT * 0.79 + aFase * 7.0), 0.42 * sin(uT * 0.47 + aFase * 5.0) + 0.2 * sin(uT * 1.21 + aFase), cos(uT * 0.29 + aFase * 4.0) + 0.5 * sin(uT * 0.67 + aFase * 2.0));
+  p += uRust * mix(stofweg, vliegweg, nacht);
+  p.x = mod(p.x + uRust * (1.0 - nacht) * uT * 0.16 + 14.0, 28.0) - 14.0;
+  p.xz += wind(p) * mix(2.6, 0.8, nacht);
+  vW = p; vec4 mv = viewMatrix * vec4(p, 1.0); float af = max(-mv.z, 0.4);
+  float dicht = smoothstep(5.0, 1.4, af), rand = smoothstep(14.0, 12.0, abs(p.x));
+  // stof: veel fijn, een paar grove; dichtbij groot en vaag. Nooit kleiner dan anderhalve pixel: dan wordt het lichter in plaats van kleiner
+  float px = uPx * mix(0.020, 0.075, pow(eigen, 3.0)) * (1.0 + 2.2 * dicht) / af, klein = min(px / 1.8, 1.0);
+  float glans = 0.45 + 0.55 * pow(0.5 + 0.5 * sin(uT * (0.7 + eigen) + aFase * 5.0), 2.0);
+  float stof = zonOp(p) * glans * klein * rand / (1.0 + 5.0 * dicht);
+  // vliegje: snel aan, traag uit, en dan een tijd donker
+  float slag = fract(uT * (0.13 + 0.09 * eigen) + aFase * 1.7), gloei = smoothstep(0.0, 0.06, slag) * exp(-max(slag - 0.06, 0.0) * 6.5) * smoothstep(1.0, 0.8, slag);
+  float vlieg = step(0.80, fract(aFase * 3.7)) * step(p.y, 3.4) * smoothstep(0.15, 0.5, p.y) * (0.05 + gloei) * 1.15;
+  vA = mix(stof, vlieg, nacht);
   gl_Position = projectionMatrix * mv;
-  gl_PointSize = min(uPx * mix(0.028, 0.11, uVlieg) / -mv.z, uPx * 0.014);
+  gl_PointSize = mix(clamp(px, 1.8, uPx * 0.035), clamp(uPx * 0.40 / af, 9.0, uPx * 0.10), nacht);
 }`;
 const STOF_F = `
 precision highp float;
 uniform vec3 uZonK; uniform float uVlieg;
 varying float vA; varying vec3 vW;
 void main(){
-  float r = length(gl_PointCoord - 0.5) * 2.0; if (r > 1.0 || vA < 0.01) discard;
-  vec3 k = mix(uZonK * 0.55, vec3(1.6, 2.1, 0.5), uVlieg);
-  gl_FragColor = vec4(k * vA * (1.0 - r * r), 0.0);
+  float r = length(gl_PointCoord - 0.5) * 2.0; if (r > 1.0 || vA < 0.004) discard;
+  vec3 stof = uZonK * 1.7 * vA * (1.0 - r * r);
+  // de gloed van een vliegje is hier zelf getekend, rond en zacht. Hij blijft onder de drempel van de grote gloed: die werkt op een kwart van de maat en maakte er blokjes van
+  float kern = exp(-r * r * 60.0), krans = pow(1.0 - r, 2.8);
+  vec3 vlieg = (mix(vec3(0.72, 0.95, 0.24), vec3(1.0, 1.0, 0.72), kern) * kern * 0.92 + vec3(0.46, 0.66, 0.13) * krans * 0.34) * vA;
+  gl_FragColor = vec4(mix(stof, vlieg, uVlieg), 0.0);
 }`;
 
 // ---- film: stralen, onscherpte, gloed, kleur, korrel ----
@@ -258,18 +292,21 @@ varying vec2 vUv;
 void main(){
   vec4 q = uInvP * vec4(vUv * 2.0 - 1.0, 1.0, 1.0); vec3 r = normalize((uCamW * vec4(q.xyz / q.w, 0.0)).xyz);
   float ver = min(texture2D(uBeeld, vUv).a, 46.0);
-  const int N = 44; float stap = ver / float(N);
+  const int N = 32; float stap = ver / float(N);
   float j = h21(gl_FragCoord.xy + fract(uT) * 7.0);
-  float som = 0.0;
+  float som = 0.0, hang = 0.0;
   for (int i = 0; i < N; i++) {
     vec3 p = uOog + r * stap * (float(i) + j);
-    float dik = (0.30 + 0.95 * exp(-max(p.y, 0.0) * 0.28)) * (0.55 + 0.9 * vn(p.xz * 0.22 + vec2(uT * 0.07, uT * 0.03) + p.y * 0.1));
+    float dik = (0.30 + 0.95 * exp(-max(p.y, 0.0) * 0.28)) * (0.30 + 1.40 * smoothstep(0.15, 0.85, vn(p.xz * 0.24 + vec2(uT * 0.16, uT * 0.06) + p.y * 0.14)));
+    // mist hangt ook tussen de bomen: lage slierten die voorbijtrekken, dichtbij dunner
+    float sl = mn(p.xz * vec2(0.13, 0.30) + uMist.xy * 2.4 + vec2(0.0, p.y * 0.35)) * 0.62 + mn(p.xz * 0.52 - uMist.yx * 3.0 + p.y * 0.5) * 0.38;
+    hang += smoothstep(0.50, 0.84, sl) * exp(-max(p.y - 0.2, 0.0) * 0.62) * smoothstep(2.0, 9.0, stap * float(i)) * stap;
     float z = zonOp(p);
     som += z * z * z * dik * stap * exp(-stap * float(i) * 0.02);
   }
   float c = max(dot(r, uZon), 0.0);
   float fase = 0.12 + 1.6 * pow(c, 6.0) + 0.45 * pow(c, 2.0);
-  gl_FragColor = vec4(uZonK * som * fase * uSterk * 0.016, 1.0);
+  gl_FragColor = vec4(uZonK * som * fase * uSterk * 0.016 + uNevel * (1.0 - exp(-hang * 0.075)) * 0.62 * uMist.w, 1.0);
 }`;
 const BLUR_F = `
 precision highp float;
@@ -286,11 +323,14 @@ uniform sampler2D uBron; uniform float uDrempel; varying vec2 vUv;
 void main(){ vec3 c = texture2D(uBron, vUv).rgb; float l = max(c.r, max(c.g, c.b)); gl_FragColor = vec4(c * max(l - uDrempel, 0.0) / max(l, 1e-4), 1.0); }`;
 const FILM_F = `
 precision highp float;
+uniform float uP3;
 uniform sampler2D uBeeld, uZacht, uStraal, uGloedA, uGloedB; uniform vec2 uMaat; uniform float uT, uBelicht, uVol, uGloed, uFocus;
 uniform vec3 uLift, uMaal, uOog; uniform mat4 uInvP, uCamW; uniform float uCover;
 ${KLEUR}
 ${RUIS}
 varying vec2 vUv;
+vec3 slin(vec3 c){ return mix(c / 12.92, pow((c + 0.055) / 1.055, vec3(2.4)), step(0.04045, c)); }
+vec3 senc(vec3 c){ return mix(c * 12.92, 1.055 * pow(c, vec3(1.0 / 2.4)) - 0.055, step(0.0031308, c)); }
 vec3 aces(vec3 x){ return clamp((x * (2.51 * x + 0.03)) / (x * (2.43 * x + 0.59) + 0.14), 0.0, 1.0); }
 void main(){
   vec4 s = texture2D(uBeeld, vUv);
@@ -318,6 +358,9 @@ void main(){
   c = pow(max(c, 0.0), vec3(1.0 / 2.2));
   c = mix(c, c * c * (3.0 - 2.0 * c), 0.22);
   c *= 1.0 - 0.42 * smoothstep(0.12, 0.55, hoek);
+  // brede kleur, zoals in de tuin: van sRGB naar Display P3 (dezelfde kleur), en dan iets voorbij sRGB
+  if (uP3 > 0.5) { c = mat3(0.8225, 0.0332, 0.0171, 0.1774, 0.9669, 0.0724, 0.0, 0.0, 0.9108) * slin(clamp(c, 0.0, 1.0));
+    c = mix(vec3(dot(c, vec3(0.2290, 0.6917, 0.0793))), c, 1.14); c = senc(clamp(c, 0.0, 1.0)); }
   c += (h21(gl_FragCoord.xy + fract(uT * 13.0) * 91.0) - 0.5) * 0.028;
   gl_FragColor = vec4(c, 1.0);
 }`;
@@ -332,6 +375,9 @@ export function maakSleutel(host, opties = {}) {
   try { renderer = new THREE.WebGLRenderer({ antialias: false, powerPreference: 'high-performance', preserveDrawingBuffer: !!opties.foto }); }
   catch (e) { return null; }
   if (!renderer.capabilities.isWebGL2) return null;
+  // alleen op een scherm dat het kan; anders blijft alles gewoon sRGB
+  const gl = renderer.getContext(), p3 = 'drawingBufferColorSpace' in gl && matchMedia('(color-gamut: p3)').matches;
+  if (p3) gl.drawingBufferColorSpace = 'display-p3';
   const rustig = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const klein = Math.min(screen.width, screen.height) < 600 || matchMedia('(pointer: coarse)').matches;
   renderer.setPixelRatio(1); renderer.autoClear = true;
@@ -399,7 +445,9 @@ export function maakSleutel(host, opties = {}) {
   const schaduw = new THREE.WebGLRenderTarget(tmaat, tmaat, { depthTexture: new THREE.DepthTexture(tmaat, tmaat, THREE.UnsignedIntType), minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter });
   const zonCam = new THREE.OrthographicCamera(-44, 44, 44, -44, 1, 160);
   const v = () => ({ value: V3(0, 0, 0) });
-  const U = { uT: { value: 0 }, uRust: { value: rustig ? 0 : 1 }, uSchaduw: { value: schaduw.depthTexture }, uSM: { value: new THREE.Matrix4() }, uTexel: { value: 1.2 / tmaat },
+  const ruisD = new Uint8Array(64 * 64 * 4); for (let i = 0, z = 7; i < ruisD.length; i++) { z = (z * 1103515245 + 12345) % 2147483648; ruisD[i] = z >> 16 & 255; }
+  const ruisT = new THREE.DataTexture(ruisD, 64, 64); ruisT.wrapS = ruisT.wrapT = THREE.RepeatWrapping; ruisT.minFilter = ruisT.magFilter = THREE.LinearFilter; ruisT.needsUpdate = true;
+  const U = { uT: { value: 0 }, uRuis: { value: ruisT }, uMist: { value: new THREE.Vector4(0, 0, 0, 1) }, uRust: { value: rustig ? 0 : 1 }, uSchaduw: { value: schaduw.depthTexture }, uSM: { value: new THREE.Matrix4() }, uTexel: { value: 1.2 / tmaat },
     uZon: v(), uZonK: v(), uHemel: v(), uKaats: v(), uNevel: v(), uDicht: { value: 0.02 }, uP: { value: Array.from({ length: MAXP }, () => new THREE.Vector4(0, 0, 0, -99)) }, uN: { value: 0 }, uAuto: { value: 0 }, uAll: { value: 0 }, uCover: { value: 0 }, uGroei: { value: 2 }, uLaag: v(), uHoog: v(), uWolk: v(), uSter: { value: 0 } };
   const scene = new THREE.Scene();
   const werpers = [];   // alles wat schaduw geeft: [mesh, materiaal voor de zon]
@@ -683,7 +731,7 @@ void main(){
   // ---- lucht en stofjes ----
   const lucht = new THREE.Mesh(new THREE.SphereGeometry(150, 48, 32), new THREE.ShaderMaterial({ vertexShader: LUCHT_V, fragmentShader: LUCHT_F, side: THREE.BackSide, depthWrite: false, uniforms: U }));
   lucht.renderOrder = -10; lucht.frustumCulled = false; scene.add(lucht);
-  const NS = klein ? 900 : 2200, sp = new Float32Array(NS * 3), sf = new Float32Array(NS);
+  const NS = klein ? 1300 : 2600, sp = new Float32Array(NS * 3), sf = new Float32Array(NS);
   for (let i = 0; i < NS; i++) { sp.set([rr(-14, 14), rr(0.2, 8), rr(-24, 4.5)], i * 3); sf[i] = R() * 6.283; }
   const sg = new THREE.BufferGeometry(); sg.setAttribute('position', new THREE.BufferAttribute(sp, 3)); sg.setAttribute('aFase', new THREE.BufferAttribute(sf, 1));
   const stofU = { ...U, uPx: { value: 600 }, uVlieg: { value: 0 } };
@@ -700,7 +748,7 @@ void main(){
   const straalM = pas(STRAAL_F, { ...U, uBeeld: { value: null }, uInvP: { value: new THREE.Matrix4() }, uCamW: { value: new THREE.Matrix4() }, uOog: v(), uSterk: { value: 1 } });
   const blurM = pas(BLUR_F, { uBron: { value: null }, uStap: { value: new THREE.Vector2() } });
   const helderM = pas(HELDER_F, { uBron: { value: null }, uDrempel: { value: 1.0 } });
-  const filmM = pas(FILM_F, { uBeeld: { value: null }, uZacht: { value: null }, uStraal: { value: null }, uGloedA: { value: null }, uGloedB: { value: null }, uMaat: { value: new THREE.Vector2(1, 1) },
+  const filmM = pas(FILM_F, { uP3: { value: p3 ? 1 : 0 }, uBeeld: { value: null }, uZacht: { value: null }, uStraal: { value: null }, uGloedA: { value: null }, uGloedB: { value: null }, uMaat: { value: new THREE.Vector2(1, 1) },
     uT: U.uT, uP: U.uP, uN: U.uN, uAuto: U.uAuto, uAll: U.uAll, uCover: U.uCover, uOog: straalM.uniforms.uOog, uInvP: straalM.uniforms.uInvP, uCamW: straalM.uniforms.uCamW, uBelicht: { value: 1 }, uVol: { value: 1 }, uGloed: { value: 0.5 }, uFocus: { value: 11 }, uLift: v(), uMaal: v() });
   const doe = (mat, doel) => { vMesh.material = mat; renderer.setRenderTarget(doel); renderer.render(vScene, vCam); };
   const vervaag = (bron, a, b, stap = 1) => { blurM.uniforms.uBron.value = bron; blurM.uniforms.uStap.value.set(stap / a.width, 0); doe(blurM, a); blurM.uniforms.uBron.value = a.texture; blurM.uniforms.uStap.value.set(0, stap / b.height); doe(blurM, b); };
@@ -749,8 +797,8 @@ void main(){
 
   function teken(vast) {
     maat(); if (!T) return;
-    const t = vast != null ? vast : (performance.now() - t0) / 1000; U.uT.value = t;
-    if (volgKlok && performance.now() > klokNu) { klokNu = performance.now() + 20000; const n = vanUur(uurNu()); if (n !== naam) moment(n); }
+    const t = vast != null ? vast : (performance.now() - t0) / 1000; U.uT.value = t; if (!rustig) U.uMist.value.set(t * 0.062, t * 0.021 + Math.sin(t * 0.13) * 0.10, t, M.mist);
+    if (volgKlok && performance.now() > klokNu) { klokNu = performance.now() + 20000; const n = momentVan(); if (n !== naam) moment(n); }
     // na vijf seconden komt de kleur vanzelf, in stippen; dan komen ook de drie bomen
     const au = Math.min(1, Math.max(0, (t - WACHT) / DUUR)); U.uAuto.value = au * au * (3 - 2 * au);
     if (au > 0) { doel = Math.max(doel, U.uAuto.value);
@@ -798,8 +846,7 @@ void main(){
   let t0 = performance.now(), aan = false, zicht = true, bezig = 0;
   let doel = 0, klok = 0, spring = false, volgKlok = !opties.moment, klokNu = 0;
   const glas = host.querySelector('.zglas');
-  const uurNu = () => { const d = new Date(); return d.getHours() + d.getMinutes() / 60; };
-  const vanUur = u => u >= 5 && u < 11 ? 'ochtend' : u >= 11 && u < 17 ? 'middag' : u >= 17 && u < 22 ? 'avond' : 'nacht';
+  const vanUur = h => { const d = new Date(); d.setHours(Math.floor(h), Math.round(h % 1 * 60), 0, 0); return momentVan(d); };
   function tik(cx, cy) {
     const r = cv.getBoundingClientRect(), v = V3((cx - r.left) / r.width * 2 - 1, -((cy - r.top) / r.height) * 2 + 1, 0.5).unproject(cam);
     const d = v.sub(cam.position).normalize(); let l = d.y < -0.03 ? (0.3 - cam.position.y) / d.y : 18; l = Math.min(l, 34);
@@ -824,7 +871,7 @@ void main(){
   new ResizeObserver(() => { if (aan) { teken(); ga(); } }).observe(host);
   new IntersectionObserver(es => { zicht = es[0].isIntersecting; ga(); }).observe(host);
   document.addEventListener('visibilitychange', ga);
-  moment(opties.moment || vanUur(uurNu()));
+  moment(opties.moment || momentVan());
   return {
     moment(n) { volgKlok = false; moment(n); if (aan) { teken(); ga(); } },
     uur(h) { volgKlok = false; moment(vanUur(h)); }, tik, opnieuw, plant(n = VANZELF) { for (let i = 0; i < n; i++) plant(i, -GROEI - 1); },
