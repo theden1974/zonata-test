@@ -1169,183 +1169,573 @@ PL.register(T);
   })(PL);
   /* ===== src/grammatica.js ===== */
   (function(PL){
-/* Training: Zinnen v0.7 — woordsoorten en zinsdelen uit zinsjablonen (oneindig materiaal, labels kloppen per constructie)
+/* Training: Zinnen v0.7 — woordsoorten en zinsdelen in vooraf gecontroleerde zinnen
    G1 zelfstandig naamwoord en lidwoord · G2 bijvoeglijk naamwoord en werkwoord · G3 voorzetsel, voegwoord, telwoord, voornaamwoord
    G4 onderwerp en persoonsvorm · G5 gezegde en lijdend voorwerp · G6 meewerkend voorwerp en bijwoordelijke bepaling · G7 bijzin, bedrijvend en lijdend */
 (function(){
 const {rnd, pick, shuffle} = PL;
-/* ---------- woordbank ---------- */
-const ZN = [ // zelfstandige naamwoorden: enkelvoud met lidwoord, meervoud
-  ["de","hond","honden"],["de","kat","katten"],["het","kind","kinderen"],["de","jongen","jongens"],["het","meisje","meisjes"],["de","juf","juffen"],["de","meester","meesters"],["de","buurman","buurmannen"],["de","oma","oma's"],["de","opa","opa's"],
-  ["de","bal","ballen"],["het","boek","boeken"],["de","fiets","fietsen"],["de","appel","appels"],["de","taart","taarten"],["het","cadeau","cadeaus"],["de","brief","brieven"],["de","tekening","tekeningen"],["het","spel","spellen"],["de","koek","koeken"],["het","brood","broden"],["de","sok","sokken"],
-  ["de","tuin","tuinen",["in","achter"]],["de","keuken","keukens",["in"]],["de","school","scholen",["op","bij","achter"]],["het","park","parken",["in","bij"]],["de","klas","klassen",["in"]],["het","bos","bossen",["in","bij"]],["de","zolder","zolders",["op"]],["de","straat","straten",["op","in"]]
-];
-const PERS = ZN.slice(0, 10), DING = ZN.slice(10, 22), PLEK = ZN.slice(22);
-const MENS = PERS.slice(2);                                                   // zonder hond en kat
-const DIER_OK = ["pakken", "zoeken", "vinden", "schoppen", "slapen", "rennen", "wachten"];   // wat een hond of kat kan doen (v0.7)
-const byName = n => ZN.find(z => z[1] === n);
-const OBJ = { pakken: ["bal","boek","appel","koek","taart","fiets","brief","tekening","sok","brood"], zoeken: ["bal","boek","fiets","brief","sok","spel","cadeau"], lezen: ["boek","brief"], tekenen: ["hond","kat","fiets","boek","bal"], vinden: ["bal","boek","fiets","brief","sok","cadeau","appel"], schoppen: ["bal","sok"], wassen: ["fiets","hond","kat","appel","sok"], bakken: ["taart","koek","brood","appel"],
-  geven: ["boek","cadeau","brief","tekening","koek","taart","appel","bal"], sturen: ["brief","tekening","cadeau","boek"], brengen: ["boek","cadeau","brief","taart","koek","fiets","brood"], "laten zien": ["tekening","boek","brief","cadeau","spel","fiets"] };
-const BN_P = [["groot","grote"],["klein","kleine"],["oud","oude"],["vrolijk","vrolijke"],["stil","stille"],["lang","lange"],["dik","dikke"],["lief","lieve"]];
-const BN_D = [["groot","grote"],["klein","kleine"],["oud","oude"],["nieuw","nieuwe"],["rood","rode"],["blauw","blauwe"],["mooi","mooie"],["vies","vieze"]];
-// werkwoorden: [infinitief, pv enkelvoud tt, pv meervoud tt, vt enkelvoud, vt meervoud, voltooid deelwoord, soort] soort: t (lijdend voorwerp), m (met meewerkend voorwerp), i (zonder voorwerp)
-const WW = [
-  ["pakken","pakt","pakken","pakte","pakten","gepakt","t","pak"],["zoeken","zoekt","zoeken","zocht","zochten","gezocht","t","zoek"],["lezen","leest","lezen","las","lazen","gelezen","t","lees"],["tekenen","tekent","tekenen","tekende","tekenden","getekend","t","teken"],
-  ["vinden","vindt","vinden","vond","vonden","gevonden","t","vind"],["schoppen","schopt","schoppen","schopte","schopten","geschopt","t","schop"],["wassen","wast","wassen","waste","wasten","gewassen","t","was"],["bakken","bakt","bakken","bakte","bakten","gebakken","t","bak"],
-  ["geven","geeft","geven","gaf","gaven","gegeven","m","geef"],["sturen","stuurt","sturen","stuurde","stuurden","gestuurd","m","stuur"],["brengen","brengt","brengen","bracht","brachten","gebracht","m","breng"],["laten zien","laat zien","laten zien","liet zien","lieten zien","laten zien","m","laat zien"],
-  ["lachen","lacht","lachen","lachte","lachten","gelachen","i","lach"],["slapen","slaapt","slapen","sliep","sliepen","geslapen","i","slaap"],["fietsen","fietst","fietsen","fietste","fietsten","gefietst","i","fiets"],["wachten","wacht","wachten","wachtte","wachtten","gewacht","i","wacht"],["rennen","rent","rennen","rende","renden","gerend","i","ren"],["zingen","zingt","zingen","zong","zongen","gezongen","i","zing"]
-];
-const TIJD = {tt: ["vandaag","morgen","straks","elke dag","zondag","vanmiddag"], vt: ["gisteren","zondag","vanmiddag","vanmorgen"]};   // tijdwoorden: nooit gevraagd als woordsoort
-const HOE = ["snel","rustig","voorzichtig","blij"];
-const PVNW = [["ik","1"],["jij","2"],["hij","3"],["zij","3"],["wij","p"],["jullie","p"]];      // persoonlijk voornaamwoord
-const BVNW = ["mijn","jouw","zijn","haar","onze"];                                         // bezittelijk
-const AVNW = ["deze","die","dit","dat"];                                                   // aanwijzend
-const VGW_BIJ = ["omdat","terwijl","als","hoewel"];                                 // onderschikkend: bijzin
-const VGW_NEV = ["want","maar","en"];                                                      // nevenschikkend
-const TW = [["twee","b"],["drie","b"],["vier","b"],["tien","b"],["veel","o"],["weinig","o"],["enkele","o"],["alle","o"]];
-
+/* ---------- de zinnen: vooraf geschreven en gecontroleerd; de code kiest er alleen uit ----------
+   Bron: zinnen.txt. Het blok hieronder wordt gemaakt door naar_site.py, niet met de hand wijzigen. */
+/*ZINNEN-START*/
+const Z_BRON = `# gewoon
+O De/lw glazenmaker/zn | PV vervangt/ww | LV de/lw gebroken/bn ruit/zn
+O Mijn/vnw moeder/zn | PV plant/ww | LV tulpen/zn | BWB in/vz de/lw herfst/zn
+O De/lw postduif/zn | PV draagt/ww | LV een/lw briefje/zn
+O Wij/vnw | PV bewonderen/ww | LV het/lw vuurwerk/zn
+O De/lw jongen/zn | PV kamt/ww | LV zijn/vnw haar/zn
+O Het/lw kind/zn | PV bouwt/ww | LV een/lw zandkasteel/zn
+O De/lw fotograaf/zn | PV maakt/ww | LV een/lw mooie/bn foto/zn
+O Jij/vnw | PV bedenkt/ww | LV een/lw goede/bn naam/zn
+O De/lw klokkenluider/zn | PV beklimt/ww | LV de/lw toren/zn
+O Mijn/vnw ouders/zn | PV schilderen/ww | LV de/lw slaapkamer/zn
+O De/lw mol/zn | PV graaft/ww | LV een/lw lange/bn gang/zn
+O Ik/vnw | PV pluk/ww | LV een/lw paardenbloem/zn
+O De/lw smid/zn | PV maakt/ww | LV een/lw hoefijzer/zn
+O Het/lw meisje/zn | PV rijgt/ww | LV kralen/zn | BWB aan/vz een/lw draad/zn
+O De/lw weerman/zn | PV voorspelt/ww | LV sneeuw/zn
+O Onze/vnw buren/zn | PV fokken/ww | LV konijnen/zn
+O De/lw leerling/zn | PV meet/ww | LV de/lw hoek/zn
+O Zij/vnw | PV borduurt/ww | LV een/lw bloem/zn | BWB op/vz haar/vnw tas/zn
+O De/lw jager/zn | PV volgt/ww | LV het/lw spoor/zn
+O Mijn/vnw broer/zn | PV ruilt/ww | LV zijn/vnw stickers/zn
+O De/lw kelner/zn | PV dekt/ww | LV alle/tw tafels/zn
+O Wij/vnw | PV raden/ww | LV het/lw antwoord/zn
+O De/lw schipper/zn | PV repareert/ww | LV het/lw zeil/zn
+O De/lw bakkerin/zn | PV vult/ww | LV de/lw vormpjes/zn
+O Een/lw specht/zn | PV tikt/ww | BWB tegen/vz de/lw stam/zn
+O De/lw pottenbakker/zn | PV draait/ww | LV een/lw vaas/zn
+O Oma/zn | PV rolt/ww | LV het/lw deeg/zn
+O De/lw jongen/zn | PV gooit/ww | LV de/lw dobbelsteen/zn
+O Ik/vnw | PV draag/ww | LV de/lw boodschappen/zn
+O De/lw kinderen/zn | PV vouwen/ww | LV vliegtuigjes/zn
+O Het/lw lammetje/zn | PV drinkt/ww | LV melk/zn
+O De/lw conciërge/zn | PV veegt/ww | LV het/lw schoolplein/zn
+O Mijn/vnw zus/zn | PV vlecht/ww | LV mijn/vnw haar/zn
+O Hij/vnw | PV beschrijft/ww | LV zijn/vnw kamer/zn
+O De/lw klas/zn | PV kiest/ww | LV een/lw voorzitter/zn
+O Twee/tw jongens/zn | PV dragen/ww | LV een/lw ladder/zn
+O De/lw oude/bn visser/zn | PV vertelt/ww | BWB graag/bw | LV verhalen/zn
+O Jullie/vnw | PV spelen/ww | LV een/lw moeilijk/bn spel/zn
+O De/lw bloemist/zn | PV bindt/ww | LV een/lw boeket/zn
+O Mijn/vnw opa/zn | PV rookt/ww | LV paling/zn | BWB in/vz de/lw schuur/zn
+O De/lw jongen/zn | PV leent/ww | LV een/lw boek/zn | BWB van/vz de/lw bibliotheek/zn
+O De/lw timmerman/zn | PV schuurt/ww | LV een/lw oude/bn deur/zn
+O Mijn/vnw moeder/zn | PV strijkt/ww | LV de/lw overhemden/zn
+O De/lw kapper/zn | PV knipt/ww | LV mijn/vnw haar/zn
+O Wij/vnw | PV bezoeken/ww | BWB zondag/zn | LV onze/vnw tante/zn
+O De/lw jongen/zn | PV vult/ww | LV zijn/vnw beker/zn | BWB met/vz limonade/zn
+O Het/lw meisje/zn | PV borstelt/ww | LV de/lw pony/zn
+O De/lw boswachter/zn | PV ziet/ww | BWB vaak/bw | LV herten/zn
+O De/lw bakker/zn | PV bestrooit/ww | LV de/lw koek/zn | BWB met/vz suiker/zn
+O Opa/zn | PV legt/ww | LV zijn/vnw bril/zn | BWB in/vz een/lw la/zn
+O De/lw schaatser/zn | PV rijdt/ww | BWB op/vz de/lw gracht/zn
+O De/lw bijen/zn | PV zoemen/ww | BWB rond/vz de/lw lavendel/zn
+BWB In/vz de/lw avond/zn | PV sluit/ww | O de/lw winkelier/zn | LV zijn/vnw winkel/zn
+O Mijn/vnw oma/zn | PV haakt/ww | LV een/lw bonte/bn deken/zn
+O De/lw jongens/zn | PV timmeren/ww | LV een/lw konijnenhok/zn
+O Zij/vnw | PV raapt/ww | LV kastanjes/zn | BWB onder/vz de/lw boom/zn
+O De/lw stuurman/zn | PV ziet/ww | LV de/lw vuurtoren/zn
+O De/lw juf/zn | PV sorteert/ww | LV de/lw schriften/zn
+O Wij/vnw | PV ruilen/ww | LV onze/vnw plaatjes/zn
+O De/lw kok/zn | PV bakt/ww | LV drie/tw omeletten/zn
+O Mijn/vnw neef/zn | PV vangt/ww | LV een/lw grote/bn snoek/zn
+O De/lw ooievaar/zn | PV staat/ww | BWB op/vz één/tw poot/zn
+O Het/lw jongetje/zn | PV telt/ww | LV zijn/vnw vingers/zn
+O De/lw klokken/zn | PV luiden/ww | BWB om/vz twaalf/tw uur/zn
+O De/lw metselaar/zn | PV gebruikt/ww | LV rode/bn stenen/zn
+O Ik/vnw | PV plak/ww | LV een/lw postzegel/zn | BWB op/vz de/lw envelop/zn
+O De/lw kat/zn | PV likt/ww | LV haar/vnw poten/zn
+BWB Na/vz de/lw regen/zn | PV glinstert/ww | O het/lw gras/zn
+O De/lw schoonmaker/zn | PV dweilt/ww | LV de/lw gang/zn
+O Mijn/vnw tante/zn | PV fietst/ww | BWB elke/vnw dag/zn | BWB naar/vz haar/vnw werk/zn
+O Hij/vnw | PV kookt/ww | LV rijst/zn | BWB in/vz een/lw grote/bn pan/zn
+O De/lw schoenmaker/zn | PV naait/ww | LV een/lw leren/bn riem/zn
+O Je/vnw zus/zn | PV fluistert/ww | LV een/lw grapje/zn
+O Wij/vnw | PV volgen/ww | LV het/lw smalle/bn pad/zn
+O De/lw marktkoopman/zn | PV roept/ww | BWB hard/bw
+O Oma/zn | PV zet/ww | LV een/lw pot/zn thee/zn
+O De/lw jongen/zn | PV vouwt/ww | LV de/lw was/zn
+O Het/lw veulen/zn | PV volgt/ww | LV zijn/vnw moeder/zn
+O De/lw verteller/zn | PV begint/ww | LV een/lw spannend/bn sprookje/zn
+O De/lw wandelaars/zn | PV rusten/ww | BWB op/vz een/lw bank/zn
+O De/lw slager/zn | PV weegt/ww | LV het/lw vlees/zn
+O Ik/vnw | PV strik/ww | LV mijn/vnw veters/zn
+O De/lw lantaarn/zn | PV verlicht/ww | LV het/lw plein/zn
+O Een/lw mier/zn | PV sjouwt/ww | LV een/lw kruimel/zn
+O Wij/vnw | PV zoeken/ww | LV paaseieren/zn | BWB in/vz het/lw gras/zn
+O De/lw dierenarts/zn | PV onderzoekt/ww | LV ons/vnw konijn/zn
+O Mijn/vnw vader/zn | PV slaat/ww | LV een/lw spijker/zn | BWB in/vz de/lw muur/zn
+O De/lw acteur/zn | PV leert/ww | LV zijn/vnw tekst/zn
+O Zij/vnw | PV perst/ww | LV sinaasappels/zn
+O De/lw duiker/zn | PV vindt/ww | LV een/lw roestig/bn anker/zn
+O Het/lw orkest/zn | PV stemt/ww | LV de/lw instrumenten/zn
+O De/lw kinderen/zn | PV glijden/ww | BWB van/vz de/lw heuvel/zn
+BWB Bij/vz het/lw ontbijt/zn | PV smeer/ww | O ik/vnw | LV twee/tw boterhammen/zn
+O De/lw papegaai/zn | PV herhaalt/ww | LV elk/vnw woord/zn
+O De/lw agent/zn | PV wijst/ww | MV de/lw fietser/zn | LV de/lw weg/zn
+O Ik/vnw | PV stuur/ww | MV mijn/vnw opa/zn | LV een/lw tekening/zn
+O De/lw juf/zn | PV geeft/ww | MV de/lw leerlingen/zn | LV een/lw compliment/zn
+O Hij/vnw | PV leent/ww | MV zijn/vnw buurjongen/zn | LV een/lw stripboek/zn
+O De/lw winkelier/zn | PV verkoopt/ww | MV ons/vnw | LV een/lw bos/zn tulpen/zn
+O Mijn/vnw zus/zn | PV schenkt/ww | MV mij/vnw | LV een/lw glas/zn sap/zn
+O De/lw burgemeester/zn | PV overhandigt/ww | MV de/lw winnaar/zn | LV een/lw medaille/zn
+O Wij/vnw | PV vertellen/ww | MV de/lw meester/zn | LV een/lw mop/zn
+O Opa/zn | PV toont/ww | MV ons/vnw | LV zijn/vnw oude/bn foto's/zn
+O De/lw scheidsrechter/zn | PV geeft/ww | MV de/lw speler/zn | LV een/lw waarschuwing/zn
+O De/lw bakker/zn | PV geeft/ww | MV het/lw meisje/zn | LV een/lw koekje/zn
+O De/lw oude/bn man/zn | PV leest/ww | LV een/lw dik/bn boek/zn
+O Het/lw meisje/zn | PV schrijft/ww | MV haar/vnw oma/zn | LV een/lw lange/bn brief/zn
+O Mijn/vnw broer/zn | PV zingt/ww | LV een/lw vrolijk/bn liedje/zn | BWB in/vz de/lw keuken/zn
+BWB Vanmiddag/bw | PV bakken/ww | O wij/vnw | LV koekjes/zn
+O Papa/zn | PV snijdt/ww | LV de/lw pizza/zn | BWB in/vz acht/tw stukken/zn
+O Ik/vnw | PV weeg/ww | LV de/lw bloem/zn | BWB op/vz de/lw weegschaal/zn
+BWB Gisteren/bw | PV las/ww | O mijn/vnw zus/zn | LV een/lw spannend/bn verhaal/zn
+O Onze/vnw buurvrouw/zn | PV geeft/ww | MV ons/vnw | LV een/lw grote/bn taart/zn
+O De/lw jongen/zn | PV oefent/ww | BWB elke/vnw avond/zn | LV een/lw nieuw/bn lied/zn
+O Jij/vnw | PV roert/ww | LV het/lw beslag/zn | BWB met/vz een/lw houten/bn lepel/zn
+BWB In/vz de/lw bibliotheek/zn | PV zoekt/ww | O mijn/vnw neef/zn | LV een/lw boek/zn over/vz haaien/zn
+O Mijn/vnw opa/zn | PV vertelt/ww | MV de/lw kinderen/zn | LV een/lw oud/bn verhaal/zn
+O Zij/vnw | PV tekent/ww | LV een/lw kaart/zn van/vz haar/vnw dorp/zn
+O Het/lw deeg/zn | PV rust/ww | BWB een/lw half/bn uur/zn
+BWB Morgen/bw | PV stuur/ww | O ik/vnw | MV mijn/vnw vriend/zn | LV een/lw kaartje/zn
+O De/lw bakker/zn | PV verkoopt/ww | LV warme/bn broodjes/zn
+O Onze/vnw meester/zn | PV telt/ww | LV de/lw eieren/zn
+BWB Straks/bw | PV leest/ww | O de/lw juf/zn | MV ons/vnw | LV een/lw gedicht/zn
+O Wij/vnw | PV planten/ww | LV drie/tw bollen/zn | BWB in/vz de/lw tuin/zn
+BWB Na/vz het/lw eten/zn | PV wast/ww | O mijn/vnw zus/zn | LV de/lw borden/zn
+O De/lw poes/zn | PV slaapt/ww | BWB op/vz mijn/vnw dagboek/zn
+O Mijn/vnw neef/zn | PV bouwt/ww | LV een/lw vogelhuisje/zn | BWB met/vz zijn/vnw vader/zn
+O Jullie/vnw | PV meten/ww | LV de/lw lengte/zn van/vz de/lw tafel/zn
+O De/lw postbode/zn | PV brengt/ww | MV oma/zn | LV een/lw pakje/zn
+BWB Zondag/zn | PV maakten/ww | O we/vnw | LV soep/zn
+O Een/lw roodborstje/zn | PV zit/ww | BWB op/vz het/lw hek/zn
+O Mijn/vnw moeder/zn | PV bewaart/ww | LV haar/vnw brieven/zn | BWB in/vz een/lw blikken/bn doos/zn
+O Ik/vnw | PV ken/ww | LV dit/vnw liedje/zn | BWB al/bw
+O De/lw twee/tw zussen/zn | PV delen/ww | LV een/lw zakje/zn drop/zn
+BWB Elke/vnw ochtend/zn | PV voert/ww | O hij/vnw | LV de/lw kippen/zn
+O Opa/zn | PV leert/ww | MV mij/vnw | LV een/lw moeilijk/bn kaartspel/zn
+BWB Onder/vz het/lw bed/zn | PV vond/ww | O de/lw jongen/zn | LV zijn/vnw oude/bn knikkers/zn
+O Mama/zn | PV betaalt/ww | MV de/lw bakker/zn | LV vier/tw euro/zn
+O De/lw jongens/zn | PV schreven/ww | LV een/lw eigen/bn verhaal/zn
+O Jij/vnw | PV vouwt/ww | LV het/lw papier/zn | BWB in/vz drie/tw delen/zn
+BWB Straks/bw | PV snijd/ww | O jij/vnw | LV de/lw appel/zn
+O De/lw dirigent/zn | PV geeft/ww | MV het/lw koor/zn | LV een/lw teken/zn
+O Mijn/vnw ouders/zn | PV kopen/ww | LV een/lw tweedehands/bn gitaar/zn
+O De/lw kleine/bn jongen/zn | PV aait/ww | LV het/lw konijn/zn
+BWB Achter/vz het/lw huis/zn | PV groeien/ww | O rode/bn bessen/zn
+O Niemand/vnw | PV wist/ww | LV het/lw antwoord/zn
+O De/lw schrijfster/zn | PV signeert/ww | LV haar/vnw nieuwe/bn boek/zn
+O Mijn/vnw tante/zn | PV breit/ww | LV een/lw warme/bn sjaal/zn
+O De/lw tuinman/zn | PV snoeit/ww | LV de/lw rozen/zn | BWB in/vz het/lw voorjaar/zn
+O Het/lw paard/zn | PV drinkt/ww | LV koud/bn water/zn
+BWB In/vz de/lw zomer/zn | PV plukken/ww | O wij/vnw | LV aardbeien/zn
+O De/lw schilder/zn | PV mengt/ww | LV twee/tw kleuren/zn
+O Ik/vnw | PV schrijf/ww | LV mijn/vnw naam/zn | BWB in/vz het/lw zand/zn
+O De/lw kok/zn | PV hakt/ww | LV de/lw peterselie/zn
+O Wij/vnw | PV zingen/ww | BWB op/vz vrijdag/zn | LV oude/bn liedjes/zn
+O De/lw hond/zn | PV begraaft/ww | LV een/lw bot/zn | BWB onder/vz de/lw struik/zn
+BWB Na/vz school/zn | PV speelt/ww | O mijn/vnw broertje/zn | BWB in/vz de/lw zandbak/zn
+O De/lw fietsenmaker/zn | PV plakt/ww | LV mijn/vnw band/zn
+O Oma/zn | PV bewaart/ww | LV oude/bn foto's/zn | BWB in/vz een/lw album/zn
+O De/lw leerling/zn | PV tekent/ww | LV drie/tw cirkels/zn
+BWB Vandaag/bw | PV eten/ww | O we/vnw | LV pannenkoeken/zn
+O De/lw boer/zn | PV voert/ww | LV de/lw varkens/zn
+O Mijn/vnw vader/zn | PV leest/ww | BWB elke/vnw ochtend/zn | LV de/lw krant/zn
+O De/lw piloot/zn | PV bestuurt/ww | LV een/lw groot/bn vliegtuig/zn
+O Jullie/vnw | PV krijgen/ww | BWB morgen/bw | LV een/lw nieuw/bn schrift/zn
+O De/lw verpleegster/zn | PV meet/ww | LV mijn/vnw temperatuur/zn
+O Het/lw schip/zn | PV vaart/ww | BWB door/vz het/lw kanaal/zn
+BWB Bij/vz de/lw bakker/zn | PV koopt/ww | O opa/zn | LV een/lw vers/bn brood/zn
+O Ik/vnw | PV tel/ww | LV de/lw sterren/zn
+O De/lw uil/zn | PV jaagt/ww | BWB in/vz de/lw nacht/zn
+O De/lw bibliothecaresse/zn | PV leent/ww | MV mij/vnw | LV een/lw mooi/bn boek/zn
+O Zijn/vnw zusje/zn | PV bouwt/ww | LV een/lw hoge/bn toren/zn
+BWB Op/vz het/lw strand/zn | PV zoeken/ww | O de/lw kinderen/zn | LV schelpen/zn
+O De/lw imker/zn | PV verkoopt/ww | LV potten/zn honing/zn | BWB op/vz de/lw markt/zn
+O Mijn/vnw oom/zn | PV repareert/ww | LV de/lw oude/bn klok/zn
+O De/lw wind/zn | PV waait/ww | BWB door/vz de/lw bomen/zn
+O Wij/vnw | PV versieren/ww | LV de/lw klas/zn | BWB met/vz slingers/zn
+O De/lw muzikant/zn | PV speelt/ww | LV een/lw droevig/bn wijsje/zn
+O Jij/vnw | PV krijgt/ww | LV het/lw grootste/bn stuk/zn
+O De/lw egel/zn | PV zoekt/ww | LV slakken/zn | BWB tussen/vz de/lw bladeren/zn
+BWB Vroeger/bw | PV schreef/ww | O opa/zn | BWB veel/bw met/vz een/lw vulpen/zn
+O De/lw klas/zn | PV bezoekt/ww | BWB vandaag/bw | LV een/lw museum/zn
+O Ons/vnw konijn/zn | PV eet/ww | BWB graag/bw | LV verse/bn wortels/zn
+O De/lw jongen/zn | PV stuurt/ww | MV zijn/vnw neef/zn | LV een/lw geheime/bn boodschap/zn
+O De/lw juf/zn | PV laat/ww | MV ons/vnw | LV een/lw oude/bn kaart/zn | WG zien/ww
+O De/lw goochelaar/zn | PV toont/ww | MV het/lw publiek/zn | LV een/lw lege/bn hoed/zn
+O Mijn/vnw oma/zn | PV schenkt/ww | MV de/lw gasten/zn | LV thee/zn
+O De/lw verkoper/zn | PV geeft/ww | MV de/lw klant/zn | LV het/lw wisselgeld/zn
+O Hij/vnw | PV belooft/ww | MV zijn/vnw moeder/zn | LV een/lw bloem/zn
+O De/lw trainer/zn | PV geeft/ww | MV de/lw ploeg/zn | LV nieuwe/bn shirts/zn
+O De/lw kinderen/zn | PV sturen/ww | MV de/lw burgemeester/zn | LV een/lw brief/zn
+O Ik/vnw | PV leen/ww | MV mijn/vnw vriendin/zn | LV mijn/vnw stiften/zn
+O De/lw monteur/zn | PV controleert/ww | LV de/lw motor/zn
+O Het/lw vuur/zn | PV brandt/ww | BWB in/vz de/lw haard/zn
+O De/lw eenden/zn | PV zwemmen/ww | BWB in/vz de/lw vijver/zn
+O Mijn/vnw nicht/zn | PV verzamelt/ww | LV bijzondere/bn stenen/zn
+BWB Na/vz de/lw pauze/zn | PV maken/ww | O wij/vnw | LV sommen/zn
+O De/lw matroos/zn | PV hijst/ww | LV de/lw vlag/zn
+O Een/lw eekhoorn/zn | PV verstopt/ww | LV noten/zn | BWB in/vz het/lw bos/zn
+O De/lw dichter/zn | PV bedenkt/ww | LV een/lw nieuwe/bn regel/zn
+O Haar/vnw broer/zn | PV draagt/ww | LV de/lw zware/bn tas/zn
+O Wij/vnw | PV verdelen/ww | LV de/lw knikkers/zn
+O De/lw archeoloog/zn | PV vindt/ww | LV een/lw oude/bn munt/zn
+O Jij/vnw | PV kent/ww | LV de/lw weg/zn
+O De/lw glazenwasser/zn | PV zeemt/ww | LV alle/tw ramen/zn
+BWB In/vz de/lw winter/zn | PV dragen/ww | O we/vnw | LV dikke/bn truien/zn
+O Onze/vnw buurman/zn | PV wast/ww | BWB op/vz zaterdag/zn | LV zijn/vnw auto/zn
+O De/lw klokkenmaker/zn | PV poetst/ww | LV een/lw koperen/bn wijzer/zn
+O Het/lw jongetje/zn | PV blaast/ww | LV een/lw grote/bn bel/zn
+O De/lw tekenaar/zn | PV slijpt/ww | LV zijn/vnw potlood/zn
+O Mijn/vnw ouders/zn | PV huren/ww | LV een/lw klein/bn huisje/zn
+O De/lw zangeres/zn | PV zingt/ww | LV haar/vnw laatste/bn lied/zn
+O De/lw merel/zn | PV bouwt/ww | LV een/lw nest/zn | BWB in/vz de/lw heg/zn
+O Twee/tw geiten/zn | PV eten/ww | LV het/lw hooi/zn
+BWB Om/vz drie/tw uur/zn | PV begint/ww | O de/lw voorstelling/zn
+O De/lw bus/zn | PV stopt/ww | BWB bij/vz de/lw halte/zn
+O Mijn/vnw vriendin/zn | PV woont/ww | BWB in/vz een/lw oude/bn molen/zn
+O De/lw kaars/zn | PV flakkert/ww
+O De/lw baby/zn | PV lacht/ww | BWB vaak/bw
+BWB Altijd/bw | PV vergeet/ww | O hij/vnw | LV zijn/vnw sleutels/zn
+O De/lw ober/zn | PV brengt/ww | MV ons/vnw | LV de/lw soep/zn
+O De/lw jongen/zn | PV bakt/ww | MV zijn/vnw ouders/zn | LV een/lw ei/zn
+O Zij/vnw | PV koopt/ww | LV zes/tw postzegels/zn
+O Het/lw regenwater/zn | PV vult/ww | LV de/lw ton/zn
+O Wij/vnw | PV hangen/ww | LV de/lw tekeningen/zn | BWB aan/vz de/lw muur/zn
+O Ik/vnw | PV ruik/ww | LV versgebakken/bn brood/zn
+O De/lw visser/zn | PV gooit/ww | LV zijn/vnw net/zn | BWB in/vz zee/zn
+O Jullie/vnw | PV oefenen/ww | BWB woensdag/zn | LV het/lw toneelstuk/zn
+O De/lw conducteur/zn | PV controleert/ww | LV onze/vnw kaartjes/zn
+O De/lw ridder/zn | PV poetst/ww | LV zijn/vnw glimmende/bn helm/zn
+O Een/lw vlinder/zn | PV rust/ww | BWB op/vz een/lw blad/zn
+O De/lw meester/zn | PV schrijft/ww | LV drie/tw moeilijke/bn woorden/zn | BWB op/vz het/lw bord/zn
+O Mijn/vnw zusje/zn | PV knuffelt/ww | LV haar/vnw beer/zn
+O De/lw bouwvakkers/zn | PV metselen/ww | LV een/lw hoge/bn muur/zn
+O Het/lw koor/zn | PV zingt/ww | BWB in/vz de/lw kerk/zn
+BWB Daar/bw | PV ligt/ww | O je/vnw jas/zn
+O De/lw vrouw/zn | PV verzorgt/ww | LV haar/vnw planten/zn
+O Ik/vnw | PV maak/ww | MV mijn/vnw opa/zn | LV een/lw tekening/zn
+O De/lw spin/zn | PV weeft/ww | LV een/lw groot/bn web/zn
+O Onze/vnw klas/zn | PV verzorgt/ww | LV twee/tw cavia's/zn
+O Die/vnw winkel/zn | PV verkoopt/ww | LV gekleurde/bn kralen/zn
+O Deze/vnw trein/zn | PV rijdt/ww | BWB naar/vz de/lw stad/zn
+O Dat/vnw meisje/zn | PV draagt/ww | LV een/lw gele/bn regenjas/zn
+BWB Misschien/bw | PV komt/ww | O oma/zn | BWB morgen/bw
+O De/lw kinderen/zn | PV bouwen/ww | LV een/lw hut/zn | BWB achter/vz de/lw schuur/zn
+O Veel/tw vogels/zn | PV trekken/ww | BWB in/vz de/lw herfst/zn | BWB naar/vz het/lw zuiden/zn
+O Enkele/tw leerlingen/zn | PV maken/ww | LV een/lw affiche/zn
+O Weinig/tw mensen/zn | PV kennen/ww | LV dat/vnw pad/zn
+O Alle/tw gasten/zn | PV zingen/ww
+O De/lw astronoom/zn | PV bestudeert/ww | LV de/lw maan/zn
+O Mijn/vnw broer/zn | PV stemt/ww | LV zijn/vnw gitaar/zn
+O De/lw gids/zn | PV wijst/ww | MV de/lw toeristen/zn | LV de/lw weg/zn
+O Die/vnw oude/bn boom/zn | PV verliest/ww | LV zijn/vnw blaadjes/zn
+# wwg
+O De/lw smid/zn | PV heeft/ww | LV een/lw hek/zn | WG gemaakt/ww
+O Ik/vnw | PV heb/ww | LV een/lw komeet/zn | WG gezien/ww
+O De/lw mol/zn | PV is/ww | LV een/lw gang/zn | WG aan/vz het/lw graven/ww
+O Wij/vnw | PV willen/ww | BWB morgen/bw | LV de/lw toren/zn | WG beklimmen/ww
+O De/lw fotograaf/zn | PV zal/ww | LV ons/vnw | WG fotograferen/ww
+O Zij/vnw | PV heeft/ww | LV het/lw antwoord/zn | WG geraden/ww
+O De/lw bloemist/zn | PV is/ww | LV een/lw boeket/zn | WG aan/vz het/lw binden/ww
+O Jij/vnw | PV hebt/ww | LV een/lw mooie/bn brief/zn | WG geschreven/ww
+O De/lw lammetjes/zn | PV zijn/ww | BWB in/vz de/lw wei/zn | WG geboren/ww
+O Hij/vnw | PV moet/ww | BWB nog/bw | LV zijn/vnw kamer/zn | WG opruimen/ww
+O De/lw timmerman/zn | PV heeft/ww | LV een/lw stevige/bn kast/zn | WG gemaakt/ww
+O Wij/vnw | PV hebben/ww | BWB in/vz de/lw bergen/zn | WG gewandeld/ww
+O De/lw kapper/zn | PV heeft/ww | LV mijn/vnw haar/zn | WG geknipt/ww
+O Het/lw schip/zn | PV is/ww | BWB naar/vz de/lw haven/zn | WG gevaren/ww
+O Ik/vnw | PV wil/ww | BWB later/bw | BWB in/vz een/lw orkest/zn | WG spelen/ww
+O Jij/vnw | PV mag/ww | MV de/lw vissen/zn | LV voer/zn | WG geven/ww
+O De/lw kok/zn | PV is/ww | LV uien/zn | WG aan/vz het/lw snijden/ww
+O Zij/vnw | PV waren/ww | LV een/lw puzzel/zn | WG aan/vz het/lw leggen/ww
+O De/lw agent/zn | PV moest/ww | LV het/lw verkeer/zn | WG regelen/ww
+O De/lw kinderen/zn | PV hebben/ww | LV de/lw hele/bn taart/zn | WG opgegeten/ww
+O Mijn/vnw opa/zn | PV zal/ww | MV mij/vnw | LV een/lw dobbelspel/zn | WG leren/ww
+O De/lw bloemen/zn | PV zijn/ww | BWB in/vz een/lw week/zn | WG gegroeid/ww
+O Zij/vnw | PV heeft/ww | LV een/lw brief/zn | WG geschreven/ww
+O Wij/vnw | PV hebben/ww | LV het/lw hele/bn boek/zn | WG gelezen/ww
+O De/lw kok/zn | PV wil/ww | LV een/lw nieuwe/bn saus/zn | WG proeven/ww
+O Ik/vnw | PV kan/ww | LV dat/vnw lied/zn | WG zingen/ww
+BWB Morgen/bw | PV gaan/ww | O we/vnw | LV pannenkoeken/zn | WG bakken/ww
+O Mijn/vnw neef/zn | PV is/ww | LV een/lw tekening/zn | WG aan/vz het/lw maken/ww
+O De/lw kinderen/zn | PV waren/ww | WG aan/vz het/lw zingen/ww
+O Hij/vnw | PV had/ww | MV zijn/vnw oma/zn | LV een/lw bloem/zn | WG gegeven/ww
+O Jij/vnw | PV mag/ww | LV de/lw eieren/zn | WG breken/ww
+O Mijn/vnw zus/zn | PV is/ww | BWB naar/vz de/lw markt/zn | WG gefietst/ww
+BWB Gisteren/bw | PV hebben/ww | O de/lw buren/zn | LV hun/vnw schuur/zn | WG geverfd/ww
+O De/lw bakker/zn | PV heeft/ww | BWB vanmorgen/bw | LV honderd/tw broodjes/zn | WG gebakken/ww
+O Ik/vnw | PV heb/ww | LV mijn/vnw sleutel/zn | WG gevonden/ww
+O De/lw poes/zn | PV heeft/ww | LV een/lw muis/zn | WG gevangen/ww
+O Wij/vnw | PV hebben/ww | BWB de/lw hele/bn middag/zn | WG gezwommen/ww
+O Mijn/vnw opa/zn | PV heeft/ww | BWB vroeger/bw | BWB in/vz een/lw fabriek/zn | WG gewerkt/ww
+O De/lw juf/zn | PV had/ww | LV de/lw toetsen/zn | BWB al/bw | WG nagekeken/ww
+O Het/lw jongetje/zn | PV heeft/ww | LV zijn/vnw melk/zn | WG gedronken/ww
+O De/lw tuinman/zn | PV heeft/ww | LV nieuwe/bn struiken/zn | WG geplant/ww
+BWB Gisteren/bw | PV heeft/ww | O papa/zn | LV erwtensoep/zn | WG gemaakt/ww
+O Zij/vnw | PV hebben/ww | LV een/lw prachtig/bn lied/zn | WG bedacht/ww
+O Ik/vnw | PV had/ww | LV die/vnw film/zn | BWB al/bw | WG gezien/ww
+O De/lw hond/zn | PV heeft/ww | BWB onder/vz de/lw tafel/zn | WG geslapen/ww
+O Je/vnw broer/zn | PV heeft/ww | LV een/lw vlieger/zn | WG gemaakt/ww
+O De/lw kinderen/zn | PV hadden/ww | LV hun/vnw jassen/zn | WG vergeten/ww
+O Onze/vnw meester/zn | PV heeft/ww | BWB vroeger/bw | BWB in/vz Spanje/zn | WG gewoond/ww
+O Mijn/vnw vriendin/zn | PV heeft/ww | MV mij/vnw | LV een/lw geheim/zn | WG verteld/ww
+O De/lw postbode/zn | PV heeft/ww | MV ons/vnw | LV twee/tw brieven/zn | WG gebracht/ww
+O Oma/zn | PV heeft/ww | MV de/lw kinderen/zn | LV een/lw spel/zn | WG geleerd/ww
+O Het/lw vliegtuig/zn | PV is/ww | BWB om/vz tien/tw uur/zn | WG geland/ww
+O De/lw gasten/zn | PV zijn/ww | BWB te/vz voet/zn | WG gekomen/ww
+O Wij/vnw | PV zijn/ww | BWB naar/vz huis/zn | WG gerend/ww
+O De/lw ballon/zn | PV is/ww | BWB over/vz het/lw dorp/zn | WG gevlogen/ww
+O Ik/vnw | PV ben/ww | BWB naar/vz school/zn | WG gelopen/ww
+O De/lw kikker/zn | PV is/ww | BWB in/vz de/lw sloot/zn | WG gesprongen/ww
+BWB Vanmorgen/bw | PV zijn/ww | O de/lw zwaluwen/zn | BWB naar/vz het/lw zuiden/zn | WG vertrokken/ww
+O Hij/vnw | PV was/ww | BWB in/vz de/lw stoel/zn | WG gevallen/ww
+O Jij/vnw | PV moet/ww | LV je/vnw tanden/zn | WG poetsen/ww
+O Wij/vnw | PV willen/ww | LV een/lw boomhut/zn | WG bouwen/ww
+O De/lw baby/zn | PV kan/ww | BWB al/bw | WG lopen/ww
+O Ik/vnw | PV zal/ww | MV je/vnw | LV een/lw kaartje/zn | WG sturen/ww
+O Zij/vnw | PV wil/ww | BWB later/bw | LV boeken/zn | WG schrijven/ww
+O De/lw leerling/zn | PV moet/ww | LV de/lw woorden/zn | WG oefenen/ww
+BWB Straks/bw | PV ga/ww | O ik/vnw | LV een/lw cake/zn | WG bakken/ww
+O Oma/zn | PV wil/ww | MV mij/vnw | LV een/lw oud/bn recept/zn | WG leren/ww
+O Wij/vnw | PV moeten/ww | MV de/lw poes/zn | LV vers/bn water/zn | WG geven/ww
+O De/lw goochelaar/zn | PV kan/ww | LV munten/zn | WG verstoppen/ww
+O De/lw kinderen/zn | PV zullen/ww | BWB vrijdag/zn | LV een/lw lied/zn | WG zingen/ww
+O Je/vnw moeder/zn | PV wil/ww | LV een/lw foto/zn | WG maken/ww
+O Niemand/vnw | PV durfde/ww | BWB in/vz de/lw kelder/zn | WG kijken/ww
+O De/lw ploeg/zn | PV wil/ww | LV de/lw beker/zn | WG winnen/ww
+O Ik/vnw | PV mocht/ww | LV de/lw hond/zn | WG vasthouden/ww
+O Hij/vnw | PV kon/ww | LV de/lw knoop/zn | BWB niet/bw | WG vinden/ww
+O Het/lw meisje/zn | PV wilde/ww | BWB graag/bw | LV dolfijnen/zn | WG zien/ww
+O Mijn/vnw ouders/zn | PV gaan/ww | BWB zaterdag/zn | BWB in/vz de/lw tuin/zn | WG werken/ww
+O De/lw bakker/zn | PV is/ww | LV broden/zn | WG aan/vz het/lw snijden/ww
+O Ik/vnw | PV ben/ww | BWB in/vz mijn/vnw kamer/zn | WG aan/vz het/lw lezen/ww
+O De/lw honden/zn | PV zijn/ww | WG aan/vz het/lw blaffen/ww
+O Mijn/vnw zusje/zn | PV is/ww | WG aan/vz het/lw slapen/ww
+O Jullie/vnw | PV zijn/ww | LV een/lw taart/zn | WG aan/vz het/lw versieren/ww
+O Wij/vnw | PV waren/ww | BWB in/vz de/lw keuken/zn | WG aan/vz het/lw afwassen/ww
+O Jij/vnw | PV bent/ww | WG aan/vz het/lw dromen/ww
+O De/lw jongen/zn | PV was/ww | LV zijn/vnw fiets/zn | WG aan/vz het/lw poetsen/ww
+O Het/lw water/zn | PV is/ww | WG aan/vz het/lw koken/ww
+O De/lw merels/zn | PV zijn/ww | BWB in/vz de/lw heg/zn | WG aan/vz het/lw fluiten/ww
+O Oma/zn | PV is/ww | BWB bij/vz het/lw raam/zn | WG aan/vz het/lw breien/ww
+O De/lw leerlingen/zn | PV zijn/ww | LV sommen/zn | WG aan/vz het/lw maken/ww
+O Haar/vnw vader/zn | PV heeft/ww | LV het/lw dak/zn | WG gerepareerd/ww
+O Ik/vnw | PV heb/ww | BWB lang/bw | WG geslapen/ww
+O De/lw schrijver/zn | PV heeft/ww | LV dertig/tw boeken/zn | WG geschreven/ww
+O We/vnw | PV hebben/ww | LV de/lw pizza/zn | BWB al/bw | WG verdeeld/ww
+O De/lw verf/zn | PV is/ww | BWB van/vz de/lw tafel/zn | WG gedruppeld/ww
+BWB Vanmiddag/bw | PV kun/ww | O je/vnw | LV ons/vnw | WG helpen/ww
+O Mijn/vnw oom/zn | PV zal/ww | LV de/lw klok/zn | WG repareren/ww
+O De/lw directeur/zn | PV gaat/ww | LV de/lw speeltuin/zn | WG openen/ww
+O Zij/vnw | PV heeft/ww | BWB nooit/bw | LV een/lw walvis/zn | WG gezien/ww
+# nwg
+O De/lw dagen/zn | PV worden/ww | ND korter/bn
+O Mijn/vnw vader/zn | PV is/ww | ND timmerman/zn
+O Het/lw bad/zn | PV is/ww | ND warm/bn
+O Die/vnw kat/zn | PV lijkt/ww | ND lief/bn
+O De/lw vloer/zn | PV bleef/ww | ND glad/bn
+O Onze/vnw tuin/zn | PV wordt/ww | ND prachtig/bn
+O De/lw soep/zn | PV is/ww | ND heet/bn
+O Mijn/vnw neef/zn | PV wordt/ww | ND kok/zn
+O De/lw bladzijden/zn | PV zijn/ww | ND geel/bn
+O De/lw lucht/zn | PV bleef/ww | ND grijs/bn
+O Jouw/vnw verhaal/zn | PV lijkt/ww | ND echt/bn
+O De/lw melk/zn | PV werd/ww | ND zuur/bn
+O Mijn/vnw zus/zn | PV is/ww | ND jarig/bn
+O Die/vnw liedjes/zn | PV blijven/ww | ND mooi/bn
+O Mijn/vnw oom/zn | PV is/ww | ND brandweerman/zn
+O Haar/vnw moeder/zn | PV wordt/ww | ND dierenarts/zn
+O Het/lw water/zn | PV is/ww | ND ijskoud/bn
+O De/lw straten/zn | PV worden/ww | ND nat/bn
+O Ik/vnw | PV ben/ww | ND benieuwd/bn
+O De/lw jongen/zn | PV bleek/ww | ND handig/bn
+O Zijn/vnw schoenen/zn | PV zijn/ww | ND nieuw/bn
+O Het/lw antwoord/zn | PV lijkt/ww | ND juist/bn
+O Jij/vnw | PV bent/ww | ND sterk/bn
+O De/lw nachten/zn | PV worden/ww | ND langer/bn
+O De/lw klas/zn | PV was/ww | ND stil/bn
+O Wij/vnw | PV waren/ww | ND moe/bn
+O De/lw banaan/zn | PV is/ww | ND rijp/bn
+O Dat/vnw boek/zn | PV blijft/ww | ND spannend/bn
+O Onze/vnw buurman/zn | PV is/ww | ND bakker/zn
+O De/lw kinderen/zn | PV werden/ww | ND ongeduldig/bn
+O Het/lw brood/zn | PV wordt/ww | ND hard/bn
+O De/lw hemel/zn | PV was/ww | ND helderblauw/bn
+O Mijn/vnw thee/zn | PV is/ww | ND lauw/bn
+O De/lw opdracht/zn | PV bleek/ww | ND moeilijk/bn
+O Zijn/vnw zus/zn | PV blijft/ww | ND vrolijk/bn
+O De/lw kikkers/zn | PV zijn/ww | ND groen/bn
+O Deze/vnw puzzel/zn | PV lijkt/ww | ND eenvoudig/bn
+O Mijn/vnw opa/zn | PV was/ww | ND schipper/zn
+# zin2
+O De/lw kinderen/zn | PV zwijgen,/ww | VW terwijl/vw | O de/lw verteller/zn | LV een/lw sprookje/zn | PV vertelt/ww
+O Ik/vnw | PV eet/ww | LV een/lw appel,/zn | VW want/vw | O ik/vnw | PV heb/ww | LV honger/zn
+O Opa/zn | PV hoopt/ww | VW dat/vw | O de/lw tomaten/zn | BWB snel/bw | ND rijp/bn | PV worden/ww
+O De/lw poes/zn | PV miauwt,/ww | VW omdat/vw | O ze/vnw | LV honger/zn | PV heeft/ww
+VW Omdat/vw | O de/lw brug/zn | ND open/bn | PV is,/ww | PV wachten/ww | O de/lw fietsers/zn
+O Wij/vnw | PV tellen/ww | LV de/lw stemmen,/zn | VW en/vw | O de/lw juf/zn | PV noteert/ww | LV de/lw uitslag/zn
+VW Als/vw | O de/lw zon/zn | PV schijnt,/ww | PV zitten/ww | O we/vnw | BWB in/vz de/lw tuin/zn
+VW Omdat/vw | O ik/vnw | ND jarig/bn | PV ben,/ww | PV bakt/ww | O papa/zn | LV een/lw taart/zn
+VW Terwijl/vw | O de/lw juf/zn | LV een/lw verhaal/zn | PV leest,/ww | PV luisteren/ww | O de/lw kinderen/zn
+O De/lw jongen/zn | PV wast/ww | LV zijn/vnw handen,/zn | VW want/vw | O hij/vnw | PV gaat/ww | WG koken/ww
+O Wij/vnw | PV dachten/ww | VW dat/vw | O de/lw winkel/zn | ND open/bn | PV was/ww
+O Mijn/vnw zus/zn | PV vraagt/ww | VW of/vw | O ik/vnw | LV haar/vnw | PV help/ww
+O Ik/vnw | PV weet/ww | VW dat/vw | O jij/vnw | BWB graag/bw | LV boeken/zn | PV leest/ww
+O De/lw hond/zn | PV kwispelt,/ww | VW als/vw | O hij/vnw | LV zijn/vnw baas/zn | PV ziet/ww
+O Oma/zn | PV leest/ww | BWB eerst/bw | LV het/lw recept,/zn | VW want/vw | O zij/vnw | PV wil/ww | LV niets/vnw | WG vergeten/ww
+O De/lw lamp/zn | PV brandt/ww | BWB nog,/bw | VW hoewel/vw | O het/vnw | BWB al/bw | ND licht/bn | PV is/ww
+VW Omdat/vw | O het/lw ijs/zn | ND dun/bn | PV was,/ww | PV bleven/ww | O wij/vnw | BWB aan/vz de/lw kant/zn
+O Ik/vnw | PV spaar/ww | LV mijn/vnw zakgeld,/zn | VW want/vw | O ik/vnw | PV wil/ww | LV een/lw gitaar/zn | WG kopen/ww
+O De/lw meester/zn | PV zegt/ww | VW dat/vw | O wij/vnw | BWB morgen/bw | BWB naar/vz het/lw museum/zn | PV gaan/ww
+O Jij/vnw | PV dekt/ww | LV de/lw tafel,/zn | VW en/vw | O ik/vnw | PV snijd/ww | LV het/lw brood/zn
+O Papa/zn | PV wilde/ww | WG fietsen,/ww | VW maar/vw | O zijn/vnw band/zn | PV was/ww | ND lek/bn
+VW Terwijl/vw | O de/lw regen/zn | BWB op/vz het/lw dak/zn | PV tikt,/ww | PV schrijf/ww | O ik/vnw | LV een/lw gedicht/zn
+O De/lw kinderen/zn | PV lachen,/ww | VW omdat/vw | O de/lw clown/zn | PV struikelt/ww
+O Hij/vnw | PV vertelt/ww | MV ons/vnw | VW dat/vw | O hij/vnw | LV een/lw boek/zn | PV schrijft/ww
+VW Als/vw | O het/vnw | PV vriest,/ww | PV schaatsen/ww | O wij/vnw | BWB op/vz de/lw sloot/zn
+O De/lw bakker/zn | PV zegt/ww | VW dat/vw | O het/lw brood/zn | ND warm/bn | PV is/ww
+VW Terwijl/vw | O het/lw deeg/zn | PV rijst,/ww | PV wassen/ww | O we/vnw | LV de/lw kommen/zn
+O De/lw jongen/zn | PV oefent/ww | BWB elke/vnw dag,/zn | VW omdat/vw | O hij/vnw | BWB in/vz een/lw band/zn | PV wil/ww | WG spelen/ww
+VW Als/vw | O je/vnw | LV de/lw snaren/zn | PV plukt,/ww | PV hoor/ww | O je/vnw | LV een/lw toon/zn
+O Zij/vnw | PV schrijft/ww | LV een/lw lied,/zn | VW terwijl/vw | O haar/vnw zus/zn | LV de/lw maat/zn | PV tikt/ww
+O De/lw meester/zn | PV vraagt/ww | VW of/vw | O wij/vnw | LV ons/vnw boek/zn | BWB al/bw | PV hebben/ww | WG gelezen/ww
+O Ik/vnw | PV lees/ww | BWB nog/bw even/bw | VW omdat/vw | O het/lw boek/zn | ND spannend/bn | PV is/ww
+O De/lw oven/zn | PV piept,/ww | VW als/vw | O de/lw koekjes/zn | ND klaar/bn | PV zijn/ww
+O Oma/zn | PV zingt/ww | VW terwijl/vw | O ze/vnw | LV de/lw tafel/zn | PV dekt/ww
+O Hij/vnw | PV wil/ww | WG slapen,/ww | VW maar/vw | O de/lw baby/zn | PV huilt/ww
+O De/lw taart/zn | PV mislukte,/ww | VW omdat/vw | O ik/vnw | LV de/lw suiker/zn | PV vergat/ww
+O De/lw hond/zn | PV blaft,/ww | VW hoewel/vw | O niemand/vnw | BWB aan/vz de/lw deur/zn | PV staat/ww
+VW Als/vw | O je/vnw | LV een/lw pizza/zn | BWB in/vz vieren/tw | PV snijdt,/ww | PV krijgt/ww | O ieder/vnw | LV een/lw kwart/zn
+O Opa/zn | PV zegt/ww | VW dat/vw | O hij/vnw | BWB vroeger/bw | LV veel/tw brieven/zn | PV schreef/ww
+O Mijn/vnw zus/zn | PV oefent/ww | BWB veel,/bw | VW omdat/vw | O ze/vnw | BWB graag/bw | LV piano/zn | PV speelt/ww
+VW Als/vw | O de/lw bel/zn | PV gaat,/ww | PV pakken/ww | O de/lw kinderen/zn | LV hun/vnw jassen/zn
+VW Terwijl/vw | O papa/zn | PV kookt,/ww | PV dek/ww | O ik/vnw | LV de/lw tafel/zn
+VW Hoewel/vw | O hij/vnw | ND moe/bn | PV was,/ww | PV las/ww | O hij/vnw | BWB verder/bw
+O Ik/vnw | PV hoop/ww | VW dat/vw | O jij/vnw | BWB morgen/bw | PV komt/ww
+O De/lw juf/zn | PV vraagt/ww | VW of/vw | O wij/vnw | LV het/lw verhaal/zn | PV begrijpen/ww
+O Hij/vnw | PV weet/ww | VW dat/vw | O de/lw winkel/zn | BWB om/vz zes/tw uur/zn | PV sluit/ww
+O Mijn/vnw oma/zn | PV vertelt/ww | VW dat/vw | O zij/vnw | BWB vroeger/bw | BWB op/vz een/lw boerderij/zn | PV woonde/ww
+O De/lw vogels/zn | PV zingen,/ww | VW want/vw | O de/lw lente/zn | PV begint/ww
+O Ik/vnw | PV wilde/ww | WG zwemmen,/ww | VW maar/vw | O het/lw water/zn | PV was/ww | ND te/bw koud/bn
+O De/lw bakker/zn | PV kneedt/ww | LV het/lw deeg/zn | VW en/vw | O zijn/vnw vrouw/zn | PV verkoopt/ww | LV het/lw brood/zn
+O Mijn/vnw broer/zn | PV tekent/ww | LV een/lw draak/zn | VW en/vw | O ik/vnw | PV kleur/ww | LV de/lw vleugels/zn
+O Jij/vnw | PV mag/ww | LV de/lw beslagkom/zn | WG uitlikken,/ww | VW als/vw | O je/vnw | PV helpt/ww
+O De/lw kinderen/zn | PV juichen,/ww | VW omdat/vw | O hun/vnw ploeg/zn | PV wint/ww
+O Ik/vnw | PV bewaar/ww | LV de/lw brief,/zn | VW omdat/vw | O hij/vnw | ND bijzonder/bn | PV is/ww
+O Zij/vnw | PV fluit/ww | LV een/lw liedje,/zn | VW terwijl/vw | O ze/vnw | BWB door/vz het/lw bos/zn | PV wandelt/ww
+VW Omdat/vw | O de/lw bus/zn | ND laat/bn | PV was,/ww | PV liepen/ww | O we/vnw | BWB naar/vz huis/zn
+O Hij/vnw | PV neemt/ww | LV een/lw paraplu,/zn | VW want/vw | O de/lw lucht/zn | PV wordt/ww | ND donker/bn
+O De/lw poes/zn | PV spint,/ww | VW als/vw | O je/vnw | LV haar/vnw | PV aait/ww
+O Mama/zn | PV denkt/ww | VW dat/vw | O de/lw cake/zn | ND bijna/bw gaar/bn | PV is/ww
+O De/lw kinderen/zn | PV wachten,/ww | VW terwijl/vw | O de/lw juf/zn | LV de/lw toetsen/zn | PV uitdeelt/ww
+O Wij/vnw | PV eten/ww | LV soep,/zn | VW want/vw | O het/vnw | PV is/ww | ND koud/bn
+# paar
+O De/lw bakker/zn | PV kneedt/ww | LV het/lw deeg/zn
+= Het deeg wordt door de bakker gekneed
+O De/lw meester/zn | PV leest/ww | LV het/lw verhaal/zn
+= Het verhaal wordt door de meester gelezen
+O Mijn/vnw zus/zn | PV schreef/ww | LV de/lw brief/zn
+= De brief werd door mijn zus geschreven
+O Opa/zn | PV bakte/ww | LV de/lw koekjes/zn
+= De koekjes werden door opa gebakken
+O De/lw klas/zn | PV zingt/ww | LV het/lw lied/zn
+= Het lied wordt door de klas gezongen
+O De/lw hond/zn | PV begraaft/ww | LV het/lw bot/zn
+= Het bot wordt door de hond begraven
+O De/lw tuinman/zn | PV snoeit/ww | LV de/lw rozen/zn
+= De rozen worden door de tuinman gesnoeid
+O De/lw poes/zn | PV ving/ww | LV de/lw muis/zn
+= De muis werd door de poes gevangen
+O De/lw schilder/zn | PV verft/ww | LV de/lw voordeur/zn
+= De voordeur wordt door de schilder geverfd
+O Papa/zn | PV snijdt/ww | LV de/lw pizza/zn
+= De pizza wordt door papa gesneden
+O De/lw kinderen/zn | PV versieren/ww | LV de/lw klas/zn
+= De klas wordt door de kinderen versierd
+O De/lw juf/zn | PV prijst/ww | LV de/lw leerlingen/zn
+= De leerlingen worden door de juf geprezen
+O De/lw monteur/zn | PV repareerde/ww | LV de/lw motor/zn
+= De motor werd door de monteur gerepareerd
+O Oma/zn | PV breide/ww | LV deze/vnw sjaal/zn
+= Deze sjaal werd door oma gebreid
+O De/lw boer/zn | PV melkt/ww | LV de/lw koeien/zn
+= De koeien worden door de boer gemolken
+O De/lw bibliothecaresse/zn | PV zoekt/ww | LV het/lw boek/zn
+= Het boek wordt door de bibliothecaresse gezocht
+O De/lw wind/zn | PV brak/ww | LV de/lw tak/zn
+= De tak werd door de wind gebroken
+O Mijn/vnw ouders/zn | PV kochten/ww | LV de/lw piano/zn
+= De piano werd door mijn ouders gekocht
+O De/lw postbode/zn | PV brengt/ww | LV het/lw pakje/zn
+= Het pakje wordt door de postbode gebracht
+O De/lw kok/zn | PV proeft/ww | LV de/lw saus/zn
+= De saus wordt door de kok geproefd
+O De/lw dirigent/zn | PV leidt/ww | LV het/lw koor/zn
+= Het koor wordt door de dirigent geleid
+O De/lw jongen/zn | PV tekende/ww | LV die/vnw draak/zn
+= Die draak werd door de jongen getekend
+O De/lw brandweer/zn | PV redde/ww | LV het/lw katje/zn
+= Het katje werd door de brandweer gered
+O De/lw verpleegster/zn | PV verzorgt/ww | LV de/lw wond/zn
+= De wond wordt door de verpleegster verzorgd
+O De/lw directeur/zn | PV opende/ww | LV het/lw feest/zn
+= Het feest werd door de directeur geopend`;
+/*ZINNEN-EIND*/
 const SOORT = {zn: "zelfstandig naamwoord", lw: "lidwoord", bn: "bijvoeglijk naamwoord", ww: "werkwoord", vz: "voorzetsel", vw: "voegwoord", vnw: "voornaamwoord", tw: "telwoord"};
 const DEEL = {O: "onderwerp", PV: "persoonsvorm", WG: "gezegde", NWG: "gezegde", LV: "lijdend voorwerp", MV: "meewerkend voorwerp", BWB: "bijwoordelijke bepaling"};
-const tok = (w, s, d) => ({w, s, d: d || null});
-const tokx = (w, s, d) => Object.assign(tok(w, s, d), {x: 1});   // twijfelgeval (tijdwoord, bijwoord): nooit als vraag, nooit als goed of fout aangerekend
+const LIDW = {PV: "de", BWB: "de"};   // de persoonsvorm, de bijwoordelijke bepaling; al het andere: het
 const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
+const lc = w => w.toLowerCase();
+const VGW_BIJ = ["omdat","terwijl","als","hoewel","dat","of"];             // onderschikkend: bijzin
+const AANW = ["deze","die","dit","dat"], BEZIT = ["mijn","jouw","je","zijn","haar","ons","onze","hun"];
+const ONBEP = ["elke","elk","ieder","niemand","niets","het"];             // nooit als vraag
+const PRECIES = w => !["veel","weinig","enkele","alle"].includes(w);
 
-/* ---------- zinsbouw: elke zin is een lijst tokens met woordsoort (s) en zinsdeel (d) ---------- */
-function np(role, pool, opts){  // naamwoordgroep: lidwoord (+ bn) + zn, of voornaamwoord, of telwoord + meervoud
-  opts = opts || {};
-  const n = pick(pool);
-  const kind = opts.kind || pick(["lw", "lw", "lw", "bn", "bn", "bez", "aanw", "tw"]);
-  if (kind === "pron" || (opts.pron && Math.random() < .5)){ const p = pick(opts.subject ? PVNW : [["hem","3"],["haar","3"],["ons","p"]]); return {toks: [tok(p[0], "vnw", role)], num: p[1] === "p" ? "pl" : "sg", pers: p[1], head: p[0]}; }
-  if (kind === "tw"){ const t = pick(TW); return {toks: [tok(t[0], "tw", role), tok(n[2], "zn", role)], num: "pl", pers: "3", head: n[2]}; }
-  if (kind === "bez"){ const b = pick(BVNW); return {toks: [tok(b === "onze" && n[0] === "het" ? "ons" : b, "vnw", role), tok(n[1], "zn", role)], num: "sg", pers: "3", head: n[1]}; }   // ons kind, onze juf
-  if (kind === "aanw"){ const a = n[0] === "het" ? pick(["dit", "dat"]) : pick(["deze", "die"]); return {toks: [tok(a, "vnw", role), tok(n[1], "zn", role)], num: "sg", pers: "3", head: n[1]}; }
-  const lw = opts.indef ? "een" : n[0];
-  const toks = [tok(lw, "lw", role)]; if (kind === "bn"){ const b = pick(pool === PERS || pool === MENS ? BN_P : BN_D); toks.push(tok(lw === "een" && n[0] === "het" ? b[0] : b[1], "bn", role)); } toks.push(tok(n[1], "zn", role));
-  return {toks, num: "sg", pers: "3", head: n[1]};
+/* woorden waar de vraag naar de woordsoort niet eenduidig of niet aan de orde is, krijgen x: nooit gevraagd, nooit aangerekend */
+function merk(t){
+  t.forEach((w, i) => { const l = lc(w.w), na = t.slice(i + 1).find(y => y.s !== "bn" && y.s !== "tw");
+    if (w.s === "bw" || (w.d === "WG" && w.s !== "ww") || (w.s === "vz" && l === "te") || (w.s === "vnw" && ONBEP.includes(l)) || (w.s === "bn" && !(na && na.s === "zn"))) w.x = 1; });
+  return t;
 }
-function bwb(kind, tense){
-  kind = kind || pick(["tijd", "plek", "hoe"]);
-  if (kind === "tijd"){ const t = pick(TIJD[tense || "tt"]); return t === "elke dag" ? [tokx("elke", "vnw", "BWB"), tokx("dag", "zn", "BWB")] : [tokx(t, "zn", "BWB")]; }
-  if (kind === "plek"){ const p = pick(PLEK); return [tok(pick(p[3]), "vz", "BWB"), tok(p[0], "lw", "BWB"), tok(p[1], "zn", "BWB")]; }
-  return [tokx(pick(HOE), "bn", "BWB")];   // bijwoord; in groep 8 wordt 'snel' bij de bijvoeglijke naamwoorden/bijwoorden gerekend; we vragen er nooit de woordsoort van
+function leesZin(regel){
+  const t = [];
+  regel.split("|").forEach((deel, g) => { const p = deel.trim().split(/\s+/), d = p.shift();
+    p.forEach(x => { const [a, s] = x.split("/"); const tok = {w: a.replace(/,$/, ""), s, d: d === "VW" ? null : d, g}; if (/,$/.test(a)) tok.k = 1; t.push(tok); }); });
+  return merk(t);
 }
-function pvForm(v, num, tense, pers){ if (tense === "vt") return num === "pl" ? v[4] : v[3]; if (num === "pl") return v[2]; return pers === "1" ? v[7] : v[1]; }
-function sentence(opts){
-  opts = opts || {};
-  const tense = opts.tense || pick(["tt", "tt", "vt"]);
-  const vpool = opts.vsoort ? WW.filter(v => v[6] === opts.vsoort) : WW;
-  const v = pick(vpool);
-  const S = np("O", DIER_OK.includes(v[0]) ? PERS : MENS, {subject: true, pron: opts.pron, kind: opts.skind});
-  const parts = [];
-  const bw = opts.bwb === false ? [] : bwb(opts.bwbKind, tense);
-  if (["wachten", "slapen"].includes(v[0])) bw.forEach(t => { if (t.w === "snel") t.w = "rustig"; });
-  const front = opts.front != null ? opts.front : (bw.length && bw[0].d === "BWB" && bw[0].s !== "bn" && Math.random() < .35);
-  // jij achter de persoonsvorm: geen t (vandaag pak jij)
-  const pv = front && bw.length && S.pers === "2" && tense === "tt" ? v[7] : pvForm(v, S.num, tense, S.pers);
-  const pvToks = pv.split(" ").map((w, i) => tok(w, "ww", i === 0 ? "PV" : "WG"));
-  let obj = null, mv = null;
-  const opool = (OBJ[v[0]] || []).map(byName).filter(Boolean);
-  if (v[6] === "t") obj = np("LV", opool, {indef: Math.random() < .4, kind: opts.okind});
-  if (v[6] === "m"){ mv = np("MV", PERS, {kind: pick(["lw", "bez", "aanw"])}); obj = np("LV", opool, {indef: true, kind: "lw"}); }
-  // volgorde: [BWB] PV O ... | O PV ...
-  // woordvolgorde (v0.9): tijd en hoe direct na de persoonsvorm (de jongen pakt snel de bal), een plek achteraan (… in de tuin)
-  const plekAchter = bw.length && bw[0].s === "vz";
-  if (front && bw.length){ parts.push(...bw, ...pvToks.slice(0, 1), ...S.toks); }
-  else { parts.push(...S.toks, ...pvToks.slice(0, 1)); if (bw.length && !plekAchter) parts.push(...bw); }
-  if (mv) parts.push(...mv.toks);
-  if (obj) parts.push(...obj.toks);
-  if (!front && plekAchter) parts.push(...bw);
-  if (pvToks.length > 1) parts.push(...pvToks.slice(1));
-  return {toks: parts, v, S, obj, mv, tense, num: S.num};
-}
-function render(toks){ return toks.map((t, i) => i === 0 ? cap(t.w) : t.w).join(" ") + "."; }
-function withBijzin(){
-  const hz = sentence({vsoort: "i", bwb: false, front: false, pron: false});
-  const bz = sentence({bwb: false, front: false, pron: false, tense: hz.tense});
-  // bijzin: voegwoord + onderwerp + (voorwerpen) + werkwoord(en) achteraan
-  const vw = tok(pick(VGW_BIJ), "vw", null);
-  const bzToks = [vw, ...bz.S.toks];
-  if (bz.mv) bzToks.push(...bz.mv.toks); if (bz.obj) bzToks.push(...bz.obj.toks);
-  const pvs = pvForm(bz.v, bz.num, bz.tense, bz.S.pers).split(" ");
-  bzToks.push(...pvs.map((w, i) => tok(w, "ww", i === 0 ? "PV" : "WG")));
-  const toks = hz.toks.map(t => Object.assign({}, t, {z: "hz"})).concat(bzToks.map(t => Object.assign({}, t, {z: "bz"})));
-  return {toks, hz, bz, vw: vw.w};
-}
-function withNevens(){
-  const tense = pick(["tt", "vt"]); const a = sentence({vsoort: "i", bwb: false, front: false, tense}), b = sentence({vsoort: "i", bwb: false, front: false, tense});
-  const vw = tok(pick(VGW_NEV), "vw", null);
-  return {toks: a.toks.map(t => Object.assign({}, t, {z: "hz"})).concat([Object.assign({}, vw, {z: "vw"})], b.toks.map(t => Object.assign({}, t, {z: "hz2"})))};
-}
-function lijdend(){  // bedrijvend: O pv LV → lijdend: LV wordt door O vd
-  const s = sentence({vsoort: "t", bwb: false, front: false, pron: false, okind: "lw", skind: "lw"});
-  const bedr = render(s.toks);
-  const hulp = s.tense === "vt" ? (s.obj.num === "pl" ? "werden" : "werd") : (s.obj.num === "pl" ? "worden" : "wordt");
-  const lijd = cap(s.obj.toks.map(t => t.w).join(" ")) + ` ${hulp} door ` + s.S.toks.map(t => t.w).join(" ") + ` ${s.v[5]}.`;
-  return {bedr, lijd, s};
+const tekst = t => t.map((x, i) => (i ? x.w : cap(x.w)) + (x.k ? "," : "")).join(" ") + ".";
+const ZINNEN = [], PAREN = [];
+{ let soort = "";
+  Z_BRON.split("\n").map(r => r.trim()).filter(Boolean).forEach(r => {
+    if (r[0] === "#") soort = r.slice(1).trim();
+    else if (r[0] === "=") PAREN.push({bedr: tekst(ZINNEN[ZINNEN.length - 1].toks), lijd: r.slice(1).trim() + ".", pv: ZINNEN[ZINNEN.length - 1].toks.find(x => x.d === "PV").w});
+    else ZINNEN.push({soort, toks: leesZin(r)}); }); }
+const ENKEL = ZINNEN.filter(z => z.soort !== "zin2"), TWEE = ZINNEN.filter(z => z.soort === "zin2");
+const werkw = t => t.filter(x => x.d === "PV" || x.d === "WG").length;
+const stukken = (t, d) => new Set(t.filter(x => x.d === d).map(x => x.g)).size;
+const laatst = [];   // de laatste zinnen komen niet meteen terug
+function kies(pool){ const vers = pool.filter(z => !laatst.includes(z)); const z = pick(vers.length ? vers : pool); laatst.push(z); if (laatst.length > 40) laatst.shift(); return z; }
+/* twee deelzinnen: hz, bz (met voegwoord) of hz2 */
+function delen(z){
+  const t = z.toks.map(x => Object.assign({}, x)), v = t.findIndex(x => x.s === "vw"), w = lc(t[v].w);
+  if (VGW_BIJ.includes(w)){ const eind = v === 0 ? t.findIndex(x => x.k) : t.length - 1; t.forEach((x, i) => x.z = i >= v && i <= eind ? "bz" : "hz"); }
+  else t.forEach((x, i) => x.z = i < v ? "hz" : i === v ? "vw" : "hz2");
+  return {toks: t, vw: w, bij: VGW_BIJ.includes(w)};
 }
 
 /* ---------- het gezegde (v0.7) ----------
    Werkwoordelijk gezegde (WWG): alle werkwoorden samen, ook als ze uit elkaar staan, en "aan het".
-   Naamwoordelijk gezegde (NWG): koppelwerkwoord + naamwoordelijk deel (hoe of wat het onderwerp is of wordt).
-   Tokens: d "PV" (persoonsvorm), "WG" (andere werkwoorden), "ND" (naamwoordelijk deel). Alle vormen met de hand
-   uitgeschreven; tests/generatoren.js controleert elke vorm tegen een eigen tabel. */
-const VORM = {   // [ik, jij, hij/zij/het, meervoud] tegenwoordige tijd · [enkelvoud, meervoud] verleden tijd
-  hebben: {tt: ["heb", "hebt", "heeft", "hebben"], vt: ["had", "hadden"]},
-  zijn: {tt: ["ben", "bent", "is", "zijn"], vt: ["was", "waren"]},
-  worden: {tt: ["word", "wordt", "wordt", "worden"], vt: ["werd", "werden"]},
-  blijven: {tt: ["blijf", "blijft", "blijft", "blijven"], vt: ["bleef", "bleven"]},
-  lijken: {tt: ["lijk", "lijkt", "lijkt", "lijken"], vt: ["leek", "leken"]},
-  willen: {tt: ["wil", "wilt", "wil", "willen"], vt: ["wilde", "wilden"]},
-  moeten: {tt: ["moet", "moet", "moet", "moeten"], vt: ["moest", "moesten"]},
-  kunnen: {tt: ["kan", "kunt", "kan", "kunnen"], vt: ["kon", "konden"]}
-};
-const vorm = (ww, S, tense) => { const f = VORM[ww]; if (tense === "vt") return f.vt[S.num === "pl" ? 1 : 0]; return f.tt[S.num === "pl" ? 3 : S.pers === "1" ? 0 : S.pers === "2" ? 1 : 2]; };
-const KOPPEL = ["zijn", "worden", "blijven", "lijken"];
-const ND_PERS = ["moe", "blij", "vrolijk", "ziek", "boos", "stil", "lief", "nat"];
-const ND_DING = ["nieuw", "oud", "mooi", "vies", "groot", "klein", "nat"], ND_ETEN = ["lekker", "warm", "koud"], ETEN = ["taart", "koek", "brood", "appel"];
-const ND_BEROEP = ["juf", "meester", "kok", "bakker"];
-const RICHTING = [["naar", "huis"], ["naar", "school"], ["naar", "het", "park"], ["naar", "de", "winkel"]];
-const ZIJN_VD = [["lopen", "gelopen"], ["fietsen", "gefietst"], ["rennen", "gerend"], ["komen", "gekomen"]];
-const MODAAL = ["willen", "moeten", "kunnen"];
-function gezegde(sub){
-  const tense = pick(["tt", "tt", "vt"]);
-  const lw = (n, role) => tokx(n, "zn", role);
-  if (sub === "nwg"){
-    const ding = Math.random() < .3, beroep = false;
-    const S = ding ? np("O", DING, {subject: true, kind: pick(["lw", "lw", "bez", "aanw"])}) : np("O", beroep ? MENS : PERS, {subject: true, pron: true, kind: beroep ? pick(["lw", "bez"]) : undefined});
-    if (beroep && S.num === "pl") return gezegde(sub);   // wij worden bakker: liever niet
-    const kw = beroep ? pick(["worden", "zijn"]) : pick(KOPPEL);
-    const head = S.head; const nd = beroep ? pick(ND_BEROEP) : ding ? pick(ETEN.includes(head) ? ND_DING.filter(x => x !== "nieuw").concat(ND_ETEN) : ND_DING) : pick(ND_PERS);
-    const toks = [...S.toks, tok(vorm(kw, S, tense), "ww", "PV"), tokx(nd, beroep ? "zn" : "bn", "ND")];
-    return {toks, sub, type: "nwg", kw, nd, ow: S.toks.map(t => t.w).join(" "), beroep, tense};
-  }
-  if (sub === "zijn"){
-    const S = np("O", PERS.filter(z => !["hond", "kat"].includes(z[1])), {subject: true, pron: true}); const [inf, vd] = pick(ZIJN_VD), r = pick(RICHTING);
-    return {toks: [...S.toks, tok(vorm("zijn", S, tense), "ww", "PV"), ...r.map(w => tokx(w, w === "naar" ? "vz" : ["de", "het"].includes(w) ? "lw" : "zn", "BWB")), tok(vd, "ww", "WG")], sub, type: "wwg", inf, vd, tense};
-  }
-  const v = pick(WW.filter(x => sub !== "aanhet" || (x[6] !== "m" && x[0] !== "vinden")));   // vinden gebeurt in één tel: niet "aan het vinden"
-  const S = np("O", DIER_OK.includes(v[0]) ? PERS : MENS, {subject: true, pron: true});
-  const opool = (OBJ[v[0]] || []).map(byName).filter(Boolean);
-  const mv = v[6] === "m" ? np("MV", PERS, {kind: pick(["lw", "bez"])}).toks : [];
-  const obj = v[6] === "t" || v[6] === "m" ? np("LV", opool, {indef: v[6] === "m" || Math.random() < .4, kind: "lw"}).toks : [];
-  const inf = v[0].split(" ");   // laten zien = twee woorden
-  if (sub === "vtt"){
-    const vd = v[5].split(" ");
-    return {toks: [...S.toks, tok(vorm("hebben", S, tense), "ww", "PV"), ...mv, ...obj, ...vd.map(w => tok(w, "ww", "WG"))], sub, type: "wwg", inf: v[0], vd: v[5], tense};
-  }
-  if (sub === "modaal"){
-    const m = pick(MODAAL);
-    return {toks: [...S.toks, tok(vorm(m, S, tense), "ww", "PV"), ...mv, ...obj, ...inf.map(w => tok(w, "ww", "WG"))], sub, type: "wwg", inf: v[0], modaal: m, tense};
-  }
-  if (sub === "aanhet"){   // is (de taart) aan het bakken
-    return {toks: [...S.toks, tok(vorm("zijn", S, tense), "ww", "PV"), ...obj, tokx("aan", "vz", "WG"), tokx("het", "lw", "WG"), ...inf.map(w => tok(w, "ww", "WG"))], sub, type: "wwg", inf: v[0], tense};
-  }
-  // simpel of uit elkaar (liet … zien): de gewone zinsbouw
-  const s0 = sentence({tense, vsoort: sub === "split" ? "m" : pick(["t", "m", "i"]), bwb: Math.random() < .5 ? undefined : false, front: false});
-  if (sub === "split" && s0.v[0] !== "laten zien") return gezegde(sub);
-  return {toks: s0.toks, sub: s0.v[0] === "laten zien" ? "split" : "simpel", type: "wwg", inf: s0.v[0], tense: s0.tense};
+   Naamwoordelijk gezegde (NWG): koppelwerkwoord + naamwoordelijk deel (hoe of wat het onderwerp is of wordt). */
+function alsGezegde(z){
+  const t = z.toks, nd = t.filter(x => x.d === "ND"), ow = t.filter(x => x.d === "O").map(x => x.w).join(" ");
+  if (nd.length) return {type: "nwg", sub: "nwg", ow, nd: nd.map(x => x.w).join(" "), wat: nd.some(x => x.s === "zn")};
+  return {type: "wwg", sub: t.some(x => x.d === "WG" && x.w === "aan") ? "aanhet" : werkw(t) > 1 ? "meer" : "een", ow};
 }
 const gIdx = g => g.toks.map((t, i) => [t, i]).filter(([t]) => t.d === "PV" || t.d === "WG" || t.d === "ND").map(([, i]) => i);
+const WWG = ENKEL.filter(z => !z.toks.some(x => x.d === "ND")), NWGZ = ENKEL.filter(z => z.toks.some(x => x.d === "ND"));
+const WWG_MEER = WWG.filter(z => werkw(z.toks) > 1), WWG_EEN = WWG.filter(z => werkw(z.toks) === 1);
 
 /* ---------- stenen ---------- */
 const STONES = [
@@ -1363,37 +1753,28 @@ let seq = 0;
 function genFor(st, ctx){
   seq++;
   if (st.ask){
-    const want = pick(st.ask);
-    for (let i = 0; i < 20; i++){
-      let s;
-      if (want === "vw"){ s = Math.random() < .5 ? withBijzin() : withNevens(); }
-      else if (want === "vz") s = sentence({bwbKind: "plek"});
-      else if (want === "tw") s = sentence({skind: "tw"});
-      else if (want === "vnw") s = sentence({pron: true, skind: pick(["pron", "bez", "aanw"]), bwb: false});
-      else if (want === "bn") s = sentence({skind: "bn", okind: "bn"});
-      else s = sentence({});
-      const hits = s.toks.map((t, i) => [t, i]).filter(([t]) => t.s === want && !t.x);
-      if (hits.length){ const [t, i] = pick(hits); return {key: `s:${want}:${t.w}`, kind: "soort", want, toks: s.toks, idx: i, label: `${t.w} (${SOORT[want]})`}; }
-    }
+    const want = pick(st.ask), pool = (want === "vw" ? TWEE : ZINNEN).filter(z => z.toks.some(t => t.s === want && !t.x));
+    const toks = want === "vw" ? delen(kies(pool)).toks : kies(pool).toks;
+    const [t, i] = pick(toks.map((t, i) => [t, i]).filter(([t]) => t.s === want && !t.x));
+    return {key: `s:${want}:${lc(t.w)}`, kind: "soort", want, toks, idx: i, label: `${t.w} (${SOORT[want]})`};
   }
   if (st.deel){
     const want = pick(st.deel);
-    if (want === "WG"){ const g = gezegde(pick(["simpel", "split", "vtt", "vtt", "modaal", "aanhet", "zijn"])); const idxs = gIdx(g); return {key: `d:WG:${g.sub}:${g.inf}:${seq % 5}`, kind: "deel", want, toks: g.toks, idxs, g, label: `${idxs.map(i => g.toks[i].w).join(" ")} (gezegde)`}; }
-    if (want === "NWG" || want === "GS"){
-      const g = gezegde(want === "NWG" ? "nwg" : pick(["nwg", "nwg", "zijn", "aanhet"])); const idxs = gIdx(g);
-      return {key: `d:${want}:${g.sub}:${g.kw || g.inf}:${seq % 5}`, kind: want === "GS" ? "gsoort" : "deel", want, toks: g.toks, idxs, g, ans: g.type, label: `${idxs.map(i => g.toks[i].w).join(" ")} (${g.type === "nwg" ? "naamwoordelijk" : "werkwoordelijk"} gezegde)`};
+    if (want === "WG" || want === "NWG" || want === "GS"){
+      const pool = want === "NWG" ? NWGZ : want === "WG" ? (Math.random() < .7 ? WWG_MEER : WWG_EEN) : (Math.random() < .6 ? NWGZ : WWG_MEER);
+      const toks = kies(pool).toks, g = alsGezegde({toks}), idxs = gIdx({toks}), pv = toks.find(x => x.d === "PV").w, naam = idxs.map(i => toks[i].w).join(" ");
+      g.toks = toks;
+      return {key: `d:${want}:${pv}:${seq % 5}`, kind: want === "GS" ? "gsoort" : "deel", want, toks, idxs, g, ans: g.type, label: want === "WG" ? `${naam} (gezegde)` : `${naam} (${g.type === "nwg" ? "naamwoordelijk" : "werkwoordelijk"} gezegde)`};
     }
-    for (let i = 0; i < 20; i++){
-      const s = want === "MV" ? sentence({vsoort: "m"}) : want === "LV" ? sentence({vsoort: pick(["t", "m"])}) : want === "WG" ? sentence({tense: "vt", vsoort: pick(["t", "m"])}) : sentence({});
-      let idxs = s.toks.map((t, i) => [t, i]).filter(([t]) => t.d === want || (want === "WG" && (t.d === "PV" || t.d === "WG"))).map(([, i]) => i);
-      if (want === "BWB"){ const first = s.toks.findIndex(t => t.d === "BWB"); idxs = idxs.filter(i => { let j = i; while (j > first && s.toks[j - 1].d === "BWB") j--; return j === first; }); }
-      if (idxs.length){ const text = idxs.map(i => s.toks[i].w).join(" "); return {key: `d:${want}:${s.v[0]}:${seq % 7}`, kind: "deel", want, toks: s.toks, idxs, label: `${text} (${DEEL[want]})`}; }
-    }
+    const toks = kies(ENKEL.filter(z => stukken(z.toks, want) === 1)).toks;   // precies één zo'n stuk in de zin
+    const idxs = toks.map((t, i) => [t, i]).filter(([t]) => t.d === want).map(([, i]) => i), pv = toks.find(x => x.d === "PV").w;
+    return {key: `d:${want}:${pv}:${seq % 7}`, kind: "deel", want, toks, idxs, label: `${idxs.map(i => toks[i].w).join(" ")} (${DEEL[want]})`};
   }
   const r = Math.random();
-  if (r < .4){ const s = withBijzin(); return {key: `z:bz:${s.vw}:${seq % 9}`, kind: "bijzin", toks: s.toks, label: `bijzin met ${s.vw}`}; }
-  if (r < .7){ const l = lijdend(); const vorm = pick(["bedr", "lijd"]); return {key: `z:vorm:${l.s.v[0]}:${vorm}`, kind: "vorm", zin: vorm === "bedr" ? l.bedr : l.lijd, ans: vorm === "bedr" ? "bedrijvend" : "lijdend", label: (vorm === "bedr" ? "bedrijvend: " : "lijdend: ") + (vorm === "bedr" ? l.bedr : l.lijd)}; }
-  const l = lijdend(); return {key: `z:maak:${l.s.v[0]}:${seq % 5}`, kind: "maaklijdend", bedr: l.bedr, lijd: l.lijd, fout: l.lijd.replace(" door ", " met "), label: "lijdend maken: " + l.bedr};
+  if (r < .4){ const s = delen(kies(TWEE.filter(z => delen(z).bij))); return {key: `z:bz:${s.vw}:${seq % 9}`, kind: "bijzin", toks: s.toks, label: `bijzin met ${s.vw}`}; }
+  const l = kies(PAREN);
+  if (r < .7){ const vorm = pick(["bedr", "lijd"]); return {key: `z:vorm:${l.pv}:${vorm}`, kind: "vorm", zin: l[vorm], ans: vorm === "bedr" ? "bedrijvend" : "lijdend", label: (vorm === "bedr" ? "bedrijvend: " : "lijdend: ") + l[vorm]}; }
+  return {key: `z:maak:${l.pv}:${seq % 5}`, kind: "maaklijdend", bedr: l.bedr, lijd: l.lijd, fout: l.lijd.replace(" door ", " met "), label: "lijdend maken: " + l.bedr};
 }
 function keyLabel(k){ const p = k.split(":"); return p[0] === "s" ? `${p[2]} (${SOORT[p[1]]})` : p[0] === "d" ? (DEEL[p[1]] || "soort gezegde") + " bij " + p[2] : p[1] === "bz" ? "bijzin met " + p[2] : p[1] === "vorm" ? "bedrijvend of lijdend" : "lijdend maken"; }
 const stoneOf = k => { const p = k.split(":"); if (p[0] === "s") return ["zn", "lw"].includes(p[1]) ? "G1" : ["bn", "ww"].includes(p[1]) ? "G2" : "G3"; if (p[0] === "d") return ["O", "PV"].includes(p[1]) ? "G4" : ["WG", "LV"].includes(p[1]) ? "G5" : ["NWG", "GS"].includes(p[1]) ? "G5b" : "G6"; return "G7"; };
@@ -1477,55 +1858,45 @@ function voorbeeld(soort){
 }
 function waaromG(item){
   const g = item.g, t = item.toks, pv = t.find(x => x.d === "PV").w, alles = gTekst(t, item.idxs), los = gStukken(t, item.idxs).length > 1;
-  if (g.type === "nwg") return `'${pv}' is hier een koppelwerkwoord: het koppelt '${lc(g.ow)}' aan '${g.nd}'. '${cap(g.nd)}' zegt ${g.beroep ? "wat" : "hoe"} ${lc(g.ow)} ${pv}. Samen: ${pv} ${g.nd}, een naamwoordelijk gezegde.`;
-  if (g.sub === "zijn") return `Hier is '${pv}' een hulpwerkwoord: er staat nog een werkwoord bij, '${g.vd}'. Samen: ${alles}, een werkwoordelijk gezegde.`;
+  if (g.type === "nwg") return `'${pv}' is hier een koppelwerkwoord: het koppelt '${lc(g.ow)}' aan '${g.nd}'. '${cap(g.nd)}' zegt ${g.wat ? "wat" : "hoe"} ${lc(g.ow)} ${pv}. Samen: ${pv} ${g.nd}, een naamwoordelijk gezegde.`;
   if (g.sub === "aanhet") return `'${pv}' + aan het + het hele werkwoord: dat hoort allemaal bij het gezegde. ${cap(alles)}: een werkwoordelijk gezegde.`;
-  if (g.sub === "vtt") return `'${pv}' (persoonsvorm) en '${g.vd}' (voltooid deelwoord) horen samen${los ? ", ook al staan ze uit elkaar" : ""}: ${alles}. Een werkwoordelijk gezegde.`;
-  if (g.sub === "modaal") return `'${pv}' en '${g.inf}' horen samen${los ? ", ook al staan ze uit elkaar" : ""}: ${alles}. Een werkwoordelijk gezegde.`;
-  if (los) return `'${alles}': de werkwoorden staan uit elkaar, maar horen samen. Een werkwoordelijk gezegde.`;
+  if (g.sub === "meer") return `Alle werkwoorden horen samen${los ? ", ook al staan ze uit elkaar" : ""}: ${alles}. De persoonsvorm is '${pv}'. Een werkwoordelijk gezegde.`;
   return `'${pv}' is het enige werkwoord, dus het gezegde is alleen '${pv}'. Een werkwoordelijk gezegde.`;
 }
 
 /* ---------- waarom: de regel voor precies deze zin (na het antwoord) ---------- */
-const lc = w => w.toLowerCase();
-const zinNum = toks => { const o = toks.filter(t => t.d === "O" && (!t.z || t.z === "hz")); if (!o.length) return null; if (o.some(t => t.s === "tw")) return "pl"; const f = lc(o[0].w); return ["wij", "jullie"].includes(f) ? "pl" : "sg"; };
+const meervoud = toks => { const o = toks.filter(t => t.d === "O" && (!t.z || t.z === "hz")).map(t => lc(t.w)), pv = lc(groep(toks, "PV"));
+  if (["ik","jij","je","hij","het"].includes(o[0])) return false; if (["wij","we","jullie"].includes(o[0])) return true;
+  return /en$/.test(pv) || ["zijn","gaan","staan","zien","doen","slaan"].includes(pv); };
 const groep = (toks, d) => toks.filter(t => t.d === d && (!t.z || t.z === "hz")).map(t => t.w).join(" ");
-const andereTijd = pv => { const v = WW.find(x => [x[1], x[2], x[3], x[4], x[7]].includes(pv)); if (!v) return null; const f = pv; return f === v[1] ? v[3] : f === v[2] ? v[4] : f === v[3] ? v[1] : f === v[4] ? v[2] : f === v[7] ? v[3] : null; };
 function waarom(item){
   if (item.g) return waaromG(item);
-  const toks = item.toks, num = zinNum(toks), pv = groep(toks, "PV"), O = groep(toks, "O"), WGrest = toks.filter(t => t.d === "WG" && (!t.z || t.z === "hz")).map(t => t.w).join(" ");
+  const toks = item.toks;
   if (item.kind === "soort"){
-    const t = toks[item.idx], w = lc(t.w);
-    if (item.want === "zn"){ const ev = ZN.find(z => z[1] === w), mv = ZN.find(z => z[2] === w);
-      if (ev) return `'${w}': je kunt er '${ev[0]}' voor zetten, ${ev[0]} ${w}. Het is enkelvoud (één); meer dan één is '${ev[2]}'.`;
-      if (mv) return `'${w}' is meervoud: meer dan één ${mv[1]}. Een meervoud krijgt 'de': de ${w}.`;
-      return `'${w}': je kunt er de, het of een voor zetten.`; }
-    if (item.want === "lw"){ const n = toks.slice(item.idx + 1).find(x => x.s === "zn"); const nw = n ? lc(n.w) : ""; const pl = ZN.some(z => z[2] === nw);
-      return w === "een" ? `'Een' hoort bij '${nw}': het maakt niet uit welke ${nw}.` : `'${cap(w)}' hoort bij '${nw}'${pl ? ": dat is meervoud, en een meervoud krijgt altijd 'de'" : `: ${w} ${nw}`}.`; }
-    if (item.want === "bn"){ const n = toks.slice(item.idx + 1).find(x => x.s === "zn"); const nw = n ? lc(n.w) : "";
-      const zonderE = !/e$/.test(w); return `'${w}' zegt hoe ${nw ? (ZN.find(z => z[1] === nw) || ["de"])[0] + " " + nw : "het"} ${ZN.some(z => z[2] === nw) ? "zijn" : "is"}.${zonderE ? ` Bij een het-woord met 'een' komt er geen e achter: een ${w} ${nw}.` : nw ? ` Het staat vóór '${nw}', daarom staat er een e achter.` : ""}`; }
-    if (item.want === "ww"){ const at = andereTijd(w); return `'${w}' zegt wat er gebeurt.${at ? ` In een andere tijd wordt het '${at}'.` : ""}`; }
-    if (item.want === "vz"){ const rest = toks.slice(item.idx + 1, item.idx + 3).map(x => x.w).join(" "); return `'${w}' zegt waar: ${w} ${rest}.`; }
+    const t = toks[item.idx], w = lc(t.w), rest = toks.slice(item.idx + 1), zn = rest.find(x => x.s === "zn"), nw = zn ? zn.w : "";
+    if (item.want === "zn") return `'${t.w}' is een woord voor een mens, dier, ding, plek of iets anders: een zelfstandig naamwoord.`;
+    if (item.want === "lw") return `'${cap(w)}' is een lidwoord en hoort bij '${nw}'.`;
+    if (item.want === "bn") return `'${w}' zegt hoe iets of iemand is. Het hoort bij '${nw}'.`;
+    if (item.want === "ww"){ const pv = toks.find(x => x.d === "PV" && x.z === t.z).w; return t.d === "PV" ? `'${w}' is een werkwoord: zet de zin in een andere tijd, dan verandert dit woord.` : `'${w}' is een werkwoord. Het hoort bij '${lc(pv)}'.`; }
+    if (item.want === "vz"){ const stuk = []; for (const x of rest){ stuk.push(x.w); if (x.s === "zn" || (x.s === "vnw" && !BEZIT.includes(lc(x.w)))) break; } return `'${w}' is een voorzetsel. Het hoort bij '${stuk.join(" ")}'.`; }
     if (item.want === "vw") return VGW_BIJ.includes(w) ? `'${w}' plakt twee stukken zin aan elkaar. Daarna komt een bijzin, met het werkwoord achteraan.` : `'${w}' plakt twee hele zinnen aan elkaar.`;
-    if (item.want === "tw"){ const b = (TW.find(x => x[0] === w) || [])[1]; return `'${w}' zegt hoeveel${b === "b" ? ", precies" : b === "o" ? ", niet precies" : ""}. Daarna komt een meervoud.`; }
-    if (item.want === "vnw"){ const voorZn = toks[item.idx + 1] && toks[item.idx + 1].s === "zn";
-      const soort = voorZn && AVNW.includes(w) ? "aanwijzend: het wijst iets aan" : voorZn ? "bezittelijk: het zegt van wie iets is" : "persoonlijk: het staat in de plaats van een naam";
+    if (item.want === "tw") return `'${w}' zegt hoeveel${PRECIES(w) ? ", precies" : ", niet precies"}.`;
+    if (item.want === "vnw"){ const na = rest.find(x => x.s !== "bn" && x.s !== "tw"), voor = na && na.s === "zn";
+      const soort = AANW.includes(w) ? "aanwijzend: het wijst iets aan" : BEZIT.includes(w) && voor ? "bezittelijk: het zegt van wie iets is" : "persoonlijk: het staat in de plaats van een naam";
       return `'${w}' is ${soort}.`; }
   }
   if (item.kind === "deel"){
-    const text = item.idxs.map(i => toks[i].w).join(" ");
-    if (item.want === "O") return `Wie of wat ${pv}${WGrest ? " " + WGrest : ""}? ${cap(lc(text))}. ${num === "pl" ? "Meer dan één (meervoud), dus de persoonsvorm is ook meervoud" : "Eén (enkelvoud), dus de persoonsvorm is ook enkelvoud"}: '${pv}'.`;
-    if (item.want === "PV"){ const at = andereTijd(lc(pv)); return `'${pv}' is de persoonsvorm${at ? `: in een andere tijd wordt het '${at}'` : ""}. Het onderwerp is '${lc(O)}', ${num === "pl" ? "meervoud" : "enkelvoud"}, en '${pv}' past daarbij.`; }
-    if (item.g) return waaromG(item);
-    if (item.want === "WG") return `Alle werkwoorden samen: ${text}.`;
-    if (item.want === "LV") return `Wie of wat ${pv} ${lc(O)}${WGrest ? " " + WGrest : ""}? ${cap(lc(text))}.`;
-    if (item.want === "MV"){ const lv = groep(toks, "LV"); return `Aan wie ${pv} ${lc(O)} ${lv}${WGrest ? " " + WGrest : ""}? Aan ${lc(text)}.`; }
-    if (item.want === "BWB"){ const first = toks[item.idxs[0]]; const vraag = first.s === "vz" ? "waar" : HOE.includes(lc(first.w)) ? "hoe" : "wanneer"; return `'${lc(text)}' zegt ${vraag} het gebeurt.`; }
+    const pv = groep(toks, "PV"), O = groep(toks, "O"), WGrest = toks.filter(t => t.d === "WG").map(t => t.w).join(" "), text = item.idxs.map(i => toks[i].w).join(" "), pl = meervoud(toks);
+    if (item.want === "O") return `Wie of wat ${lc(pv)}${WGrest ? " " + WGrest : ""}? ${cap(text)}. ${pl ? "Meer dan één (meervoud), dus de persoonsvorm is ook meervoud" : "Eén (enkelvoud), dus de persoonsvorm is ook enkelvoud"}: '${lc(pv)}'.`;
+    if (item.want === "PV") return `'${lc(pv)}' is de persoonsvorm: zet de zin in een andere tijd, dan verandert dit woord. Het onderwerp is '${lc(O)}', ${pl ? "meervoud" : "enkelvoud"}, en '${lc(pv)}' past daarbij.`;
+    if (item.want === "LV") return `Wie of wat ${lc(pv)} ${lc(O)}${WGrest ? " " + WGrest : ""}? ${cap(text)}.`;
+    if (item.want === "MV"){ const lv = groep(toks, "LV"); return `Aan wie of voor wie ${lc(pv)} ${lc(O)}${lv ? " " + lv : ""}${WGrest ? " " + WGrest : ""}? ${cap(text)}.`; }
+    if (item.want === "BWB") return `'${text}' zegt meer over wat er gebeurt, zoals wanneer, waar of hoe.`;
   }
   return "";
 }
 const eind = (toks, i, html) => i === toks.length - 1 ? `<span class="gr-eind">${html}<span class="gr-punt">.</span></span>` : html;   // de punt breekt nooit los
-const komma = (toks, i) => toks[i + 1] && toks[i + 1].s === "vw" && ["maar", "want"].includes(toks[i + 1].w) ? "," : "";   // komma vóór maar en want
+const komma = (toks, i) => toks[i].k ? "," : "";   // de komma staat in de zin zelf
 function sent(toks, hl, clickable){
   return `<p class="gr-zin">${toks.map((t, i) => eind(toks, i, `<button type="button" class="gr-w${hl && hl.includes(i) ? " on" : ""}" data-i="${i}" ${clickable ? "" : "disabled"}>${PL.esc(i === 0 ? cap(t.w) : t.w)}</button>${komma(toks, i)}`)).join(" ")}</p>`;
 }
@@ -1542,10 +1913,10 @@ const T = {
   voiceLabel: k => { const p = k.split(":"); return p[0] === "s" ? `"${p[2]}" (${SOORT[p[1]] || "woordsoort"})` : keyLabel(k); },
   stones: STONES, stoneOf, fromKey: () => null,   // zinnen zijn elke keer nieuw; herhaling loopt via de steen
   forms: { A: {name: "Tik aan in de zin", desc: "Je ziet de zin en tikt het woord of het stuk aan."}, B: {name: "Kies de naam", desc: "Een stuk licht op; jij kiest hoe het heet."} },
-  aiFact: "Deze zinnen maakt de code uit bouwstenen, zodat elk label zeker klopt. AI zou zinnen mooier maken, maar soms een label verkeerd hebben.",
+  aiFact: "Deze zinnen zijn vooraf geschreven en gecontroleerd. De code kiest er alleen uit en verzint zelf niets.",
   rules: item => { const R = REGELS[item.kind === "soort" || item.kind === "deel" ? (item.want === "GS" ? "NWG" : item.want) : item.kind === "gsoort" ? "NWG" : item.kind]; return R && Object.assign({}, R, {html: R.html ? R.html() : ""}); },
   migrate(data){ if ((data.zv || 1) < 2){ if (data.stage >= 6) data.stage++; data.zv = 2; } },   // v0.7: nieuwe steen G5b na G5
-  _test: {waarom, REGELS, VORM, gezegde},
+  _test: {waarom, REGELS, ZINNEN, PAREN, genFor, STONES, delen},
   canTitle: "Dit herken ik in een zin",
   startText(ctx){ return ctx.data.sessions.length ? `We beginnen met wat al lukt. Daarna: ${STONES[ctx.stage - 1].name}.` : "Elke zin is gebouwd uit woordsoorten en zinsdelen. We beginnen bij het zelfstandig naamwoord en het lidwoord."; },
   canDo(ctx){ const seen = {}; for (const k of Object.keys(ctx.data.items)) if (ctx.known(k)){ const p = k.split(":"); seen[p[0] === "s" ? SOORT[p[1]] : p[0] === "d" ? (p[1] === "NWG" || p[1] === "GS" ? "naamwoordelijk gezegde" : DEEL[p[1]]) : p[1] === "bz" ? "bijzin" : "lijdende vorm"] = 1; } return Object.keys(seen); },
@@ -1620,7 +1991,7 @@ const T = {
       const okIdx = i => same.includes(i);
       if (ctx.form === "A"){
         // "het" belooft er één; staan er meer in de zin, dan "een" (C4)
-        ctx.setAsk("Tik aan:", `${item.kind === "soort" && same.length > 1 ? "een" : "het"} ${name}`);   // er is maar één onderwerp, één lijdend voorwerp
+        ctx.setAsk("Tik aan:", `${item.kind === "soort" && same.length > 1 ? "een" : item.kind === "deel" ? LIDW[item.want] || "het" : "het"} ${name}`);   // er is maar één onderwerp, één persoonsvorm
         if (sup === "vol") ctx.fb.note(VRAAG[item.want]);
         Z.innerHTML = sent(item.toks, [], true);
         let i = await waitWord(Z);
