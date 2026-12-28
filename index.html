@@ -153,6 +153,9 @@ html,body{margin:0;background:#f1f0ec}
 .zs .pjouw b{font-weight:700}
 .zs .plabel{font-size:var(--v-r4);font-weight:var(--v-label-dikte);letter-spacing:var(--v-label-spatie);text-transform:uppercase;color:#b5321d}
 .zs .phint{margin:0;font-size:var(--v-r3);line-height:var(--v-r3-regel);max-width:34em}
+.zs .phint.pletter{font-size:var(--v-r1);line-height:1.2;font-weight:500}
+.zs .phint.pletter b{font-weight:800;color:#2f6fb0;border-bottom:4px solid #2f6fb0}
+.zs .phint.pbleef{color:var(--v-grijs);font-size:var(--v-r4)}
 .zs .pkruim{display:flex;flex-wrap:wrap;align-items:baseline;gap:var(--v-s1)}
 .zs .pkr{font-size:var(--v-r4);color:var(--v-grijs);white-space:nowrap}
 .zs .pkr+.pkr::before{content:"→";margin-right:var(--v-s1);color:var(--v-grijs)}
@@ -326,6 +329,15 @@ html,body{margin:0;background:#f1f0ec}
 .zs .zmenu a[aria-current=page]{text-decoration-thickness:3px}
 .zs .ztop{background:#2f302e;color:#fff;font-family:var(--v-letter)}
 .zs .ztop .zboven{position:static;pointer-events:auto}
+/* over en studies: even hoog, elk met een eigen blik in hetzelfde bos */
+@container (max-width:700px){.zs .zbos{--zbos:560px}}
+.zs .zbos{position:relative;overflow:hidden;min-height:var(--zbos,420px);display:flex;flex-direction:column;justify-content:space-between;cursor:pointer}
+.zs .zbos canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:manipulation}
+.zs .zbos::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(17,19,21,.66),rgba(17,19,21,.3) 34%,transparent 52%),linear-gradient(0deg,rgba(17,19,21,.72),rgba(17,19,21,.42) 42%,transparent 68%)}
+.zs .zbos[data-hoek="2"]::after{background:linear-gradient(180deg,rgba(17,19,21,.62),transparent 36%),linear-gradient(90deg,rgba(17,19,21,.74),rgba(17,19,21,.5) 40%,transparent 68%)}
+@container (max-width:700px){.zs .zbos[data-hoek="2"]::after{background:linear-gradient(180deg,rgba(17,19,21,.66),rgba(17,19,21,.2) 34%,transparent 50%),linear-gradient(0deg,rgba(17,19,21,.76),rgba(17,19,21,.5) 46%,transparent 70%)}}
+.zs .ztop.zbos .zboven{position:relative;z-index:3}
+.zs .zbos .zintro{position:relative;z-index:2;text-shadow:0 1px 12px rgba(17,19,21,.55);padding-top:var(--v-s2);padding-bottom:var(--v-rand);pointer-events:none}
 .zs .zintro{padding:var(--v-blok,55px) var(--v-rand)}
 .zs .zintro .lb,.zs .zblok .lb{margin-bottom:var(--v-s1)}
 .zs .zintro p{font-size:var(--v-subtekst);line-height:1.45;max-width:30em;margin-top:var(--v-s2);color:rgba(255,255,255,.88)}
@@ -380,9 +392,9 @@ en de App Store.</p></div></div>
 
  </div>
  <div data-pagina="over" hidden>
-  <div class="zheld">
+  <div class="ztop zbos" data-hoek="2" data-vorm>
    <header class="zboven" data-vorm><span class="zonata-logo zmerk" data-ga="home"><img class="zonata-logo__woord" src="merk/logo/zonata-woordmerk-licht.svg" alt="zonata"><img class="zonata-logo__bloesem" src="merk/beeld/bloesem-wit.png" alt=""></span><nav class="zmenu" aria-label="Meer over Zonata"><a role="link" tabindex="0" data-ga="over"><span class="lang" data-z="over">over zonata</span><span class="kort" lang="en">about</span></a><a role="link" tabindex="0" data-ga="studies"><span class="lang" data-z="waarom">de studies erachter</span><span class="kort" lang="en">the studies</span></a></nav><div class="zwereld"><button type="button" class="zbol" aria-label="Taal van de pagina" aria-haspopup="true" aria-expanded="false"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18M4.6 7.2h14.8M4.6 16.8h14.8"/></svg></button><div class="zkeus" role="group" aria-label="Taal van de pagina" hidden><button type="button" data-taal="nl" lang="nl" aria-pressed="true" title="Nederlands">NL</button><button type="button" data-taal="en" lang="en" aria-pressed="false" title="English">UK</button></div></div></header>
-   <div class="zglas" data-vorm><div class="zkern"><span class="lb" data-z="o1_lb">Vrijheid</span><h1 class="zh"><span class="a" data-z="o1_a">Een boek uitlezen. Een liefdesbrief schrijven.</span><span class="b" data-z="o1_b">Een eigen liedje maken.</span></h1><p class="zwhy" data-z="o1_p">Weten hoeveel bloem en suiker er in je koekjes gaan. Weten hoeveel stukken pizza iedereen krijgt.</p></div></div>
+   <div class="zintro"><span class="lb" data-z="o1_lb">Vrijheid</span><h1 class="zh"><span class="a" data-z="o1_a">Een boek uitlezen. Een liefdesbrief schrijven.</span><span class="b" data-z="o1_b">Een eigen liedje maken.</span></h1><p class="zwhy" data-z="o1_p">Weten hoeveel bloem en suiker er in je koekjes gaan. Weten hoeveel stukken pizza iedereen krijgt.</p></div>
   </div>
   <div class="zblok" data-vorm><div><span class="lb" data-z="o2_lb">Van wie</span><h2 class="zh"><span class="a" data-z="o2_a">Leren is</span><span class="b" data-z="o2_b">van jou.</span></h2></div><div><p data-z="o2_p">Je doet het omdat je iets wilt kunnen.</p></div></div>
   <div class="zblok" data-vorm><div><span class="lb" data-z="o3_lb">De kleine stap</span><h2 class="zh"><span class="a" data-z="o3_a">Een liedje begint bij een zin.</span><span class="b" data-z="o3_b">Een recept begint bij een verhouding.</span></h2></div><div><p data-z="o3_p">Die stap kun je trainen, en nog eens, tot hij vanzelf gaat.</p></div></div>
@@ -390,7 +402,7 @@ en de App Store.</p></div></div>
   <div class="zblok" data-vorm><div><span class="lb" data-z="pr_lb">Probeer</span><h2 class="zh"><span class="a" data-z="pr_a">Een kind kan al zoveel.</span><span class="b" data-z="pr_b">Je hoeft het alleen maar te inspireren en een klein beetje mee te bewegen.</span></h2></div><div><a role="button" tabindex="0" class="knop2 donker" data-ga="proef"><span data-z="knop">Probeer een training</span><i>→</i></a></div></div>
  </div>
  <div data-pagina="studies" hidden>
-  <div class="ztop" data-vorm>
+  <div class="ztop zbos" data-hoek="3" data-vorm>
    <header class="zboven" data-vorm><span class="zonata-logo zmerk" data-ga="home"><img class="zonata-logo__woord" src="merk/logo/zonata-woordmerk-licht.svg" alt="zonata"><img class="zonata-logo__bloesem" src="merk/beeld/bloesem-wit.png" alt=""></span><nav class="zmenu" aria-label="Meer over Zonata"><a role="link" tabindex="0" data-ga="over"><span class="lang" data-z="over">over zonata</span><span class="kort" lang="en">about</span></a><a role="link" tabindex="0" data-ga="studies"><span class="lang" data-z="waarom">de studies erachter</span><span class="kort" lang="en">the studies</span></a></nav><div class="zwereld"><button type="button" class="zbol" aria-label="Taal van de pagina" aria-haspopup="true" aria-expanded="false"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18M4.6 7.2h14.8M4.6 16.8h14.8"/></svg></button><div class="zkeus" role="group" aria-label="Taal van de pagina" hidden><button type="button" data-taal="nl" lang="nl" aria-pressed="true" title="Nederlands">NL</button><button type="button" data-taal="en" lang="en" aria-pressed="false" title="English">UK</button></div></div></header>
    <div class="zintro"><span class="lb" data-z="b_lb">De studies erachter</span><h1 class="zh"><span class="a" data-z="b_a">Hoe je leert, is al lang onderzocht.</span><span class="b" data-z="b_b">Hier zie je wat Zonata ervan maakt.</span></h1></div>
   </div>
@@ -424,7 +436,7 @@ addEventListener('pointermove',e=>{const k=e.target.closest&&e.target.closest('.
  const ga=naar=>{const p=naar==='proef'?'home':naar;
   zs.querySelectorAll('[data-pagina]').forEach(e=>e.hidden=e.dataset.pagina!==p);
   zs.querySelectorAll('.zmenu a').forEach(a=>a.dataset.ga===p?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
-  const h=zs.querySelector('[data-pagina="'+p+'"] .zheld');if(h)wereldNaar(h,p==='over'?1:0);
+  const h=zs.querySelector('[data-pagina="'+p+'"] .zheld,[data-pagina="'+p+'"] .zbos');if(h)wereldNaar(h,+h.dataset.hoek||0);
   (naar==='proef'?document.getElementById('proef'):zs).scrollIntoView({block:'start'})};
  zs.querySelectorAll('[data-ga]').forEach(e=>{e.style.cursor='pointer';e.style.pointerEvents='auto';e.onclick=()=>ga(e.dataset.ga);e.onkeydown=k=>{if(k.key==='Enter'||k.key===' '){k.preventDefault();ga(e.dataset.ga)}}});
  zs.querySelectorAll('.zmerk').forEach(m=>{m.tabIndex=0;m.setAttribute('role','link')});
@@ -833,41 +845,94 @@ const STONES = [
 const stoneOf = (k, ctx) => { const w = BANK[k.slice(2)]; if (!w) return "S1"; if (w.k === "uitz" || w.k === "sz" || w.k === "s") return "S4"; if (w.k === "vast") return "S3"; if (ctx && ctx.data.stones.S3 && ctx.data.stones.S3.n > 0) return "S3"; return w.k === "lang" ? "S1" : "S2"; };
 
 const waitBtn = box => new Promise(res => box.querySelectorAll("button:not([disabled])[data-v]").forEach(b => { b.onclick = () => res(b.dataset.v); }));
-/* tussenstap-regel (v0.7): een deelvraag die zij zelf beantwoordt, dan de regel in woorden. Het meervoud zelf (ook niet in
-   lettergrepen) staat er niet. Geeft true terug als het antwoord toch getoond moest worden. */
-async function deelvraag(ctx, box, vraag, opts, want, hint){
+/* opbouw na een fout (M0.80): de vragen bouwen op en elk antwoord blijft staan; aan het eind staat het hele woord er en typ je het over */
+async function deelvraag(ctx, box, vraag, opts, want, hint, blijft){
   ctx.fb.step(vraag);
   box.innerHTML = opts.map(([v, t]) => `<button type="button" class="pl-btn quiet" data-v="${v}">${ctx.esc(t)}</button>`).join("");
   let v = await waitBtn(box);
   while (v !== want){ box.querySelector(`[data-v="${v}"]`).disabled = true; ctx.fb.step(hint); v = await waitBtn(box); }
   box.innerHTML = "";
+  ctx.fb.blijf(blijft);
 }
+/* wat er tussen enkelvoud en meervoud verandert: de klinker (lang geschreven → één letter, of een andere klinker) en de laatste medeklinker */
+const LAATSTE_KLINKER = /(aa|ee|oo|uu|ie|oe|eu|ui|au|ou|ij|ei|[aeiou])(?=[^aeiou]*$)/;
+function ontleed(w){
+  const basis = w.mv.endsWith("en") ? w.mv.slice(0, -2) : w.ev;
+  const a = (w.ev.match(LAATSTE_KLINKER) || ["", ""])[1], m = basis.match(LAATSTE_KLINKER), b = m ? m[1] : "";
+  const lang = a.length === 2 && a[0] === a[1] && b === a[0];
+  const anders = w.k === "uitz" && b !== a, rek = w.k === "uitz" && !anders;
+  const eind = (w.k === "sz" || w.k === "uitz") && basis.slice(-1) !== w.ev.slice(-1) ? basis.slice(-1) : "";
+  return {basis, a, b, pos: m ? m.index : 0, lang, anders, rek, eind};
+}
+/* de plekken in het meervoud die kleur krijgen */
+function plekken(w){
+  if (w.k === "kort") return [[w.ev.length - 1, w.ev.length + 1]];
+  if (w.k === "vast" || w.k === "s") return [[w.ev.length, w.mv.length]];
+  const o = ontleed(w), uit = [];
+  if (o.lang || o.rek || o.anders) uit.push([o.pos, o.pos + o.b.length]);
+  if (o.eind) uit.push([o.basis.length - 1, o.basis.length]);
+  return uit;
+}
+/* de vragen voor dit woord: voor elke plek die verandert één. Geeft de regel terug die boven het antwoord komt. */
 async function tussenstap(ctx, w){
   const box = document.getElementById("sp-step");
+  const luister = async kl => {
+    const soort = w.k === "kort" ? "korte" : "lange";
+    if (ctx.canSay) ctx.say(w.ev, "woord-" + PL.slug(w.ev));
+    await deelvraag(ctx, box, ctx.canSay ? `Luister naar "${w.ev}". Hoor je een lange of een korte ${kl}?` : `Zeg "${w.ev}" hardop. Hoor je een lange of een korte ${kl}?`, [["lang", "Lang"], ["kort", "Kort"]], w.k === "kort" ? "kort" : "lang",
+      ctx.canSay ? `Luister nog eens naar "${w.ev}". Tik op Lees voor als je het wilt horen.` : `Zeg het nog eens hardop: "${w.ev}".`, `Je hoort een ${soort} ${kl}.`);
+  };
+  if (w.k === "lang" || w.k === "kort"){ await luister(w.l); return `${w.k === "lang" ? "Lange" : "Korte"} ${w.l}, dus:`; }
   if (w.k === "s"){
-    await deelvraag(ctx, box, `Waar eindigt "${w.ev}" op?`, [["el", "-el, -er, -en of -em"], ["ander", "iets anders"]], "el", `Kijk naar de laatste twee letters: "${w.ev.slice(-2)}".`);
-    ctx.fb.step(`Woorden op -el, -er, -en of -em krijgen in het meervoud alleen een s. Schrijf het nu zelf.`); return;
+    await deelvraag(ctx, box, `Waar eindigt "${w.ev}" op?`, [["el", "-el, -er, -en of -em"], ["ander", "iets anders"]], "el", `Kijk naar de laatste twee letters: "${w.ev.slice(-2)}".`, `"${w.ev}" eindigt op -${w.ev.slice(-2)}.`);
+    return "Alleen een s erachter, dus:";
   }
   if (w.k === "vast"){
     const kl = (w.ev.match(/(ie|oe|eu|ui|au|ou|ij|ei)/) || [""])[0];
-    if (kl){ await deelvraag(ctx, box, `Staan er in "${w.ev}" twee klinkers samen die één klank maken (zoals ie, oe, ui)?`, [["ja", "Ja"], ["nee", "Nee"]], "ja", `Kijk naar "${kl}" in "${w.ev}".`);
-      ctx.fb.step(`Zo'n klank blijft hetzelfde, en de medeklinker erna blijft één letter. Je plakt er -en achter. Schrijf het nu zelf.`); return; }
-    ctx.fb.step(`In "${w.ev}" verandert niets: je plakt er alleen -en achter. Schrijf het nu zelf.`); return;
+    if (kl) await deelvraag(ctx, box, `Staan er in "${w.ev}" twee klinkers samen die één klank maken (zoals ie, oe, ui)?`, [["ja", "Ja"], ["nee", "Nee"]], "ja", `Kijk naar "${kl}" in "${w.ev}".`, `${kl} is samen één klank.`);
+    return "De klank blijft, dus:";
   }
-  if (w.k === "sz"){
-    const eind = w.ev.slice(-1);
-    await deelvraag(ctx, box, `Wat hoor je aan het eind van "${w.ev}"?`, [["s", "een s"], ["f", "een f"]], eind, `Zeg "${w.ev}" hardop en luister naar de laatste klank.`);
-    ctx.fb.step(`In het meervoud wordt de ${eind} een ${eind === "s" ? "z" : "v"}: je hoort hem dan zachter. Schrijf het nu zelf.`); return;
+  const o = ontleed(w), delen = [], twee = `Zeg hardop: "één ${w.ev}, twee ...".`;
+  if (w.k === "sz" && o.lang){ await luister(o.b); delen.push(`lange ${o.b}`); }
+  if (o.rek || o.anders){
+    await deelvraag(ctx, box, `${twee} Klinkt de klinker in het meervoud lang of kort?`, [["lang", "Lang"], ["kort", "Kort"]], "lang", `Zeg het nog eens: "twee ..." met een lange klank.`, "In het meervoud is de klank lang.");
+    if (o.anders) await deelvraag(ctx, box, `Welke lange klank hoor je dan?`, [o.a + o.a, o.b + o.b].sort().map(x => [x, x]), o.b + o.b, `Zeg het nog eens: "twee ...".`, `Je hoort ${o.b + o.b}.`);
+    delen.push(`lange ${o.b}`);
   }
-  if (w.k === "uitz"){
-    await deelvraag(ctx, box, `Zeg hardop: "één ${w.ev}, twee ...". Klinkt de klinker in het meervoud lang of kort?`, [["lang", "Lang"], ["kort", "Kort"]], "lang", `Zeg het nog eens: "twee ..." met een lange klank.`);
-    const van = w.ev.match(/[aeiou]/)[0], naar = w.mv.match(/[aeiou]/)[0];
-    ctx.fb.step(`"${w.ev}" is een rare: in het meervoud wordt de klank lang. ${van === naar ? "" : `Het is ook een andere klank: de ${van} wordt een ${naar}. `}Lang aan het eind van een stukje: één letter. Schrijf het nu zelf.`); return;
+  if (o.eind){
+    const [x, y] = o.eind === "z" ? ["s", "z"] : ["f", "v"];
+    await deelvraag(ctx, box, `${twee} Hoor je in het meervoud een ${x} of een ${y}?`, [[x, `een ${x}`], [y, `een ${y}`]], y, "Zeg het nog eens hardop en luister goed.", `In het meervoud hoor je een ${y}.`);
+    delen.push(`een ${y}`);
   }
-  // lang of kort: luisteren, dan de regel
-  if (ctx.canSay) ctx.say(w.ev, "woord-" + PL.slug(w.ev));
-  await deelvraag(ctx, box, ctx.canSay ? `Luister naar "${w.ev}". Hoor je een lange of een korte ${w.l}?` : `Zeg "${w.ev}" hardop. Hoor je een lange of een korte ${w.l}?`, [["lang", "Lang"], ["kort", "Kort"]], w.k, ctx.canSay ? `Luister nog eens naar "${w.ev}". Tik op Lees voor als je het wilt horen.` : `Zeg het nog eens hardop: "${w.ev}".`);
-  ctx.fb.step(w.k === "lang" ? `Een lange ${w.l}. In het meervoud eindigt het eerste stukje op de ${w.l}; dan blijft hij lang met één ${w.l}. Schrijf het nu zelf.` : `Een korte ${w.l}. Om hem kort te houden schrijf je de medeklinker erna twee keer. Schrijf het nu zelf.`);
+  const zin = delen.join(" en ");
+  return zin.charAt(0).toUpperCase() + zin.slice(1) + ", dus:";
+}
+/* het hele antwoord staat er; je typt het over */
+async function overtypen(ctx, w, lead){
+  const box = document.getElementById("sp-answer");
+  document.getElementById("sp-step").innerHTML = "";
+  ctx.fb.slot(lead, w.mv, plekken(w));
+  box.innerHTML = `<label class="pl-note" for="sp-in">Typ het meervoud</label><input id="sp-in" class="sp-in" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done"><button type="button" class="pl-btn" id="sp-ok">Klaar</button>`;
+  const inp = document.getElementById("sp-in"); inp.focus({preventScroll:true});
+  const lees = () => new Promise(res => { const go = () => { const v = inp.value.trim().toLowerCase(); if (v) res(v); }; document.getElementById("sp-ok").onclick = go; inp.onkeydown = e => { if (e.key === "Enter") go(); }; });
+  let v = await lees();
+  while (v !== w.mv){ ctx.fb.tried(v); inp.value = ""; v = await lees(); }
+  inp.disabled = true;
+}
+/* een ander woord met dezelfde moeilijkheid */
+function kenmerk(w){
+  const o = ontleed(w);
+  if (w.k === "lang") return [w.k, "", w.l];
+  if (w.k === "kort") return [w.k, "", w.mv[w.ev.length - 1]];
+  if (w.k === "vast") return [w.k, "", (w.ev.match(/(ie|oe|eu|ui|au|ou|ij|ei)/) || [""])[0]];
+  if (w.k === "sz") return [w.k, o.lang ? "lang" : "", o.eind];
+  if (w.k === "uitz") return [w.k, o.anders ? "anders" : o.eind ? "eind" : "", o.eind || o.b];
+  return [w.k, "", ""];
+}
+function ander(w){
+  const van = kenmerk(w), alle = Object.values(BANK).filter(x => x.ev !== w.ev);
+  for (let n = 3; n > 0; n--){ const c = alle.filter(x => kenmerk(x).slice(0, n).join() === van.slice(0, n).join()); if (c.length) return c[Math.floor(Math.random() * c.length)]; }
+  return null;
 }
 
 /* ---------- de regel (knop "Laat de regel zien"): per steen, zodat hij bij "door elkaar" niet verraadt of de klank lang of kort is ---------- */
@@ -908,6 +973,8 @@ const T = {
 
   setup(ctx){ ctx.work.innerHTML = `<div class="pl-card sp-board"><div class="sp-head"><p class="sp-frame" id="sp-frame"></p>${ctx.canSay ? `<button type="button" class="pl-btn quiet sp-saybtn" id="sp-say">Lees voor</button>` : ""}</div><div class="pl-row" id="sp-answer"></div><div class="sp-step" id="sp-step"></div></div>`; },
 
+  soortgelijk(item){ const w = ander(item.w); return w ? {key: "w:" + w.ev, w, label: w.mv} : null; },
+
   async ask(item, ctx){
     const w = item.w, box = document.getElementById("sp-answer");
     document.getElementById("sp-step").innerHTML = "";
@@ -916,31 +983,25 @@ const T = {
     let step = false, typingMs = 0;
     const sup = ctx.support(item.stone);
     const sayB = document.getElementById("sp-say"); if (sayB) sayB.onclick = () => ctx.say(`één ${w.ev}, twee ${w.mv}`, "zin-" + PL.slug(w.ev));
-    let revealed = false;
     if (ctx.form === "B"){
       box.innerHTML = `<label class="pl-note" for="sp-in">Typ het meervoud</label><input id="sp-in" class="sp-in" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done"><button type="button" class="pl-btn" id="sp-ok">Klaar</button>`;
       const inp = document.getElementById("sp-in"); inp.focus({preventScroll:true});
       let t0 = 0; inp.addEventListener("input", () => { if (!t0) t0 = performance.now(); }, {once: true});
-      const get = () => new Promise(res => { const go = () => { const v = inp.value.trim().toLowerCase(); if (v) res(v); }; document.getElementById("sp-ok").onclick = go; inp.onkeydown = e => { if (e.key === "Enter") go(); }; });
-      let v = await get(); typingMs = t0 ? performance.now() - t0 : 0;
-      let rounds = 0;
-      while (v !== w.mv){ step = true; rounds++; ctx.fb.tried(v); inp.disabled = true;
-        if (rounds >= 3){ revealed = true; ctx.fb.step(`Het is "${w.mv}". Typ het maar; het komt straks nog een keer.`); } else await tussenstap(ctx, w);
-        inp.disabled = false; inp.value = ""; inp.focus({preventScroll:true}); v = await get(); }
+      const v = await new Promise(res => { const go = () => { const x = inp.value.trim().toLowerCase(); if (x) res(x); }; document.getElementById("sp-ok").onclick = go; inp.onkeydown = e => { if (e.key === "Enter") go(); }; });
+      typingMs = t0 ? performance.now() - t0 : 0;
       inp.disabled = true;
+      if (v !== w.mv){ step = true; ctx.fb.tried(v); inp.value = ""; await overtypen(ctx, w, await tussenstap(ctx, w)); }
     } else {
       const opts = ctx.shuffle([w.mv, fout(w)]);
       box.innerHTML = opts.map(o => `<button type="button" class="pl-btn quiet sp-choice" data-v="${ctx.esc(o)}">${ctx.esc(o)}</button>`).join("");
       if (sup === "vol" && ctx.canSay) ctx.say(`één ${w.ev}, twee ${w.mv}`, "zin-" + PL.slug(w.ev));
-      const choose2 = () => new Promise(res => box.querySelectorAll(".sp-choice:not([disabled])").forEach(b => { b.onclick = () => res(b.dataset.v); }));
-      let v = await choose2();
-      // na de tussenstap staan beide keuzes er weer: de tweede poging is een echte keuze. Gaat die ook mis, dan blijft er één over (= getoond).
-      if (v !== w.mv){ step = true; ctx.fb.tried(v); box.querySelectorAll(".sp-choice").forEach(b => { b.disabled = true; }); await tussenstap(ctx, w); box.querySelectorAll(".sp-choice").forEach(b => { b.disabled = false; }); while ((v = await choose2()) !== w.mv){ revealed = true; box.querySelector(`[data-v="${v}"]`).disabled = true; } }
-      box.querySelectorAll(".sp-choice").forEach(b => { b.disabled = b.dataset.v !== w.mv; });
+      const v = await new Promise(res => box.querySelectorAll(".sp-choice").forEach(b => { b.onclick = () => res(b.dataset.v); }));
+      box.querySelectorAll(".sp-choice").forEach(b => { b.disabled = true; });
+      if (v !== w.mv){ step = true; ctx.fb.tried(v); await overtypen(ctx, w, await tussenstap(ctx, w)); }
     }
     document.getElementById("sp-frame").innerHTML = `Eén ${ctx.esc(w.ev)}, twee <b>${ctx.esc(w.mv)}</b>`;
     ctx.fb.ok(waarom(w));
-    return {first: !step, step, typingMs, support: sup, revealed};
+    return {first: !step, step, typingMs, support: sup, revealed: false};
   }
 };
 build([]);
@@ -1070,15 +1131,21 @@ const keyLabel = k => { const [kind, inf, p] = k.split(":"); const v = vormen(in
 /* tussenstappen: stam → ('t kofschip) → uitgang */
 /* tussenstap-regel (v0.7): een deelvraag die zij zelf beantwoordt; het antwoord staat er niet. Pas na twee keer mis
    bij een deelvraag noemen we het stukje, en dan meldt de training "revealed" (telt niet voor de uitlegmeting). */
+/* de letter die de stam anders maakt dan het hele werkwoord: maken → aa, verven → f, leven → eef, pakken → k; anders niets */
+function stamLetter(v){
+  const kaal = v.inf.slice(0, -2), aa = (v.st.match(/aa|ee|oo|uu/) || [""])[0];
+  const lang = aa && !kaal.includes(aa) ? aa : "", fs = /[vz]$/.test(kaal) && /[fs]$/.test(v.st) ? v.st.slice(-1) : "";
+  return lang + fs || (/([bdfgklmnprst])\1$/.test(kaal) && !/([bdfgklmnprst])\1$/.test(v.st) ? kaal.slice(-1) : "");
+}
 async function stapStam(ctx, v, R){
   ctx.fb.step(`Eerst de stam: zeg hardop "ik ..." met "${v.inf}", en schrijf precies op wat je zegt. Wat is de stam?`);
   let miss = 0;
   while ((await lees()).toLowerCase() !== v.st){
     miss++;
-    if (miss === 1) ctx.fb.step(`Zeg het nog eens hardop: "ik ...". Lange klank? Dan schrijf je die met twee letters (ik maak). Een v of z aan het eind wordt een f of s (ik leef, ik reis).`);
+    if (miss === 1){ const l = stamLetter(v); if (l) ctx.fb.step(l, true); else ctx.fb.step(`Zeg het nog eens hardop: "ik ...".`); }
     else { R.revealed = true; ctx.fb.step(`De stam van "${v.inf}" is "${v.st}". Typ die maar.`); }
   }
-  ctx.fb.step(`Ja, de stam is "${v.st}".`); await PL.sleep(900);
+  ctx.fb.blijf(`ik ${v.st}`);
 }
 /* een deelvraag met knoppen; een keuze die niet past gaat uit, met één regel waarom */
 async function kies(ctx, vraag, opts, want, hint){
@@ -1089,13 +1156,77 @@ async function kies(ctx, vraag, opts, want, hint){
   box().innerHTML = "";
 }
 async function stapKof(ctx, v){
-  const l = laatste(v.inf);
-  ctx.fb.step(`Kijk naar de laatste letter vóór -en: "${v.inf}" → ${l}. Zit die in 't kofschip (t, k, f, s, ch, p)?`);
-  box().innerHTML = `<button type="button" class="pl-btn quiet ww-opt" data-v="ja">Ja</button><button type="button" class="pl-btn quiet ww-opt" data-v="nee">Nee</button>`;
-  const want = isKof(v.inf) ? "ja" : "nee";
-  while ((await waitOpt()) !== want) ctx.fb.step(`De ${l} ${want === "ja" ? "zit wél in 't kofschip, dus -t" : "zit niet in 't kofschip, dus -d"}.`);
-  box().innerHTML = "";
-  ctx.fb.step(`${want === "ja" ? "Ja, dus de uitgang is -t" : "Nee, dus de uitgang is -d"}. Nu het hele woord.`); await PL.sleep(900);
+  const l = laatste(v.inf), vraag = `Kijk naar de laatste letter vóór -en: "${v.inf}" → ${l}. Zit die in 't kofschip (t, k, f, s, ch, p)?`;
+  await kies(ctx, vraag, [["ja", "Ja"], ["nee", "Nee"]], isKof(v.inf) ? "ja" : "nee", vraag);
+  ctx.fb.blijf(`De ${l} zit ${isKof(v.inf) ? "" : "niet "}in 't kofschip.`);
+}
+/* ---------- opbouw na een fout (M0.80): de vragen bouwen op, dan staat het hele woord er ---------- */
+const einde = (a, n) => [[a.length - n, a.length]];
+const KLANK = /aa|ee|oo|uu|ie|oe|eu|ui|au|ou|ij|ei|[aeiou]/;
+function klankPlek(it){
+  const a = it.ans, voor = prefix(it.v.inf) ? (it.v.inf.match(/^(be|ge|ver|ont|her)/) || [""])[0].length : (it.kind === "vd" || it.kind === "bv") && a.startsWith("ge") ? 2 : 0;
+  const m = a.slice(voor).match(KLANK); return m ? [[voor + m.index, voor + m.index + m[0].length]] : [];
+}
+/* de letter in de stam die anders is dan in het hele werkwoord (aa in maak, f in verf); leeg als de stam gewoon is */
+function stamPlek(v){
+  const l = stamLetter(v); if (!l) return [];
+  const i = /^(aa|ee|oo|uu)/.test(l) ? v.st.search(/aa|ee|oo|uu/) : v.st.length - 1;
+  return i < 0 ? [] : [[i, /^(aa|ee|oo|uu)/.test(l) ? i + 2 : v.st.length]];
+}
+async function opbouw(ctx, it, R){
+  const v = it.v, a = it.ans;
+  if (it.kind === "tt"){
+    const wie = it.s ? it.s[0] : "het onderwerp", p = it.s ? it.s[1] : "3";
+    const grp = p === "1" ? "1" : p === "p" ? "p" : "3";
+    await kies(ctx, `Wie doet het in deze zin?`, [["1", "Ik"], ["3", "Eén persoon of ding"], ["p", "Meer dan één"]], grp, `Kijk naar het begin van de zin: "${cap(wie)}".`);
+    ctx.fb.blijf(grp === "1" ? "Ik doe het." : grp === "p" ? "Meer dan één doet het." : "Eén persoon of ding doet het.");
+    const want = grp === "1" ? "st" : grp === "p" ? "inf" : "stt";
+    await kies(ctx, `Welke vorm past daarbij?`, [["st", "Alleen de stam"], ["stt", "Stam + t"], ["inf", "Het hele werkwoord"]], want,
+      `Bij ik: alleen de stam. Bij één ander (jij, hij, de juf): stam + t. Bij meer dan één: het hele werkwoord.`);
+    ctx.fb.blijf(want === "st" ? "Dan alleen de stam." : want === "stt" ? "Dan de stam + t." : "Dan het hele werkwoord.");
+    if (want === "inf") return ["Meer dan één, dus het hele werkwoord:", a.endsWith("en") ? einde(a, 2) : []];
+    await stapStam(ctx, v, R);
+    if (want === "st") return ["Bij ik alleen de stam, dus:", stamPlek(v)];
+    return [v.st.endsWith("t") ? `${v.st} eindigt al op een t, dus:` : `${v.st} + t, dus:`, einde(a, 1)];
+  }
+  if (v.meng && (it.kind === "vd" || it.kind === "bv")){
+    await kies(ctx, `${cap(v.inf)}: in de verleden tijd is het ${v.vt1}. Hoe eindigt het voltooid deelwoord?`, [["en", "Op -en"], ["td", "Op -t of -d"]], "en", `${cap(v.inf)} is gemengd: de verleden tijd gaat gewoon, het voltooid deelwoord eindigt op -en.`);
+    ctx.fb.blijf("Het eindigt op -en.");
+    return [`ge + ${v.inf}, dus:`, einde(a, 2)];
+  }
+  if (v.sterk){
+    await kies(ctx, `Zeg hardop: "vandaag ${v.st} ik, gisteren ... ik". Verandert de klank?`, [["ja", "Ja, de klank verandert"], ["nee", "Nee, het blijft hetzelfde"]], "ja", `Zeg het nog eens hardop. "${v.inf}" is een sterk werkwoord: de klank verandert, en er komt geen -te of -de achter.`);
+    ctx.fb.blijf("De klank verandert.");
+    ctx.fb.step("Zeg de zin hardop. Schrijf het woord zoals je het zegt.");
+    const x = (await lees()).toLowerCase(); if (x !== a) ctx.fb.tried(x);
+    return ["Zo zeg je het, dus:", klankPlek(it)];
+  }
+  await stapStam(ctx, v, R); await stapKof(ctx, v);
+  if (it.kind === "vt") return [`${v.st} + ${a.slice(v.st.length)}, dus:`, [[v.st.length, a.length]]];
+  if (it.kind === "vd"){
+    const ge = prefix(v.inf) ? "" : "ge + ";
+    return [v.st.endsWith(v.t) ? `${ge}${v.st}, dus:` : `${ge}${v.st} + ${v.t}, dus:`, einde(a, 1)];
+  }
+  if (a !== v.vd + "e"){
+    const kl = (v.vd.match(LAATSTE) || ["", "e"])[1], d = v.vd.slice(-1);
+    await kies(ctx, `Zet er een e achter "${v.vd}" en zeg het hardop. Hoor je een lange of een korte ${kl}?`, [["lang", "Lang"], ["kort", "Kort"]], "kort", "Zeg het nog eens hardop en luister goed.");
+    ctx.fb.blijf(`Korte ${kl}, dus ${d}${d}.`);
+    return [`${v.vd} + ${a.slice(v.vd.length)}, dus:`, [[v.vd.length - 1, a.length]]];
+  }
+  return [`${v.vd} + e, dus:`, einde(a, 2)];
+}
+const LAATSTE = /(aa|ee|oo|uu|ie|oe|eu|ui|au|ou|ij|ei|[aeiou])(?=[^aeiou]*$)/;
+/* een ander werkwoord langs dezelfde weg, met dezelfde moeilijkheid in de stam */
+function kenmerkWw(it){
+  const v = it.v, p = it.key.split(":")[2];
+  const weg = it.kind === "tt" ? (p === "p" ? "heel" : p === "1" ? "ik" : v.st.endsWith("t") ? "t-al" : "stam+t") : v.meng && (it.kind === "vd" || it.kind === "bv") ? "meng" : v.sterk ? "sterk" : v.t + (it.kind === "bv" && it.ans !== v.vd + "e" ? "dubbel" : "");
+  return [it.kind, weg, stamLetter(v).replace(/^(aa|ee|oo|uu)/, "lang")];
+}
+function anderWw(it){
+  const [kind, inf, p] = it.key.split(":"), van = kenmerkWw(it);
+  const alle = [...new Set(REG.concat(STERK.map(x => x[0])))].filter(i => i !== inf && (kind !== "bv" || DING.some(x => x[2] === i))).map(i => T.fromKey(`${kind}:${i}:${p}`)).filter(x => x && x.ans);
+  for (let n = 3; n > 0; n--){ const c = alle.filter(x => kenmerkWw(x).slice(0, n).join() === van.slice(0, n).join()); if (c.length) return c[Math.floor(Math.random() * c.length)]; }
+  return null;
 }
 let readFn = null, t0 = 0;
 function lees(){ const inp = document.getElementById("ww-in"); inp.value = ""; inp.disabled = false; inp.focus({preventScroll:true}); return new Promise(res => { readFn = res; }); }
@@ -1111,6 +1242,7 @@ const T = {
   stones: STONES, stoneOf, fromKey(k){ const [kind, inf, p] = k.split(":"); const v = vormen(inf); const s = p === "p" ? ["wij", "p"] : p === "1" ? ["ik", "1"] : p === "2" ? ["jij", "2"] : ["hij", "3"]; const hulp = hulpVan(inf, s); if (kind === "tt") return item(k, v, `${cap(s[0])} ___ ${NA[inf] || ""} (${inf})`, tt(v, s), "tt", s); if (kind === "vt") return item(k, v, `Gisteren ___ ${s[0]} ${NA[inf] || ""} (${inf})`, vt(v, s), "vt", s); if (kind === "vd") return item(k, v, `${cap(s[0])} ${hulp} ${NA[inf] || ""} ___ (${inf})`, v.vd, "vd", s); const d = DING.find(x => x[2] === inf) || ["de", "vaas", inf]; return item(k, v, `${d[0]} ___ ${d[1]} (${inf})`, bijv(v), "bv", null); },
   forms: { A: {name: "Met de stappen", desc: "Eerst de stam en 't kofschip in beeld, dan het woord."}, B: {name: "In één keer", desc: "Je typt het goede woord meteen."} },
   rules: it => REGELS[it.kind],
+  soortgelijk: it => anderWw(it),
   _test: {vormen, bijv, REG, STERK, ZIN, DING, hulpVan, waarom, item},   // alleen voor tests/generatoren.js
   aiFact: "AI kan zich vergissen bij d en t, net als mensen. De regels hier staan in code, dus elk antwoord klopt.",
   canTitle: "Deze werkwoorden schrijf ik goed",
@@ -1133,33 +1265,14 @@ const T = {
     else if (sup === "flits" && it.kind !== "tt"){ trail.innerHTML = `<span>stam: ${PL.esc(it.v.st)}</span>`; }
     else if (sup === "vol" && it.kind === "tt" && it.s){ const p = it.s[1]; trail.innerHTML = `<span>wie: ${PL.esc(it.s[0])}</span><span>${p === "p" ? "meervoud → hele werkwoord" : p === "1" ? "ik → stam" : "één → stam + t"}</span>`; }
     t0 = 0;
-    let first = true, v = (await lees()).toLowerCase(), rounds = 0;
+    let first = true, v = (await lees()).toLowerCase();
     const typingMs = t0 ? performance.now() - t0 : 0;
     const R = {revealed: false};
-    while (v !== it.ans){
-      first = false; rounds++; ctx.fb.tried(v);
-      if (rounds >= 3){ R.revealed = true; ctx.fb.step(`Het is "${it.ans}". Typ het maar; hij komt straks nog een keer.`); v = (await lees()).toLowerCase(); continue; }
-      if (it.kind === "tt"){
-        // deelvragen: wie doet het → welke vorm hoort daarbij → (zo nodig) de stam. Het woord zelf noemen we niet.
-        const wie = it.s ? it.s[0] : "het onderwerp", p = it.s ? it.s[1] : "3";
-        const grp = p === "1" ? "1" : p === "p" ? "p" : "3";
-        await kies(ctx, `Wie doet het in deze zin?`, [["1", "Ik"], ["3", "Eén persoon of ding"], ["p", "Meer dan één"]], grp, `Kijk naar het begin van de zin: "${cap(wie)}".`);
-        const want = grp === "1" ? "st" : grp === "p" ? "inf" : "stt";
-        await kies(ctx, `${grp === "1" ? "Ik" : grp === "p" ? "Meer dan één" : "Eén persoon of ding"}. Welke vorm past daarbij?`, [["st", "Alleen de stam"], ["stt", "Stam + t"], ["inf", "Het hele werkwoord"]], want,
-          `Bij ik: alleen de stam. Bij één ander (jij, hij, de juf): stam + t. Bij meer dan één: het hele werkwoord.`);
-        if (want !== "inf") await stapStam(ctx, it.v, R);
-        ctx.fb.step(want === "st" ? "Nu het woord: alleen de stam." : want === "stt" ? "Nu het woord: de stam, en dan een t erachter (eindigt de stam al op een t, dan geen tweede t)." : "Nu het woord: het hele werkwoord.");
-      }
-      else if (it.v.meng && it.kind === "vd"){
-        await kies(ctx, `${cap(it.v.inf)}: in de verleden tijd is het ${it.v.vt1}. Hoe eindigt het voltooid deelwoord?`, [["en", "Op -en"], ["td", "Op -t of -d"]], "en", `${cap(it.v.inf)} is gemengd: de verleden tijd gaat gewoon, het voltooid deelwoord eindigt op -en.`);
-        ctx.fb.step(`Ge- + het hele werkwoord: zo schrijf je het voltooid deelwoord van ${it.v.inf}.`);
-      }
-      else if (it.v.sterk){
-        await kies(ctx, `Zeg hardop: "vandaag ${it.v.st} ik, gisteren ... ik". Verandert de klank?`, [["ja", "Ja, de klank verandert"], ["nee", "Nee, het blijft hetzelfde"]], "ja", `Zeg het nog eens hardop. "${it.v.inf}" is een sterk werkwoord: de klank verandert, en er komt geen -te of -de achter.`);
-        ctx.fb.step(`Een sterk werkwoord: schrijf het zoals je het zegt${it.kind === "vd" ? ", met ge- ervoor als je dat hoort" : ""}.`);
-      }
-      else { await stapStam(ctx, it.v, R); await stapKof(ctx, it.v); if (it.kind === "bv") ctx.fb.step(`Dit staat vóór een zelfstandig naamwoord: maak eerst het voltooid deelwoord, en zet er dan een -e achter.`); else if (it.kind === "vd") ctx.fb.step(`Voltooid deelwoord: ${prefix(it.v.inf) ? "" : "ge- + "}stam + ${it.v.t}. Nooit -te of -de.`); else ctx.fb.step(`Verleden tijd: stam + ${it.v.t}e${it.s && it.s[1] === "p" ? "n (meervoud)" : ""}.`); }
-      v = (await lees()).toLowerCase();
+    if (v !== it.ans){
+      first = false; ctx.fb.tried(v);
+      const [lead, plek] = await opbouw(ctx, it, R);
+      ctx.fb.slot(lead, it.ans, plek);
+      while ((v = (await lees()).toLowerCase()) !== it.ans) ctx.fb.tried(v);
     }
     ctx.fb.ok(waarom(it));
     return {first, step: !first, typingMs, support: sup, revealed: R.revealed};
@@ -2055,12 +2168,14 @@ PL.register(T);
 
   })(PL);
 
-  let run=0,el={},cur=null,open=false,tried=null,stapT='',noot='';const terug=[];
+  let run=0,el={},cur=null,open=false,tried=null,stapT='',noot='',bleef=[],heel=null,straks=null;const terug=[];
   const leeft=n=>n===run&&tab==='taal'&&el.bord&&el.bord.isConnected;
   function tek(){ if(!el.fb)return;el.fb.textContent='';
-   if(tried==null&&!stapT&&!noot){el.fb.hidden=true;zetLeeg(el.groep,true);plaats();return} el.fb.hidden=false;zetLeeg(el.groep,false);queueMicrotask(plaats);
-   if(tried!=null||stapT){const k=h('p','ptk');if(tried!=null){const j=h('span','pjouw','Jouw antwoord: ');j.append(h('b','',String(tried)));k.append(j)}k.append(h('span','plabel','Tussenstap'));el.fb.append(k)}
-   if(stapT||noot)el.fb.append(h('p','phint',stapT||noot)) }
+   if(tried==null&&!stapT&&!noot&&!bleef.length&&!heel){el.fb.hidden=true;zetLeeg(el.groep,true);plaats();return} el.fb.hidden=false;zetLeeg(el.groep,false);queueMicrotask(plaats);
+   if(tried!=null||stapT||bleef.length){const k=h('p','ptk');if(tried!=null){const j=h('span','pjouw','Jouw antwoord: ');j.append(h('b','',String(tried)));k.append(j)}k.append(h('span','plabel','Tussenstap'));el.fb.append(k)}
+   bleef.forEach(t=>el.fb.append(h('p','phint pbleef',t)));
+   if(stapT||noot)el.fb.append(h('p','phint',stapT||noot));
+   if(heel){const[w,pl]=heel,p=h('p','phint pletter');let i=0;pl.forEach(([a,b])=>{p.append(w.slice(i,a),h('b','',w.slice(a,b)));i=b});p.append(w.slice(i));el.fb.append(p)} }
   /* één open vraag, en je antwoordt waar die vraag staat: wordt de invoer gevraagd terwijl er een tussenstap staat, dan hoort ze in het vlak van de hulp */
   let rij=null,thuis=null,kijk=null;
   const gevraagd=r=>{const i=r.querySelector('input');return i?!i.disabled:!!r.querySelector('button:not([disabled])')};
@@ -2069,24 +2184,26 @@ PL.register(T);
    else if(!stap&&rij.parentNode===el.groep)thuis.after(rij) }
   function volg(){ if(kijk)kijk.disconnect();rij=el.bord.querySelector('.pl-row');thuis=null;if(!rij)return;thuis=document.createComment('invoer');rij.before(thuis);
    kijk=new MutationObserver(plaats);kijk.observe(rij,{subtree:true,childList:true,attributes:true,attributeFilter:['disabled']}) }
-  const fb={tried(v){tried=v;tek()},step(t){stapT=t;noot='';tek()},note(t){noot=t;tek()},ok(){},clear(){stapT='';noot='';tek()},clearSheet(){}};
+  const fb={tried(v){tried=v;tek()},step(t){stapT=t;noot='';tek()},blijf(t){bleef.push(t);stapT='';tek()},slot(t,w,pl){stapT=t;heel=[w,pl];noot='';tek()},note(t){noot=t;tek()},ok(){},clear(){stapT='';noot='';bleef=[];heel=null;tek()},clearSheet(){}};
   const ctx={work:null,form:'A',stage:1,data:{items:{},sessions:[],stones:{}},rec:()=>({st:0,last:''}),due:()=>false,known:()=>false,sessScore:null,canSay:false,say(){},esc:PL.esc,shuffle:PL.shuffle,support:()=>'opvraag',log(){},fb,
    setAsk(a,b){if(!el.vraag)return;el.vraag.textContent='';el.vraag.append(a+(b?' ':''));if(b)el.vraag.append(h('b','',b))}};
   function zetRegel(aan){ const R=cur?cur.T.rules(cur.item):null;open=aan&&!!R;el.knop.hidden=!R;
    el.knop.textContent=open?'Terug':'Laat de regel zien';el.knop.setAttribute('aria-expanded',String(open));el.werk.hidden=open;el.uit.hidden=!open;el.L.classList.toggle('uit',open);
    if(open)vulUitleg(el.uit,R,'gr-uitleg') }
-  function volgende(){ terug.forEach(t=>t.over--);const i=terug.findIndex(t=>t.over<=0);let q=null;
+  function volgende(){ terug.forEach(t=>t.over--);if(straks){const q=straks;straks=null;q.item.stone=q.stone.id;return q}const i=terug.findIndex(t=>t.over<=0);let q=null;
    if(i>=0){const t=terug.splice(i,1)[0];let item=null;try{item=t.T.fromKey(t.key,ctx)}catch(e){}q={T:t.T,stone:t.stone,item:item||t.stone.gen(ctx)}}
    for(let k=0;k<8&&!(q&&q.item);k++){const T=PL.pick(lijst),stone=PL.pick(T.stones);q={T,stone,item:stone.gen(ctx)}}
    q.item.stone=q.stone.id;return q }
-  async function loop(n){ while(leeft(n)){ const q=volgende();cur=q;tried=null;stapT='';noot='';el.groep.textContent='';el.groep.append(el.fb);el.werk.append(el.groep);tek();zetRegel(false);
-    el.bord.textContent='';el.bord.classList.remove('klaar');el.vraag.textContent='';ctx.work=el.bord;ctx.form=q.T.id.indexOf('spelling')===0&&Math.random()<.5?'B':'A';
+  async function loop(n){ while(leeft(n)){ const q=volgende();cur=q;tried=null;stapT='';noot='';bleef=[];heel=null;el.groep.textContent='';el.groep.append(el.fb);el.werk.append(el.groep);tek();zetRegel(false);
+    el.bord.textContent='';el.bord.classList.remove('klaar');el.vraag.textContent='';ctx.work=el.bord;ctx.form=q.na||(q.T.id.indexOf('spelling')===0&&Math.random()<.5)?'B':'A';
     q.T.setup(ctx);{const stap=el.bord.querySelector('#sp-step,#ww-step'),kaart=el.bord.querySelector('.pl-card')||el.bord;kaart.append(el.groep);if(stap)el.groep.append(stap)}volg();vloei(el.bord);
     let res;try{res=await q.T.ask(q.item,ctx)}catch(e){if(leeft(n))console.warn('taal',e);return}
-    if(!leeft(n))return;tried=null;stapT='';noot='';tek();el.bord.classList.add('klaar');
-    if(res&&res.first===false)terug.push({T:q.T,stone:q.stone,key:q.item.key,over:3});
+    if(!leeft(n))return;tried=null;stapT='';noot='';bleef=[];heel=null;tek();el.bord.classList.add('klaar');
+    if(res&&res.first===false){terug.push({T:q.T,stone:q.stone,key:q.item.key,over:3});
+     /* na een fout meteen een soortgelijke oefening, zonder hulp; na een fout op die oefening geen tweede */
+     if(!q.na&&q.T.soortgelijk){const item=q.T.soortgelijk(q.item);if(item)straks={T:q.T,stone:q.stone,item,na:true}}}
     await PL.sleep(1500) } }
-  function start(){ run++;open=false;
+  function start(){ run++;open=false;straks=null;
    const L=h('div','plinks ptl');el.knop=h('button','phulp','Laat de regel zien');el.knop.setAttribute('aria-expanded','false');el.knop.onclick=()=>zetRegel(!open);
    el.L=L;el.werk=h('div','pwerk');el.vraag=h('p','pkop2');el.fb=h('div','ptus');el.fb.hidden=true;el.groep=h('div','pgroep leeg');el.groep.append(el.fb);el.bord=h('div','ptaalbord');el.werk.append(el.vraag,el.bord,el.groep);
    el.uit=h('div','puit');el.uit.hidden=true;L.append(el.knop,el.werk,el.uit);vlak.append(L);loop(run) }

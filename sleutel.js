@@ -760,7 +760,7 @@ void main(){
     const w = Math.max(2, Math.round(cw * dpr)), h = Math.max(2, Math.round(ch * dpr));
     if (T && w === W && h === H) return; W = w; H = h;
     renderer.setSize(w, h, false); cam.aspect = w / h; breed = w / h > 1.25;
-    cam.fov = breed ? 50 : Math.min(80, 2 * Math.atan(Math.tan(27 * Math.PI / 180) / cam.aspect) * 180 / Math.PI); cam.updateProjectionMatrix();
+    cam.fov = STAND[hoek] ? (breed ? STAND[hoek].fov : STAND[hoek].fovSmal) : breed ? 50 : Math.min(80, 2 * Math.atan(Math.tan(27 * Math.PI / 180) / cam.aspect) * 180 / Math.PI); cam.updateProjectionMatrix();
     horY = (1 - 2 * 0.382) * Math.tan(cam.fov * Math.PI / 360) * 22.5;
     if (T) Object.values(T).forEach(t => t.dispose());
     const hw = Math.ceil(w / 2), hh = Math.ceil(h / 2), qw = Math.ceil(w / 4), qh = Math.ceil(h / 4), ew = Math.ceil(w / 8), eh = Math.ceil(h / 8);
@@ -795,8 +795,12 @@ void main(){
   const kijk = { x: 0, y: 0, tx: 0, ty: 0 };
   const volg = e => { const r = host.getBoundingClientRect(); kijk.tx = (e.clientX - r.left) / r.width - 0.5; kijk.ty = (e.clientY - r.top) / r.height - 0.5; };
   host.addEventListener('pointermove', volg);
-  // tweede hoek: van rechts van het pad, iets hoger, schuin terug de laan in
-  let hoek = 0;
+  // eigen standen voor de lage bovenstukken: 2 = weide (laag bij de bloemen en het gras), 3 = kruin (omhoog in de takken)
+  let hoek = 0, scherpStd = null;
+  const STAND = {
+    2: { oog: [1.6, 1.0, 6.4], zie: [1.0, 1.15, -6], fov: 27, oogSmal: [3.2, 1.15, 5.4], zieSmal: [2.6, -0.55, -2], fovSmal: 50, scherp: 5.6 },
+    3: { oog: [-0.5, 3.4, 5.5], zie: [1.2, 9.4, -6], fov: 34, oogSmal: [-0.5, 3.0, 5.5], zieSmal: [0.2, 9.0, -6], fovSmal: 52 },
+  };
 
   function teken(vast) {
     maat(); if (!T) return;
@@ -829,11 +833,15 @@ void main(){
     } else cam.clearViewOffset();
     cam.updateProjectionMatrix();
     kijk.x += (kijk.tx - kijk.x) * 0.04; kijk.y += (kijk.ty - kijk.y) * 0.04;
-    const zw = rustig ? 0 : 1, H1 = hoek === 1, ox = H1 ? (breed ? 5.4 : 3.2) : breed ? -2.6 : 0;
+    const zw = rustig ? 0 : 1, K = STAND[hoek], ox = breed ? -2.6 : 0;
     // een heel trage rit: een paar stappen het pad op en terug
     const rit = zw * (0.5 - 0.5 * Math.cos(t * 0.085)) * 1.5;
-    cam.position.set(ox + Math.sin(t * 0.11) * 0.25 * zw + kijk.x * 0.6, (H1 ? 2.9 : 1.75) + Math.sin(t * 0.17) * 0.06 * zw, 6.5 - rit);
-    cam.lookAt((H1 ? -5.5 : ox + 1.2) + kijk.x * 1.4, (breed ? 4.6 : 1.75 + horY) - kijk.y * 1.0, -16); cam.updateMatrixWorld(); lucht.position.copy(cam.position);
+    const oog = K ? (breed ? K.oog : K.oogSmal) : [ox, 1.75, 6.5], zie = K ? (breed ? K.zie : K.zieSmal) : [ox + 1.2, breed ? 4.6 : 1.75 + horY, -16];
+    weide.visible = hoek === 2;
+    if (scherpStd === null) scherpStd = filmM.uniforms.uFocus.value;
+    filmM.uniforms.uFocus.value = (K && K.scherp) || scherpStd;
+    cam.position.set(oog[0] + Math.sin(t * 0.11) * (K ? 0.12 : 0.25) * zw + kijk.x * (K ? 0.3 : 0.6), oog[1] + Math.sin(t * 0.17) * (K ? 0.03 : 0.06) * zw, oog[2] - rit * (K ? 0.4 : 1));
+    cam.lookAt(zie[0] + kijk.x * (K ? 0.6 : 1.4), zie[1] - kijk.y * (K ? 0.4 : 1.0), zie[2]); cam.updateMatrixWorld(); lucht.position.copy(cam.position);
 
     renderer.setRenderTarget(T.beeld); renderer.render(scene, cam);
     const su = straalM.uniforms; su.uBeeld.value = T.beeld.texture; su.uInvP.value.copy(cam.projectionMatrixInverse); su.uCamW.value.copy(cam.matrixWorld); su.uOog.value.copy(cam.position);
@@ -875,11 +883,22 @@ void main(){
   maatKijk.observe(host); zichtKijk.observe(host);
   // dezelfde wereld in een ander vlak, desgewenst vanuit een andere hoek
   function naar(vlak, h = 0) {
-    hoek = h; if (vlak === host) return;
+    hoek = h; W = 0; if (vlak === host) { ga(); return; }
     maatKijk.unobserve(host); zichtKijk.unobserve(host); host.removeEventListener('pointermove', volg);
     host = vlak; host.prepend(cv); glas = host.querySelector('.zglas'); zicht = true;
     host.addEventListener('pointermove', volg); maatKijk.observe(host); zichtKijk.observe(host); ga();
   }
+  const weide = new THREE.Group(); weide.visible = false; scene.add(weide);
+  { const bl = [], st = [], gr = [];
+    for (let t = 0; t < 64; t++) { const cz = 3.2 - Math.pow(R(), 1.2) * 10, cx = rr(-9, 11), c = kies(BK);
+      for (let i = 0; i < 7; i++) { const x = cx + rr(-0.6, 0.6), z = cz + rr(-0.6, 0.6), h = rr(0.35, 0.8), s = rr(0.1, 0.18), y = hoogte(x, z);
+        bl.push({ m: zet(x, y + h, z, rr(-0.5, 0.5), s, s, s, rr(-0.55, -0.1)), tint: c, hoog: h });
+        st.push({ m: zet(x, y - 0.02, z, R() * 6.28, 0.09, h, 0.09), tint: [0.10, 0.22, 0.03], cel: [0.0, 0, 0.5, 1], hoog: 0 }); } }
+    for (let i = 0; i < (klein ? 900 : 1900); i++) { const x = rr(-10, 12), z = rr(-8, 4.2), s = rr(0.18, 0.45);
+      gr.push({ m: zet(x, hoogte(x, z) - 0.03, z, R() * 6.28, s * 1.2, s, s), tint: kies(GK), cel: [R() < 0.5 ? 0 : 0.5, 0, 0.5, 1] }); }
+    kaarten(grasTex, gr, { door: 0.6, buig: 1, voet: 1, werpt: false, geo: staand, groep: weide });
+    kaarten(grasTex, st, { door: 0.3, buig: 1, werpt: false, geo: staand, groep: weide });
+    kaarten(bloemTex, bl, { door: 0.35, buig: 0, werpt: false, geo: kop, groep: weide }); }
   document.addEventListener('visibilitychange', ga);
   moment(opties.moment || momentVan());
   return {
