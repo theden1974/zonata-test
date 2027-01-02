@@ -2,10 +2,11 @@
 
 De acceptatieomgeving van Zonata: https://test.zonata.nl. Wat hier is goedgekeurd, gaat naar https://zonata.nl (`theden1974/zonata-site`).
 
-Hier staat het voorstel voor de pagina van zonata.nl (Merkatelier M0.78, met de vorm in `vorm.css`), om te bekijken op echte toestellen.
+Hier staat het voorstel voor de pagina van zonata.nl (Merkatelier M0.81, met de vorm in `vorm.css`), om te bekijken op echte toestellen.
 De pagina is niet vindbaar voor zoekmachines (`noindex`, `robots.txt`). "Probeer een training" gaat naar het blok "Zo voelt trainen": rekenen en taal om zelf te doen. Onderaan staat dat de app binnenkort in de winkels komt.
 
 - `index.html`: de pagina, met daarin de oefeningen voor rekenen en taal (eigen code uit de app)
+- `privacy.html`, `contact.html`: op /privacy en /contact, de pagina's die Apple vraagt
 - `sleutel.js`: het bos in de opening (eigen code)
 - `zon.js`: welk moment van de dag het bos toont, uit datum en tijdzone; er wordt niets gevraagd of verstuurd (eigen code)
 - `bos.js`: de wereld van eerder, als er geen WebGL2 is (eigen code)
